@@ -1,0 +1,1322 @@
+{
+  "ontology": {
+    "id": "social interactions",
+    "title": "Example Domain Ontology",
+    "version": "1.0.0",
+    "baseUri": "https://example.org",
+    "descriptionSource": {
+      "authors": [
+        "Sarah Susanna Hoppler",
+        "Robin Segerer",
+        "Jana Nikitin"
+      ],
+      "year": 2022,
+      "article": "The Six Components of Social Interactions: Actor, Partner, Relation, Activities, Context, and Evaluation",
+      "table": "Supplementary Table S4",
+      "url": "https://doi.org/10.3389/fpsyg.2021.743074.s001",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "hierarchyNote": "The feature paths follow the workbook. It places Physical Contact under Interaction Mode, while Table S4 lists Physical Contact at Level 1 on page 34.",
+      "pagesByComponent": {
+        "Actor": "10–17",
+        "Partner": "18–26",
+        "Relation": "26–29",
+        "Activities": "30–36",
+        "Context": "36–47",
+        "Evaluation": "47–49"
+      }
+    }
+  },
+  "classes": [
+    {
+      "id": "Actor",
+      "description": "The party from whose perspective the social interaction is assessed.",
+      "level1": [
+        {
+          "id": "Actor.SocioDemographicFeatures",
+          "description": "A description of the actor in terms of social and demographical components such as age and gender.",
+          "level2": [
+            {
+              "id": "Actor.SocioDemographicFeatures.Age",
+              "description": "Chronological age (number of years since birth)."
+            },
+            {
+              "id": "Actor.SocioDemographicFeatures.Gender",
+              "description": "External biological characteristics.",
+              "level3": [
+                {
+                  "id": "Actor.SocioDemographicFeatures.Gender.Female"
+                },
+                {
+                  "id": "Actor.SocioDemographicFeatures.Gender.Male"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Actor.Involvement",
+          "description": "The degree or mode of participation in the social interaction.",
+          "level2": [
+            {
+              "id": "Actor.Involvement.Perspective",
+              "description": "The actor´s point of view regarding their role in the social interaction.",
+              "level3": [
+                {
+                  "id": "Actor.Involvement.Perspective.ActiveParticipant",
+                  "description": "The actor is an active participant in the social interaction."
+                },
+                {
+                  "id": "Actor.Involvement.Perspective.IndirectParticipant",
+                  "description": "The actor observes one or more other people with whom they are connected through a relationship or event. The actor participates indirectly in the action on the scene, and the behavior of the actor and the interaction partner(s) is interrelated."
+                }
+              ]
+            },
+            {
+              "id": "Actor.Involvement.Initiation",
+              "description": "The person or thing that gave rise to the social interaction.",
+              "level3": [
+                {
+                  "id": "Actor.Involvement.Initiation.InitiationByTheActor",
+                  "description": "The actor started the social interaction."
+                },
+                {
+                  "id": "Actor.Involvement.Initiation.InitiationByThePartner",
+                  "description": "The interaction partner started the social interaction."
+                },
+                {
+                  "id": "Actor.Involvement.Initiation.PracticalConstraint",
+                  "description": "The social interaction was caused by a circumstance that made the social interaction unavoidable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Actor.Motivation",
+          "description": "The reasons for the actor`s action.",
+          "level2": [
+            {
+              "id": "Actor.Motivation.BiologicalAndPhysiologicalNeeds",
+              "description": "Survival needs for the human body (e.g., food, sleep, reproduction)."
+            },
+            {
+              "id": "Actor.Motivation.SafetyNeeds",
+              "description": "Environmental safety, without sources of danger (e.g., financial and material security, laws, social stability, health care)."
+            },
+            {
+              "id": "Actor.Motivation.SocialNeeds",
+              "description": "To experience belonging and closeness to other people."
+            },
+            {
+              "id": "Actor.Motivation.CognitiveNeeds",
+              "description": "To gain knowledge with the aim of understanding circumstances, situations, and actions."
+            },
+            {
+              "id": "Actor.Motivation.EsteemNeeds",
+              "description": "Recognition, esteem, and respect from others."
+            },
+            {
+              "id": "Actor.Motivation.PowerNeeds",
+              "description": "To influence others' behavior."
+            },
+            {
+              "id": "Actor.Motivation.SelfActualizationNeeds",
+              "description": "To express one’s talents and abilities."
+            },
+            {
+              "id": "Actor.Motivation.AestheticNeeds",
+              "description": "An active search for and appreciation of beauty and balance in design."
+            },
+            {
+              "id": "Actor.Motivation.AchievementNeeds",
+              "description": "To reach goals, solve problems, and experience oneself as competent."
+            },
+            {
+              "id": "Actor.Motivation.TranscendenceNeeds",
+              "description": "To live generally accepted beliefs about desirable, trans-situational goals."
+            },
+            {
+              "id": "Actor.Motivation.ApproachMotivation",
+              "description": "In the current social interaction, the actor wants to approach a positive outcome."
+            },
+            {
+              "id": "Actor.Motivation.AvoidanceMotivation",
+              "description": "In the current social interaction, the actor wants to avoid a negative outcome."
+            },
+            {
+              "id": "Actor.Motivation.SocialSupport",
+              "description": "The actor helps and supports the partner.",
+              "level3": [
+                {
+                  "id": "Actor.Motivation.SocialSupport.InformalSupport",
+                  "description": "The actor gives the partner advice, tips, suggestions, helpful information, and points out useful ways to solve the problem."
+                },
+                {
+                  "id": "Actor.Motivation.SocialSupport.InstrumentalSupport",
+                  "description": "The actor provides the partner with material help or services."
+                },
+                {
+                  "id": "Actor.Motivation.SocialSupport.EmotionalSupport",
+                  "description": "Through his words and actions, the actor lets the partner feel empathy, understanding, and care."
+                }
+              ]
+            },
+            {
+              "id": "Actor.Motivation.Other",
+              "description": "Collection specification for other motivations."
+            }
+          ]
+        },
+        {
+          "id": "Actor.Emotion",
+          "description": "Concepts of emotional impulses such as affect, feeling, and mood.",
+          "level2": [
+            {
+              "id": "Actor.Emotion.BasicEmotions",
+              "description": "Essential feelings that are part of human existence and are culturally independent.",
+              "level3": [
+                {
+                  "id": "Actor.Emotion.BasicEmotions.Happiness",
+                  "description": "Pleasing feelings triggered by an event that are enjoyed and sought after."
+                },
+                {
+                  "id": "Actor.Emotion.BasicEmotions.Surprise",
+                  "description": "The reaction to a sudden unexpected event."
+                },
+                {
+                  "id": "Actor.Emotion.BasicEmotions.Sadness",
+                  "description": "The reaction to the loss of a close person or a personally meaningful object."
+                },
+                {
+                  "id": "Actor.Emotion.BasicEmotions.Disgust",
+                  "description": "Repulsion by the sight, smell, or taste of something or in response to people whose actions and ideas are unappealing or offensive."
+                },
+                {
+                  "id": "Actor.Emotion.BasicEmotions.Anger",
+                  "description": "The reaction to real or perceived harm (physical or psychological) or prevention from pursuing a goal."
+                },
+                {
+                  "id": "Actor.Emotion.BasicEmotions.Fear",
+                  "description": "The reaction to the risk of physical or psychological injury and suffering."
+                }
+              ]
+            },
+            {
+              "id": "Actor.Emotion.NonBasicEmotions",
+              "description": "Responses learned from the culture that are useful in that specific environment.",
+              "level3": [
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Shame",
+                  "description": "A reaction to one’s assumption that when their true nature becomes known, others will reject them."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Guilt",
+                  "description": "Regret for having violated an agreement, principle, or value."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Envy",
+                  "description": "A person's reaction to the reward or possession of another person that they would like to have themselves."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Jealousy",
+                  "description": "The reaction to the actions of a loved person with a third party (rival), which can be characterized by emotions such as anger, fear, or sadness."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Pride",
+                  "description": "The reaction to success, especially after completing difficult tasks or overcoming obstacles."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Doubt",
+                  "description": "Skepticism and concern about the correctness of statements made by others or whether expectations are being met."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Distrust",
+                  "description": "The assumption that others are not acting in one`s best interest."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Loneliness",
+                  "description": "The discrepancy between the desired and actual relationships."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Hope",
+                  "description": "The belief in a desirable outcome that has not yet been fulfilled."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.MelancholySehnsucht",
+                  "description": "An intimate and painful craving for a person, place, or thing."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.DisappointmentFrustration",
+                  "description": "The reaction to a failure to meet expectations."
+                },
+                {
+                  "id": "Actor.Emotion.NonBasicEmotions.Other",
+                  "description": "Collection subspecification for other non-basic emotions"
+                }
+              ]
+            },
+            {
+              "id": "Actor.Emotion.DemandsResources",
+              "description": "The relation between the demands on the actor and the coping resources of the actor.",
+              "level3": [
+                {
+                  "id": "Actor.Emotion.DemandsResources.Stress",
+                  "description": "A state of tension in reaction to physical and/or mental urgency or overload."
+                },
+                {
+                  "id": "Actor.Emotion.DemandsResources.Fatigue",
+                  "description": "A state of exhaustion and lack of energy in reaction to physical and/or mental stress or overload."
+                },
+                {
+                  "id": "Actor.Emotion.DemandsResources.Boredome",
+                  "description": "A state of experienced monotony in reaction to repetition, under-demand, or lack of stimulation."
+                },
+                {
+                  "id": "Actor.Emotion.DemandsResources.Other",
+                  "description": "Collection subspecification for other Demands/Resources ratio"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Partner",
+      "description": "The party with whom the social interaction takes place from the actor´s point of view.",
+      "level1": [
+        {
+          "id": "Partner.DyadicOrGroupContact",
+          "description": "The number of partners in the social interaction.",
+          "level2": [
+            {
+              "id": "Partner.DyadicOrGroupContact.DyadicContact",
+              "description": "The social interaction takes place between the actor and one partner."
+            },
+            {
+              "id": "Partner.DyadicOrGroupContact.GroupContact",
+              "description": "The social interaction takes place between the actor and two or more partners."
+            }
+          ]
+        },
+        {
+          "id": "Partner.SocioDemograficFeatures",
+          "description": "Quantitative characteristics describing the partner from a social point of view.",
+          "level2": [
+            {
+              "id": "Partner.SocioDemograficFeatures.Age",
+              "description": "Chronological age (the number of years since birth).",
+              "level3": [
+                {
+                  "id": "Partner.SocioDemograficFeatures.Age.Underage",
+                  "description": "The partner is younger than 18 years old."
+                },
+                {
+                  "id": "Partner.SocioDemograficFeatures.Age.FullAge",
+                  "description": "The partner is 18 years or older."
+                }
+              ]
+            },
+            {
+              "id": "Partner.SocioDemograficFeatures.Gender",
+              "description": "External biological characteristics.",
+              "level3": [
+                {
+                  "id": "Partner.SocioDemograficFeatures.Gender.Female"
+                },
+                {
+                  "id": "Partner.SocioDemograficFeatures.Gender.Male"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Partner.PerceivedMotivation",
+          "description": "The total of the partner's motives viewed by the actor.",
+          "level2": [
+            {
+              "id": "Partner.PerceivedMotivation.BiologicalAndPhysiologicalNeeds",
+              "description": "To ensure the survival of the human body (e.g., need for food, sleep, reproduction)."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.SafetyNeeds",
+              "description": "To live in an environment without sources of danger (e.g., financial and material security, laws, social stability, health care)."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.SocialNeeds",
+              "description": "To experience belonging and closeness to other people."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.CognitiveNeeds",
+              "description": "To gain knowledge with the aim of understanding circumstances, situations, and actions."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.EsteemNeeds",
+              "description": "To receive recognition, regard, and respect from others."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.PowerNeeds",
+              "description": "To influence others' behavior."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.SelfActualizationNeeds",
+              "description": "To do what fits ones own talents and abilities."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.AestheticNeeds",
+              "description": "An active search for and appreciation of beauty and balance in design."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.AchievementNeeds",
+              "description": "To achieve goals, solve problems, and experience oneself as competent."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.TranscendenceNeeds",
+              "description": "To live generally accepted beliefs about desirable, trans-situational goals."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.ApproachMotivation",
+              "description": "Wanting to approach an outcome perceived by the actor as positive."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.AvoidanceMotivation",
+              "description": "Wanting to avoid an outcome perceived by the actor as negative."
+            },
+            {
+              "id": "Partner.PerceivedMotivation.SocialSupport",
+              "description": "The help and backing of a partner.",
+              "level3": [
+                {
+                  "id": "Partner.PerceivedMotivation.SocialSupport.InformalSupport",
+                  "description": "The partner gives the actor advice, tips, suggestions, helpful information and points out useful ways to solve a problem."
+                },
+                {
+                  "id": "Partner.PerceivedMotivation.SocialSupport.InstrumentalSupport",
+                  "description": "The partner provides the actor with material help, equipment, or services."
+                },
+                {
+                  "id": "Partner.PerceivedMotivation.SocialSupport.EmotionalSupport",
+                  "description": "Through their words and actions, the partner lets the actor feel empathy, understanding and care."
+                }
+              ]
+            },
+            {
+              "id": "Partner.PerceivedMotivation.Other",
+              "description": "Collection specification for other Motivations."
+            }
+          ]
+        },
+        {
+          "id": "Partner.PerceivedEmotions",
+          "description": "Concepts of impulses such as affections, feelings, and moods.",
+          "level2": [
+            {
+              "id": "Partner.PerceivedEmotions.BasicEmotion",
+              "description": "Essential feelings that are part of human existence and are culturally independent.",
+              "level3": [
+                {
+                  "id": "Partner.PerceivedEmotions.BasicEmotion.Happiness",
+                  "description": "Pleasing feelings triggered by an event that are enjoyed and sought after."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.BasicEmotion.Surprise",
+                  "description": "The reaction to a sudden unexpected event."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.BasicEmotion.Sadness",
+                  "description": "The reaction to the loss of a close person or a personally meaningful object."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.BasicEmotion.Disgust",
+                  "description": "Repulsion by the sight, smell, or taste of something or repulsion in response to people whose actions and ideas are repulsive or offensive."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.BasicEmotion.Anger",
+                  "description": "The reaction to real or perceived harm (physical or psychological) or prevention from pursuing a goal."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.BasicEmotion.Fear",
+                  "description": "The reaction to the risk of physical or psychological injury and suffering."
+                }
+              ]
+            },
+            {
+              "id": "Partner.PerceivedEmotions.NonBasicEmotions",
+              "description": "Responses learned from the culture that are useful in that specific environment.",
+              "level3": [
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Shame",
+                  "description": "A reaction to one’s assumption that when their true nature becomes known, others will reject them."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Guilt",
+                  "description": "Regret for having violated an agreement, principle, or value."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Envy",
+                  "description": "A person's reaction to the reward or possession of another person that they would like to have themselves."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Jealousy",
+                  "description": "The reaction to the actions of a loved person with a third party (rival), which can be characterized by emotions such as anger, fear, or sadness."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Pride",
+                  "description": "The reaction to success, especially after completing difficult tasks or overcoming obstacles."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Doubt",
+                  "description": "Skepticism and concern about the correctness of statements made by others or whether expectations are being met."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Distrust",
+                  "description": "The assumption that others are not acting in one`s best interest."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Loneliness",
+                  "description": "The discrepancy between the desired and actual relationships."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Hope",
+                  "description": "The belief in a desirable outcome that has not yet been fulfilled."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.MelancholySehnsucht",
+                  "description": "An intimate and painful craving for a person, place, or thing."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.DisappointmentFrustration",
+                  "description": "The reaction to a failure to meet expectations."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.NonBasicEmotions.Other",
+                  "description": "Collection subspecification for other non-basic emotions"
+                }
+              ]
+            },
+            {
+              "id": "Partner.PerceivedEmotions.DemandsResources",
+              "description": "The relation between the demands on the partner and the coping resources of the partner as perceived by the actor.",
+              "level3": [
+                {
+                  "id": "Partner.PerceivedEmotions.DemandsResources.Stress",
+                  "description": "A state of tension in reaction to physical and/or mental urgency or overload."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.DemandsResources.Fatigue",
+                  "description": "A state of exhaustion and lack of energy in reaction to physical and/or mental stress or overload."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.DemandsResources.Boredome",
+                  "description": "A state of experienced monotony in reaction to repetition, under-demand, or lack of stimulation."
+                },
+                {
+                  "id": "Partner.PerceivedEmotions.DemandsResources.Other",
+                  "description": "Collection subspecification for other Demands/Resources ratio"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Relation",
+      "description": "The bond between the actor and the partner from the perspective of the actor.",
+      "level1": [
+        {
+          "id": "Relation.Relationship",
+          "description": "The interdependence and connection between the actor and the partner.",
+          "level2": [
+            {
+              "id": "Relation.Relationship.PartnerInLife",
+              "description": "A person with whom a romantic relationship is being held."
+            },
+            {
+              "id": "Relation.Relationship.FormerPartnerInLife",
+              "description": "A person with whom a romantic relationship was being held."
+            },
+            {
+              "id": "Relation.Relationship.Relatives",
+              "description": "People who belong to the biological or adoptive family as the actor."
+            },
+            {
+              "id": "Relation.Relationship.Affinity",
+              "description": "People who belong to the family of the actor through marriage."
+            },
+            {
+              "id": "Relation.Relationship.Friends",
+              "description": "People with whom there is a deep emotional bond."
+            },
+            {
+              "id": "Relation.Relationship.Acquaintances",
+              "description": "People with whom there is little or no deep emotional connection."
+            },
+            {
+              "id": "Relation.Relationship.Neighbors",
+              "description": "People who live in the (immediate) vicinity of the actor."
+            },
+            {
+              "id": "Relation.Relationship.WorkContacts",
+              "description": "People whom the actor works or volunteers with."
+            },
+            {
+              "id": "Relation.Relationship.SchoolOrUniversityContacts",
+              "description": "People connected to the actor via school or study."
+            },
+            {
+              "id": "Relation.Relationship.ClubContacts",
+              "description": "People connected to the actor via club or organization membership."
+            },
+            {
+              "id": "Relation.Relationship.ServiceProviders",
+              "description": "People who provide services within an organization."
+            },
+            {
+              "id": "Relation.Relationship.OfficialCivilServants",
+              "description": "People who work for the government."
+            },
+            {
+              "id": "Relation.Relationship.NewContact",
+              "description": "A person who is still largely unknown to the actor, but a relationship is in the making."
+            },
+            {
+              "id": "Relation.Relationship.UnknownPerson",
+              "description": "A person who is completely unknown and unfamiliar to the actor."
+            },
+            {
+              "id": "Relation.Relationship.PoliticalContacts",
+              "description": "People connected to the actor via political activity/engagement."
+            },
+            {
+              "id": "Relation.Relationship.Cohabitant",
+              "description": "A person who lives in the same household."
+            },
+            {
+              "id": "Relation.Relationship.Celebrity",
+              "description": "A person who is well known and prominent professionally or socially."
+            },
+            {
+              "id": "Relation.Relationship.MembersOfAReligiousCommunity",
+              "description": "People who belongs to a religious community salient in the current social interaction."
+            },
+            {
+              "id": "Relation.Relationship.Other",
+              "description": "Collection specification for other relationships"
+            }
+          ]
+        },
+        {
+          "id": "Relation.DominanceRatio",
+          "description": "The relation between the statuses of the actor and the partner and/or the relation of perceived dominance between the actor and the partner. Status is the social power associated with the actor's and partner`s roles. Perceived dominance is the actor's assessment of how assertive, forceful, and/or self-assured the partner is.",
+          "level2": [
+            {
+              "id": "Relation.DominanceRatio.SuperordinatePartner",
+              "description": "The partner has a higher social status than the actor and/or is perceived by the actor as more dominant."
+            },
+            {
+              "id": "Relation.DominanceRatio.EqualPartner",
+              "description": "The partner and the actor have the same social status and/or the actor perceives the partner as equally dominant."
+            },
+            {
+              "id": "Relation.DominanceRatio.SubordinatePartner",
+              "description": "The partner has a lower social status than the actor and/or is perceived by the actor as less dominant."
+            }
+          ]
+        },
+        {
+          "id": "Relation.Closeness",
+          "description": "Interconnection and oneness with the partner as perceived by the actor, which involves interconnected identities.",
+          "level2": [
+            {
+              "id": "Relation.Closeness.ClosenessInGeneral",
+              "description": "The actor`s overall feeling of interconnectedness with the partner.",
+              "level3": [
+                {
+                  "id": "Relation.Closeness.ClosenessInGeneral.Close",
+                  "description": "The actor generally feels close to the partner."
+                },
+                {
+                  "id": "Relation.Closeness.ClosenessInGeneral.NotClose",
+                  "description": "The actor generally does not feel close to the partner."
+                }
+              ]
+            },
+            {
+              "id": "Relation.Closeness.ClosenessInTheSituation",
+              "description": "The actor`s feeling of interconnectedness with the partner in the specific social interaction.",
+              "level3": [
+                {
+                  "id": "Relation.Closeness.ClosenessInTheSituation.Close",
+                  "description": "In the specific situation, the actor feels close to the partner."
+                },
+                {
+                  "id": "Relation.Closeness.ClosenessInTheSituation.NotClose",
+                  "description": "In the specific situation, the actor does not feel close to the partner."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Activities",
+      "description": "Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor.",
+      "level1": [
+        {
+          "id": "Activities.Act",
+          "description": "What the actor and the partner do in the social interaction.",
+          "level2": [
+            {
+              "id": "Activities.Act.Communication",
+              "description": "The focus of the interaction between the actor and the partner conveyed by messages in the social interaction."
+            },
+            {
+              "id": "Activities.Act.Consumption",
+              "description": "Procurement of necessities and goods and their use and intake during the social interaction.",
+              "level3": [
+                {
+                  "id": "Activities.Act.Consumption.Physical",
+                  "description": "In social interaction, physical or concrete/objective consumption takes place."
+                },
+                {
+                  "id": "Activities.Act.Consumption.Mental",
+                  "description": "In social interaction, consumption takes place on an intellectual and/or mental level."
+                }
+              ]
+            },
+            {
+              "id": "Activities.Act.Production",
+              "description": "Something new created, generated, or produced during the social interaction.",
+              "level3": [
+                {
+                  "id": "Activities.Act.Production.Physical",
+                  "description": "The production output is perceptible with all senses (i.e., tangible, visible)."
+                },
+                {
+                  "id": "Activities.Act.Production.Mental",
+                  "description": "The production output is abstract and perceptible on an intellectual level."
+                }
+              ]
+            },
+            {
+              "id": "Activities.Act.PhysicalActivity",
+              "level3": [
+                {
+                  "id": "Activities.Act.PhysicalActivity.MildIntensity",
+                  "description": "From the actor's perspective, physical activity is of mild intensity."
+                },
+                {
+                  "id": "Activities.Act.PhysicalActivity.MediumIntensity",
+                  "description": "From the actor's perspective, physical activity is of medium intensity."
+                },
+                {
+                  "id": "Activities.Act.PhysicalActivity.HighIntensity",
+                  "description": "From the actor's perspective, physical activity is of high intensity."
+                }
+              ]
+            },
+            {
+              "id": "Activities.Act.Play",
+              "description": "A game or any activity without a conscious purpose, done for pleasure, relaxation, or the joy of the activity itself."
+            },
+            {
+              "id": "Activities.Act.MundanityRoutines",
+              "description": "Activities that are part of the daily routine at home or domestic needs that serve to maintain a household."
+            },
+            {
+              "id": "Activities.Act.Other",
+              "description": "Collection specification for other Acts"
+            }
+          ]
+        },
+        {
+          "id": "Activities.InteractionMode",
+          "description": "The form of communication used to interact with each other.",
+          "level2": [
+            {
+              "id": "Activities.InteractionMode.Oral",
+              "description": "The actor and the partner have verbal conversation.",
+              "level3": [
+                {
+                  "id": "Activities.InteractionMode.Oral.FaceToFace",
+                  "description": "The actor and the partner, which are physically present, have a conversation."
+                },
+                {
+                  "id": "Activities.InteractionMode.Oral.Media",
+                  "description": "The actor and the partner have a direct conversation via a medium (e.g., phone, video call)."
+                },
+                {
+                  "id": "Activities.InteractionMode.Oral.VoiceMessage",
+                  "description": "The actor and the partner communicate at different times via a medium."
+                }
+              ]
+            },
+            {
+              "id": "Activities.InteractionMode.Written",
+              "description": "The actor and the partner communicate using written messages.",
+              "level3": [
+                {
+                  "id": "Activities.InteractionMode.Written.Handwritten",
+                  "description": "The actor and the partner communicate using handwritten messages (e.g., letter)."
+                },
+                {
+                  "id": "Activities.InteractionMode.Written.Media",
+                  "description": "The actor and the partner communicate using written messages via an electronic medium (e.g., email, chat)."
+                }
+              ]
+            },
+            {
+              "id": "Activities.InteractionMode.Paraverbal",
+              "description": "Communication by means of voice characteristics and speaking behavior, whereby the entire spectrum of the voice is included (e.g., volume of the voice).",
+              "level3": [
+                {
+                  "id": "Activities.InteractionMode.Paraverbal.AppropriateVolume",
+                  "description": "The actor and the partner communicated with each other at a comfortable volume."
+                },
+                {
+                  "id": "Activities.InteractionMode.Paraverbal.InappropriateVolume",
+                  "description": "The actor and the partner communicated with each other too loudly."
+                }
+              ]
+            },
+            {
+              "id": "Activities.InteractionMode.SayNothing",
+              "description": "No words are exchanged as part of a social interaction.",
+              "level3": [
+                {
+                  "id": "Activities.InteractionMode.SayNothing.Both",
+                  "description": "Both the actor and the partner remain silent during the social interaction."
+                },
+                {
+                  "id": "Activities.InteractionMode.SayNothing.Actor",
+                  "description": "The actor remains silent during the social interaction."
+                },
+                {
+                  "id": "Activities.InteractionMode.SayNothing.Partner",
+                  "description": "The partner remains silent during the social interaction."
+                }
+              ]
+            },
+            {
+              "id": "Activities.InteractionMode.Nonverbal",
+              "description": "The actor and the partner communicate using mimicry or gestures.",
+              "level3": [
+                {
+                  "id": "Activities.InteractionMode.Nonverbal.Mimicry",
+                  "description": "The actor and the partner communicate using facial expressions (e.g., smile)."
+                },
+                {
+                  "id": "Activities.InteractionMode.Nonverbal.Gesture",
+                  "description": "The actor and the partner communicate using finger and hand movements (e.g., wave)."
+                },
+                {
+                  "id": "Activities.InteractionMode.Nonverbal.EntireBody",
+                  "description": "The actor and the partner communicate using the entire body (e.g., dance)."
+                }
+              ]
+            },
+            {
+              "id": "Activities.InteractionMode.PhysicalContact",
+              "description": "The actor and the partner communicate using physical contact.",
+              "level3": [
+                {
+                  "id": "Activities.InteractionMode.PhysicalContact.WithPhysicalContact",
+                  "description": "During the social interaction, the actor and the partner have physical contact."
+                },
+                {
+                  "id": "Activities.InteractionMode.PhysicalContact.WithoutPhysicalContact",
+                  "description": "During the social interaction, the actor and the partner have no physical contact."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Activities.Quality",
+          "description": "Significance of the social interaction for the actor.",
+          "level2": [
+            {
+              "id": "Activities.Quality.Superficial",
+              "description": "The social interaction is incidental and/or in superficial."
+            },
+            {
+              "id": "Activities.Quality.Intimate",
+              "description": "A deepening of the content can be observed in social interaction."
+            }
+          ]
+        },
+        {
+          "id": "Activities.AnticipationOfTheInteraction",
+          "description": "The expectancy of the social interaction.",
+          "level2": [
+            {
+              "id": "Activities.AnticipationOfTheInteraction.Habit",
+              "description": "The social interaction takes place regularly, repeatedly, and in a constant form and/or procedure."
+            },
+            {
+              "id": "Activities.AnticipationOfTheInteraction.Scheduled",
+              "description": "The social interaction was planned."
+            },
+            {
+              "id": "Activities.AnticipationOfTheInteraction.UnexpectedByTheActorAndThePartner",
+              "description": "From the actor`s and partner`s perspectives, the social interaction takes place spontaneously or accidentally."
+            },
+            {
+              "id": "Activities.AnticipationOfTheInteraction.UnexpectedByTheActor",
+              "description": "From the actor`s perspective, the social interaction takes place spontaneously or accidentally."
+            },
+            {
+              "id": "Activities.AnticipationOfTheInteraction.UnexpectedByThePartner",
+              "description": "From the partner`s perspective, the social interaction takes place spontaneously or accidentally."
+            }
+          ]
+        },
+        {
+          "id": "Activities.AnticipationOfTheTopicContent",
+          "description": "The expectancy of what the social interaction will be about.",
+          "level2": [
+            {
+              "id": "Activities.AnticipationOfTheTopicContent.ExpectedByTheActorAndThePartner",
+              "description": "The topic/content of the social interaction is known in advance by the actor and the partner."
+            },
+            {
+              "id": "Activities.AnticipationOfTheTopicContent.UnexpectedByTheActorAndThePartner",
+              "description": "The topic/content of the social interaction is not known in advance by the actor and the partner."
+            },
+            {
+              "id": "Activities.AnticipationOfTheTopicContent.UnexpectedByTheActor",
+              "description": "The topic/content of the social interaction is not known in advance by the actor."
+            },
+            {
+              "id": "Activities.AnticipationOfTheTopicContent.UnexpectedByThePartner",
+              "description": "The topic/content of the social interaction is not known in advance by the partner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Context",
+      "description": "External characteristics of the situation in which a social action is embedded from the perspective of the actor.",
+      "level1": [
+        {
+          "id": "Context.Location",
+          "description": "The place where the social interaction takes place.",
+          "level2": [
+            {
+              "id": "Context.Location.AtTheActorsHome"
+            },
+            {
+              "id": "Context.Location.AtThePartnersHome"
+            },
+            {
+              "id": "Context.Location.WorkPlace"
+            },
+            {
+              "id": "Context.Location.HealthcareFacilityInstitution"
+            },
+            {
+              "id": "Context.Location.ShoppingLocation"
+            },
+            {
+              "id": "Context.Location.EducationInstitutionLibrary"
+            },
+            {
+              "id": "Context.Location.CulturalPlaceReligiousSite"
+            },
+            {
+              "id": "Context.Location.GovernmentOffice"
+            },
+            {
+              "id": "Context.Location.SportsFacility"
+            },
+            {
+              "id": "Context.Location.PublicTransportTraffic"
+            },
+            {
+              "id": "Context.Location.Nature"
+            },
+            {
+              "id": "Context.Location.CulinaryEstablishmentHotel"
+            },
+            {
+              "id": "Context.Location.Other",
+              "description": "Collection specification for other Locations"
+            }
+          ]
+        },
+        {
+          "id": "Context.Event",
+          "description": "A time-limited happening with a thematic/content-related purpose or intended use.",
+          "level2": [
+            {
+              "id": "Context.Event.Visit",
+              "description": "The social interaction takes place in the context of the actor's temporary stay at the partner's current place of residence (partner's household, home accommodation, camp accommodation, hotel room, hospital room). The actor is a guest of the partner."
+            },
+            {
+              "id": "Context.Event.LeisureEvent",
+              "description": "The actor and partner take part in an event in their leisure time or for pleasure."
+            },
+            {
+              "id": "Context.Event.Celebration",
+              "description": "The actor and partner celebrate together at a party. In addition to the normative celebrations (e.g., birthdays), this also includes all other organized celebrations."
+            },
+            {
+              "id": "Context.Event.EventOfKnowledgeTransfer",
+              "description": "The actor and partner take part in organized events to expand knowledge. This includes courses, seminars, training courses, conferences, trade fairs of all contents."
+            },
+            {
+              "id": "Context.Event.Meeting",
+              "description": "The actor and the partner take part in a meeting with specifically predefined content as part of an organization."
+            },
+            {
+              "id": "Context.Event.Convention",
+              "description": "The actor and the partner take part in a gathering of a large group that has come together for a specific purpose and/or common goal."
+            },
+            {
+              "id": "Context.Event.ReligiousEvent",
+              "description": "The actor and partner take part in an event with a religious background and a religious mindset."
+            },
+            {
+              "id": "Context.Event.ClubEvent",
+              "description": "The actor and the partner jointly pursue a certain common interest within the context of an official association."
+            },
+            {
+              "id": "Context.Event.DayTripJourney",
+              "description": "The actor and the partner are together on the way to a certain place with the aim of relaxing or experiencing new things."
+            },
+            {
+              "id": "Context.Event.Services",
+              "description": "The actor uses services of an organization and receives services.",
+              "level3": [
+                {
+                  "id": "Context.Event.Services.ShippingService",
+                  "description": "The actor sends or receives objects."
+                },
+                {
+                  "id": "Context.Event.Services.PublicTransport",
+                  "description": "The actor uses public transportation."
+                },
+                {
+                  "id": "Context.Event.Services.Craftsperson",
+                  "description": "The actor uses the services of a craftsperson."
+                },
+                {
+                  "id": "Context.Event.Services.Health",
+                  "description": "The actor seeks out a person who is knowledgeable about health issues and/or works in a related organization and can help."
+                },
+                {
+                  "id": "Context.Event.Services.Beauty",
+                  "description": "The actor seeks out a person who is knowledgeable about physical appearance issues and/or works in a related organization and can help."
+                },
+                {
+                  "id": "Context.Event.Services.Other",
+                  "description": "Collection subspecification for other Services"
+                }
+              ]
+            },
+            {
+              "id": "Context.Event.Other",
+              "description": "Collection specification for other events"
+            }
+          ]
+        },
+        {
+          "id": "Context.Setting",
+          "description": "The space in which the social interaction takes place.",
+          "level2": [
+            {
+              "id": "Context.Setting.Private",
+              "description": "The actor and the partner interact in private space. Rooms that are owned by private individuals are referred to as private space (e.g., own house/apartment, own car, own garden)."
+            },
+            {
+              "id": "Context.Setting.Public",
+              "description": "The actor and the partner interact in public space, ones freely accessible to all and maintained by an organization."
+            },
+            {
+              "id": "Context.Setting.Virtual",
+              "description": "The actor is in an interactive online platform where the social interaction takes place."
+            }
+          ]
+        },
+        {
+          "id": "Context.Surroundings",
+          "description": "The environment in which the social interaction takes place.",
+          "level2": [
+            {
+              "id": "Context.Surroundings.IndoorsInside",
+              "description": "The social interaction takes place inside a room or in a vehicle."
+            },
+            {
+              "id": "Context.Surroundings.OutdoorsOutside",
+              "description": "The social interaction takes place outdoors. This includes all types of shelters."
+            }
+          ]
+        },
+        {
+          "id": "Context.Frame",
+          "description": "The social context in which the interaction takes place.",
+          "level2": [
+            {
+              "id": "Context.Frame.Private",
+              "description": "The actor and the partner interact in a private context.",
+              "level3": [
+                {
+                  "id": "Context.Frame.Private.Informal",
+                  "description": "In the private frame, the social interaction takes place freely and without a formal obligation."
+                },
+                {
+                  "id": "Context.Frame.Private.Formal",
+                  "description": "In the private frame, the social interaction takes place in the context of a (official) function or task to be carried out."
+                }
+              ]
+            },
+            {
+              "id": "Context.Frame.Professional",
+              "description": "The actor and the partner interact in a professional or volunteer context.",
+              "level3": [
+                {
+                  "id": "Context.Frame.Professional.Informal",
+                  "description": "In the professional frame, the social interaction takes place freely and without a formal obligation."
+                },
+                {
+                  "id": "Context.Frame.Professional.Formal",
+                  "description": "In the professional frame, the social interaction takes place in the context of a (official) function or a task to be carried out."
+                }
+              ]
+            },
+            {
+              "id": "Context.Frame.Political",
+              "description": "The actor and the partner interact in a political context.",
+              "level3": [
+                {
+                  "id": "Context.Frame.Political.Informal",
+                  "description": "In the political frame, the social interaction takes place freely and without a formal obligation."
+                },
+                {
+                  "id": "Context.Frame.Political.Formal",
+                  "description": "In the political frame, the social interaction takes place in the context of a (official)  unction or a task to be carried out."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Context.DayTime",
+          "description": "A certain time of a day.",
+          "level2": [
+            {
+              "id": "Context.DayTime.InTheMorning",
+              "description": "The social interaction takes place in the morning."
+            },
+            {
+              "id": "Context.DayTime.Noon",
+              "description": "The social interaction takes place at noon."
+            },
+            {
+              "id": "Context.DayTime.Afternoon",
+              "description": "The social interaction takes place in the afternoon."
+            },
+            {
+              "id": "Context.DayTime.InTheEvening",
+              "description": "The social interaction takes place in the evening."
+            },
+            {
+              "id": "Context.DayTime.AtNight",
+              "description": "The social interaction takes place in the night."
+            }
+          ]
+        },
+        {
+          "id": "Context.TimeSinceLastInteraction",
+          "description": "The subjective feeling by the actor of how long ago the last interaction with the current interaction partner was.",
+          "level2": [
+            {
+              "id": "Context.TimeSinceLastInteraction.AShortTimeAgo",
+              "description": "The actor feels that the last social interaction with the current interaction partner had taken place a short time ago."
+            },
+            {
+              "id": "Context.TimeSinceLastInteraction.ALongTimeAgo",
+              "description": "The actor feels that the last social interaction with the current interaction partner had taken place a long time ago."
+            }
+          ]
+        },
+        {
+          "id": "Context.Duration",
+          "description": "How much time the social interaction took.",
+          "level2": [
+            {
+              "id": "Context.Duration.Short",
+              "description": "The social interaction lasted about 15 minutes or less."
+            },
+            {
+              "id": "Context.Duration.Long",
+              "description": "The social interaction lasted more than 15 minutes."
+            }
+          ]
+        },
+        {
+          "id": "Context.TimeFocus",
+          "description": "The temporal focus of the content of social interaction.",
+          "level2": [
+            {
+              "id": "Context.TimeFocus.Past",
+              "description": "The social interaction is past-oriented."
+            },
+            {
+              "id": "Context.TimeFocus.Present",
+              "description": "The social interaction is present-oriented."
+            },
+            {
+              "id": "Context.TimeFocus.Future",
+              "description": "The social interaction is future-oriented."
+            }
+          ]
+        },
+        {
+          "id": "Context.Course",
+          "description": "The structural process of the social interaction.",
+          "level2": [
+            {
+              "id": "Context.Course.Continuity",
+              "description": "Specification of the course component and inclusion of the temporal component.",
+              "level3": [
+                {
+                  "id": "Context.Course.Continuity.Continuously",
+                  "description": "The social interaction took place continuously, without interruption."
+                },
+                {
+                  "id": "Context.Course.Continuity.Intermittent",
+                  "description": "Social interaction has been disrupted or interrupted by third parties or external circumstances."
+                },
+                {
+                  "id": "Context.Course.Continuity.PrematureStart",
+                  "description": "Two interaction parties are scheduled to interact at an official (fixed time of the event), unofficial (no fixed time, but socially accepted / habitual duration of an event) or personally determined time. The social interaction begins before this agreed or expected time."
+                },
+                {
+                  "id": "Context.Course.Continuity.DelayedStart",
+                  "description": "Two interaction parties are scheduled to interact at an official (fixed time of the event), unofficial (no fixed time, but socially accepted / habitual duration of an event) or personally determined time. One interaction party is late and makes the other interaction party wait."
+                },
+                {
+                  "id": "Context.Course.Continuity.PrematureEnd",
+                  "description": "Two interaction parties are scheduled to interact at an official (fixed time of the event), unofficial (no fixed time, but socially accepted / habitual duration of an event) or personally determined time. One interaction party ends the social interaction before the agreed or expected end of the social interaction."
+                },
+                {
+                  "id": "Context.Course.Continuity.DelayedEnd",
+                  "description": "Two interaction parties are scheduled to interact at an official (fixed time of the event), unofficial (no fixed time, but socially accepted / habitual duration of an event) or personally determined time. One interaction party ends the social interaction after the agreed or expected end of the social interaction."
+                }
+              ]
+            },
+            {
+              "id": "Context.Course.Reason",
+              "description": "Specification of by whom or what happened to the current structural course.",
+              "level3": [
+                {
+                  "id": "Context.Course.Reason.ReasonWithTheActor",
+                  "description": "The reason for the current course of social interaction lies with the actor."
+                },
+                {
+                  "id": "Context.Course.Reason.ReasonWithThePartner",
+                  "description": "The reason for the current course of social interaction lies with the partner."
+                },
+                {
+                  "id": "Context.Course.Reason.ReasonWithTheActorAndThePartner",
+                  "description": "The reason for the current course of social interaction lies with both the actor and the partner."
+                },
+                {
+                  "id": "Context.Course.Reason.ExternalCircumstancesFactorsOrThirdParty",
+                  "description": "The reason for the current course of social interaction lies in external circumstances or with third parties."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Evaluation",
+      "description": "The final rating of the actor of a social interaction.",
+      "level1": [
+        {
+          "id": "Evaluation.DesirabilityOfTheInteraction",
+          "description": "Whether the social interaction is welcome or not welcome.",
+          "level2": [
+            {
+              "id": "Evaluation.DesirabilityOfTheInteraction.Desirable",
+              "description": "The social interaction is desired and wanted."
+            },
+            {
+              "id": "Evaluation.DesirabilityOfTheInteraction.Undesirable",
+              "description": "The social interaction is undesired and unwanted."
+            }
+          ]
+        },
+        {
+          "id": "Evaluation.DesirabilityOfTheTopicContent",
+          "description": "Whether the topic/content of the social interaction is welcome or not welcome.",
+          "level2": [
+            {
+              "id": "Evaluation.DesirabilityOfTheTopicContent.Desirable",
+              "description": "The topic/content of the social interaction is desired and wanted."
+            },
+            {
+              "id": "Evaluation.DesirabilityOfTheTopicContent.Undesirable",
+              "description": "The topic/content of the social interaction is undesired unwanted."
+            }
+          ]
+        },
+        {
+          "id": "Evaluation.Valence",
+          "description": "The final evaluation of the social interaction regarding positive and negative feelings.",
+          "level2": [
+            {
+              "id": "Evaluation.Valence.Positive",
+              "description": "The final evaluation of the social interaction is positive.",
+              "level3": [
+                {
+                  "id": "Evaluation.Valence.Positive.ContinuouslyPositive",
+                  "description": "The entire social interaction is rated as positive."
+                },
+                {
+                  "id": "Evaluation.Valence.Positive.ChangeFromNegativeToPositive",
+                  "description": "During the social interaction there was a shift from negative to positive evaluation of the social interaction."
+                }
+              ]
+            },
+            {
+              "id": "Evaluation.Valence.Negative",
+              "description": "The final evaluation of the social interaction is negative.",
+              "level3": [
+                {
+                  "id": "Evaluation.Valence.Negative.ContinuouslyNegative",
+                  "description": "The entire social interaction is rated as negative."
+                },
+                {
+                  "id": "Evaluation.Valence.Negative.ChangeFromPositiveToNegative",
+                  "description": "During the social interaction there was a shift from positive to negative evaluation of the social interaction."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Evaluation.FulfilmentOfExpectations",
+          "description": "The final evaluation of the social interaction regarding the fulfillment of expectations.",
+          "level2": [
+            {
+              "id": "Evaluation.FulfilmentOfExpectations.Realised",
+              "description": "Expectations on the social interaction were fulfilled."
+            },
+            {
+              "id": "Evaluation.FulfilmentOfExpectations.NotRealised",
+              "description": "Expectations on the social interaction were not fulfilled."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

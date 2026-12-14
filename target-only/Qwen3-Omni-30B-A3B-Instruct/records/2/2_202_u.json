@@ -1,0 +1,7 @@
+{
+  "P1": "```json\n{\n  \"speech\": \"Yeah\",\n  \"voice\": \"neutral\",\n  \"face\": \"neutral\",\n  \"body\": \"sitting on a couch\"\n}\n```",
+  "P2": "```json\n{\n  \"edges\": [\n    {\n      \"source\": \"Actor\",\n      \"relation\": \"Actor.Speech\",\n      \"target\": \"Speech\",\n      \"aprace\": \"Actor.Speech\",\n      \"evidence\": \"speech\"\n    },\n    {\n      \"source\": \"Actor\",\n      \"relation\": \"Actor.Body\",\n      \"target\": \"Body\",\n      \"aprace\": \"Actor.Body\",\n      \"evidence\": \"body\"\n    },\n    {\n      \"source\": \"Actor\",\n      \"relation\": \"Actor.Face\",\n      \"target\": \"Face\",\n      \"aprace\": \"Actor.Face\",\n      \"evidence\": \"face\"\n    },\n    {\n      \"source\": \"Actor\",\n      \"relation\": \"Actor.Voice\",\n      \"target\": \"Voice\",\n      \"aprace\": \"Actor.Voice\",\n      \"evidence\": \"voice\"\n    }\n  ]\n}\n```",
+  "P3": "```json\n{\n  \"inference\": \"The actor is engaged in a social interaction with a partner, as indicated by their direct gaze and the exchange of speech.\",\n  \"evidence_ids\": [\"speech\", \"face\", \"body\"]\n}\n```",
+  "P4": "```csv\nname,direct/indirect,verbal_clues,non-verbal_cues,meaning,evidence_ids\n0.042s,Direct,\"Yeah\",,\"The actor is directly speaking to the partner.\",[\"speech\"]\n```",
+  "P5": "```csv\nname,direct/indirect,verbal_clues,non-verbal_cues,meaning,evidence_ids,sarcastic/non_sarcastic\n0.042s,Direct,\"Yeah\",,\"The actor is directly speaking to the partner.\",[\"speech\"],\"non_sarcastic\"\n```"
+}

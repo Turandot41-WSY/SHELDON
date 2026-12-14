@@ -1,0 +1,19 @@
+{
+  "system": "Respond in English. Return one compact JSON object only. A program saves the files from your fields. Keep claims grounded in the supplied clip.",
+  "prompts": {
+    "P1": "Analyze the video, focus on facial expressions, body language and utterances. Save the observations as a JSON record for the following steps.\n\nFields: speech (exact spoken words), voice (audible delivery), face (expressions), body (gestures). Use short strings. Use null for unavailable evidence.",
+    "P2": "Based on the analysis you made, and the ontology below create a knowledge graph representative of it. Output the knowledge graph as json file and the image of it.\n\nFields: edges (3 to 6 objects). Each object has source, relation, target, aprace (an exact ontology ID), evidence (one of speech, voice, face, body). Use short strings. The edges define the graph and its image.",
+    "P3": "Based on the knowledge graph you created make inferences about the social interactions.\n\nFields: inference (one or two sentences), evidence_ids (list of relevant observation keys).",
+    "P4": "Based on the inferences you made, can you tell me whether it's an indirect communication or direct one. If indirect one what type of indirect clues? Give the output as a csv file with columns name of the video, direct/indirect, verbal clues, non–verbal cues, meaning and one extra column named evidence_ids that can support your inference. Continue to step 5 for every video.\n\nFields: mode (direct, indirect or undetermined), verbal_clues, non_verbal_cues, meaning, evidence_ids (list of observation keys). The program adds the video name.",
+    "P5": "Taking into account all the analysis and inferences you have made from the video based on the ontology proportionated, label the video as sarcastic or non–sarcastic. Update the same csv file with an additional column named sarcastic/non–sarcastic.\n\nFields: label (sarcastic or non_sarcastic), reason (one sentence), evidence_ids (list of observation keys). Classify the spoken utterance in this clip.",
+    "P6": "Only if you labeled the video as sarcasm; based on the provided sarcasm ontology below, classify to a greater extent the sarcasm label. Update the same csv file with an additional column named type of sarcasm. Preserve the sarcastic/non–sarcastic label from step 5.\n\nFields: types (list of exact survey category IDs or [] if unsupported), reason (one sentence)."
+  },
+  "max_new_tokens": {
+    "P1": 320,
+    "P2": 650,
+    "P3": 210,
+    "P4": 280,
+    "P5": 200,
+    "P6": 220
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "ontology_id": "commonsense_scene.sarcasm",
+  "version": "1.0.0",
+  "source": {
+    "id": "survey2026",
+    "title": "A comprehensive survey of sarcasm detection, definitions, types, relevant terms, datasets, approaches, and open directions",
+    "doi": "10.1016/j.array.2026.101483",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2590005626008064",
+    "sections": [
+      "2.1",
+      "2.2.1",
+      "2.2.2",
+      "2.2.3",
+      "2.2.4",
+      "2.3"
+    ],
+    "pages": [
+      4,
+      5,
+      6
+    ],
+    "verification": "Category names, grouping and descriptions read in the supplied PDF; pages 4–6 visually checked."
+  },
+  "binary_definition": {
+    "id": "task.sarcasm_definition.v0.2",
+    "text": "Sarcasm conveys an evaluative stance through an intentional contrast between literal expression and intended meaning, supported by contextual, tonal or relational evidence. The stance can criticize, tease, express frustration or signal affiliation. Identify the target of evaluation and the contrast; literal criticism, humor, negative emotion or an unusual tone alone is insufficient.",
+    "source_locators": [
+      "section 2.1, page 4",
+      "Table 1, page 6"
+    ],
+    "origin": "project operational adaptation",
+    "conflict_resolution": "Use section 2.1 for incongruity and Table 1 for the range of functions; do not make a strict word-by-word polarity reversal mandatory."
+  },
+  "classes": [
+    "TargetUtterance",
+    "Observation",
+    "APRACEAssertion",
+    "Interpretation",
+    "SarcasmDecision",
+    "SarcasmTypeAssignment",
+    "CodebookEntry"
+  ],
+  "relations": [
+    "spoken_by",
+    "observed_in",
+    "supports",
+    "challenges",
+    "interprets",
+    "classified_as",
+    "has_facet"
+  ],
+  "category_records": [
+    {
+      "id": "survey2026.tone.manic",
+      "source_name": "Manic",
+      "dimension": "tone",
+      "source_locator": "section 2.2.1, page 5",
+      "source_definition_paraphrase": "Exaggerated energetic positivity conveys irritation or impatience about an unwelcome situation.",
+      "inclusion_rule": "Require exaggerated upbeat expression plus evidence of the unfavorable situation and the evaluative contrast.",
+      "exclusion_rule": "Energy or enthusiasm without the contrast is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.tone.impassive",
+      "source_name": "Impassive",
+      "dimension": "tone",
+      "source_locator": "section 2.2.1, page 5",
+      "source_definition_paraphrase": "Minimal emotional inflection accompanies dry apparent approval of something unwelcome.",
+      "inclusion_rule": "Identify the source of the flat or dry delivery and the discrepancy with the evaluated situation.",
+      "exclusion_rule": "Unavailable audio does not establish a flat voice; a neutral face alone is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.tone.brooding",
+      "source_name": "Brooding",
+      "dimension": "tone",
+      "source_locator": "section 2.2.1, page 5",
+      "source_definition_paraphrase": "Apparently positive wording conveys a gloomy or discontented outlook.",
+      "inclusion_rule": "Link the surface wording and the sustained bleak interpretation to specific evidence.",
+      "exclusion_rule": "Sadness alone does not establish sarcasm or this category.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.tone.obnoxious",
+      "source_name": "Obnoxious",
+      "dimension": "tone",
+      "source_locator": "section 2.2.1, page 5",
+      "source_definition_paraphrase": "Exaggerated attentiveness communicates disinterest or an intention to irritate or dismiss the other person.",
+      "inclusion_rule": "Identify ostensible attention, the conflicting stance and interaction evidence for irritation or dismissal.",
+      "exclusion_rule": "Rudeness or direct rejection alone is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.intention.self_deprecating",
+      "source_name": "Self-Deprecating",
+      "dimension": "intention",
+      "source_locator": "section 2.2.2, page 5",
+      "source_definition_paraphrase": "Apparent self-praise conveys criticism of the speaker’s own failing.",
+      "inclusion_rule": "Identify the speaker as the target and cite the self-directed evaluative contrast.",
+      "exclusion_rule": "A literal admission of failure or first-person wording alone is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.intention.polite",
+      "source_name": "Polite",
+      "dimension": "intention",
+      "source_locator": "section 2.2.2, page 5",
+      "source_definition_paraphrase": "An outwardly courteous expression conveys criticism or disrespect.",
+      "inclusion_rule": "Cite the courteous surface and the incompatible critical meaning.",
+      "exclusion_rule": "Ordinary politeness or sincere praise is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.intention.situational",
+      "source_name": "Situational",
+      "dimension": "intention",
+      "source_locator": "section 2.2.2, page 5",
+      "source_definition_paraphrase": "Apparent enthusiasm expresses annoyance or stress about environmental demands.",
+      "inclusion_rule": "Identify the burden or circumstance being evaluated and its contrast with apparent enthusiasm.",
+      "exclusion_rule": "The mere presence of context does not establish this category.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.intention.dark",
+      "source_name": "Dark",
+      "dimension": "intention",
+      "source_locator": "section 2.2.2, page 5",
+      "source_definition_paraphrase": "Exaggerated optimism expresses cynicism or despair about persistent wider problems.",
+      "inclusion_rule": "Cite the larger problem, apparent optimism and supported pessimistic interpretation.",
+      "exclusion_rule": "A negative topic alone is insufficient; broader cynicism needs evidence.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.relationship.relational",
+      "source_name": "Relational",
+      "dimension": "relationship",
+      "source_locator": "section 2.2.3, page 5",
+      "source_definition_paraphrase": "Sarcasm conveys impatience within a familiar or friendly interaction while playfully accommodating another person.",
+      "inclusion_rule": "Cite evidence for the relational framing and the mixture of impatience and accommodation.",
+      "exclusion_rule": "Do not infer friendship or mutual acceptance from a smile alone.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.relationship.contextual",
+      "source_name": "Contextual",
+      "dimension": "relationship",
+      "source_locator": "section 2.2.3, page 5",
+      "source_definition_paraphrase": "An incident within an interaction supports a teasing evaluation understood through that immediate situation.",
+      "inclusion_rule": "Identify the incident and the statement’s teasing reinterpretation of it.",
+      "exclusion_rule": "General dependence on context is insufficient; cite the particular incident and interpersonal reading.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.conveying_emotions.defensiveness",
+      "source_name": "Defensiveness",
+      "dimension": "conveying_emotions",
+      "source_locator": "section 2.2.4, page 5",
+      "source_definition_paraphrase": "A perceived criticism prompts a sarcastic defense of one’s contribution or conduct.",
+      "inclusion_rule": "Identify the criticism or challenge and the defensive reply; first require independent support for sarcasm.",
+      "exclusion_rule": "Feeling criticized or a literal self-defense alone is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.conveying_emotions.critique",
+      "source_name": "Critique",
+      "dimension": "conveying_emotions",
+      "source_locator": "section 2.2.4, page 5",
+      "source_definition_paraphrase": "Sarcasm humorously evaluates a specific shortcoming or inadequate effort.",
+      "inclusion_rule": "Identify what is evaluated, the shortcoming and the ironic or mocking evaluative contrast.",
+      "exclusion_rule": "Direct negative evaluation alone is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.conveying_emotions.coping_mechanism",
+      "source_name": "Coping Mechanism",
+      "dimension": "conveying_emotions",
+      "source_locator": "section 2.2.4, page 5",
+      "source_definition_paraphrase": "Sarcasm is interpreted as managing stress or deflecting the emotional impact of criticism.",
+      "inclusion_rule": "Cite the stressor and the reply; mark emotional regulation as an inference with alternatives.",
+      "exclusion_rule": "Do not treat an unobserved improvement in emotion as fact.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    },
+    {
+      "id": "survey2026.conveying_emotions.social_commentary",
+      "source_name": "Social Commentary",
+      "dimension": "conveying_emotions",
+      "source_locator": "section 2.2.4, page 6",
+      "source_definition_paraphrase": "Sarcasm criticizes broader social or political conditions through humorous commentary.",
+      "inclusion_rule": "Identify the social issue and the critical stance, with evidence of sarcasm in the target.",
+      "exclusion_rule": "A political topic, joke or satire label alone is insufficient.",
+      "rule_origin": "project operational adaptation",
+      "source_verified": true
+    }
+  ],
+  "role": "Evidence for the step 5 binary decision",
+  "dimensions": {
+    "tone": [
+      "survey2026.tone.manic",
+      "survey2026.tone.impassive",
+      "survey2026.tone.brooding",
+      "survey2026.tone.obnoxious"
+    ],
+    "intention": [
+      "survey2026.intention.self_deprecating",
+      "survey2026.intention.polite",
+      "survey2026.intention.situational",
+      "survey2026.intention.dark"
+    ],
+    "relationship": [
+      "survey2026.relationship.relational",
+      "survey2026.relationship.contextual"
+    ],
+    "conveying_emotions": [
+      "survey2026.conveying_emotions.defensiveness",
+      "survey2026.conveying_emotions.critique",
+      "survey2026.conveying_emotions.coping_mechanism",
+      "survey2026.conveying_emotions.social_commentary"
+    ]
+  }
+}
