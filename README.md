@@ -3,7 +3,7 @@
 *Sarcasm and Humour Evaluation in Large Datasets using Observational Nuances*
 
 **IT:U Interdisciplinary Transformation University Austria**<br>
-Alan Cacique Tamariz · Sankhamala Pal · Shiyi Danny Wang · Varshith Chakrapani<br>
+Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
 [Experiment 1 · Target only](target-only/) · [Experiment 2 · With context](with-context/) · [Run the experiments](#reproduce-the-results)
