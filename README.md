@@ -6,53 +6,57 @@
 Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
-[Try a prompt](#try-a-prompt) · [Target only](target-only/) · [With context](with-context/) · [Results](#results) · [School submission v1.0](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+[Start here](#try-a-prompt) · [Update an existing copy](#update-an-existing-copy) · [Target only](target-only/) · [With context](with-context/) · [Results](#results) · [School submission v1.0](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
 
 ## Try a prompt
 
-Clone the current code. With Python 3.12 on Windows, macOS or Linux, preview the first input without downloading the model or videos.
+Use Git and Python 3.12. Windows, Linux and macOS support previews and scoring. **New predictions require an Apple Silicon Mac.**
+
+### 1. Get the current code
+
+**First time** · Open a terminal and clone the current version. If you have the school ZIP, clone into a separate folder. The ZIP predates `--prompt`.
 
 ```sh
 git clone https://github.com/Turandot41-WSY/SHELDON.git
 cd SHELDON
-python run.py with-context --prompt prompt.txt --preview
 ```
 
-[prompt.txt](prompt.txt) is an example about audience laughter. Save a copy as `my-prompt.txt` and replace the text with your own instructions. For multiple turns, put `[next]` on a line between prompts. The runner requests a JSON label on the last turn and saves every reply.
+Run the remaining commands inside `SHELDON`, beside `run.py`. On a fresh clone, [write your prompt](#2-write-and-preview-your-prompt).
 
-**New inference requires [Apple Silicon setup](#reproduce-the-results).** Use one of these commands after setup. With `--prompt`, the default is one clip.
+#### Update an existing copy
+
+In your existing `SHELDON` folder, run `git status --short`. Save any edits to `prompt.txt` as `my-prompt.txt`. Commit or stash changes to tracked files before updating.
 
 ```sh
-python run.py with-context --prompt my-prompt.txt --limit 5
-python run.py with-context --prompt my-prompt.txt --all
+git switch main
+git pull --ff-only origin main
 ```
 
-| To test | Choose |
-|---|---|
-| Target video and sound | `target-only` · 1,359 clips |
-| Also show the three earlier lines | `with-context` · 916 clips |
-| Compare the same random clips across designs | Use `--paired --seed 42 --limit 10` with each design. |
+Git ignores `my*.txt`, `data/` and `runs/`. To reuse a saved prompt, [activate your environment](#3-prepare-the-model-and-videos) and [run it](#4-run-your-first-experiment).
 
-By default, `--limit N` takes the first N clips in dataset order. Repeating a command resumes it. Increasing N reuses completed clips. Editing the prompt starts a separate run. Each score covers only the requested sample.
+### 2. Write and preview your prompt
 
-### Change one of the six steps
+Open [prompt.txt](prompt.txt) and choose **Save As** → **my-prompt.txt** beside `run.py`. Paste your instructions and save as UTF-8. For multiple turns, put `[next]` on its own line.
 
-Export a template for your design. Edit the text under any heading from `[system]` to `[P6]`. Keep the headings and use the same design when running it.
+```text
+Describe how the target speaker delivers the line.
+[next]
+Use the words and tone to decide whether the target is sarcastic.
+```
+
+Preview without videos or model weights. On Windows, replace `python3.12` with `py -3.12`.
 
 ```sh
-python run.py with-context --template my-steps.txt
-python run.py with-context --prompt my-steps.txt --limit 5
+python3.12 run.py with-context --prompt my-prompt.txt --preview
 ```
 
-A file containing only `[P5]` on the first line and a new decision prompt below it also works. The other steps keep their original prompts. A plain prompt runs its own conversation without the six steps or their ontologies.
+Check the clip ID, dialogue lines C1–C3 and your instructions. The runner adds a JSON label request to the final turn.
 
-**Output** · Open the printed `results.csv` for predictions and links to replies. Each method under `runs/` keeps its effective prompts in `settings.json`, the executed code in `source/` and the selected IDs in each sample's `selection.json`. Git ignores `runs/` and `my*.txt`.
+### 3. Prepare the model and videos
 
-## Reproduce the results
+Download [MUStARD++ Balanced](https://drive.google.com/file/d/1cSWh4oAzt63MNDe9kMuq_kOKRjjrq6QU/view?usp=drive_link) from the [dataset authors](https://github.com/spbanonymo/Sarcasm-Sight-and-Sound). Extract `utterance_videos/` into `data/` so that `data/utterance_videos/1_10004_u.mp4` exists. The [dialogue](with-context/SHELDON-context.jsonl) is included.
 
-Score the archived replies on any supported platform with `python run.py`. Use `--limit 5` for a subset. Without `--prompt` or `--videos`, this command reads the released records.
-
-For new predictions, extract `utterance_videos/` from [MUStARD++ Balanced](https://github.com/spbanonymo/Sarcasm-Sight-and-Sound) into `data/`. On an Apple Silicon Mac with Python 3.12, install the MLX runtime. The first inference downloads about 20 GiB of weights.
+**First setup on Mac** · The first prediction downloads about 20 GiB of weights.
 
 ```sh
 python3.12 -m venv .venv
@@ -60,7 +64,49 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Run the original six steps on one video. Replace `--limit 1` with `--all` for the whole design. Use `--videos PATH` for another video folder and `--weights PATH` for local model files.
+**Returning users** · Run `source .venv/bin/activate` in each new terminal. Repeat the install command if `requirements.txt` changed.
+
+For files stored elsewhere, append `--videos "/path/to/utterance_videos"` or `--weights "/path/to/weights"` to your run command.
+
+### 4. Run your first experiment
+
+Start with one clip. This is also the default when you use `--prompt` without a sample size.
+
+```sh
+python run.py with-context --prompt my-prompt.txt --limit 1
+```
+
+Open the `results.csv` path printed in the terminal. Compare `prediction` with `reference`. The `record` column gives the path to the model’s reply.
+
+| Goal | Command |
+|---|---|
+| First 10 clips with dialogue | `python run.py with-context --prompt my-prompt.txt --limit 10` |
+| All 916 clips with dialogue | `python run.py with-context --prompt my-prompt.txt --all` |
+| All 1,359 targets with video and sound only | `python run.py target-only --prompt my-prompt.txt --all` |
+
+To compare the same ten random clips, use `--paired --seed 42 --limit 10` with each design.
+
+**Try another idea** · Edit `my-prompt.txt`, save and repeat the command. A new prompt gets its own folder under `runs/`. With unchanged settings, increasing the limit runs only the extra clips.
+
+Each table covers only the IDs in `selection.json`. Its parent folder holds the prompts in `settings.json`, replies in `records/` and code in `source/`.
+
+### Change one of the six steps
+
+A plain prompt starts a new conversation. To keep the original pipeline, export its prompts once.
+
+```sh
+python run.py with-context --template my-steps.txt
+```
+
+Edit **my-steps.txt** under the heading you want, such as `[P5]` for the verdict. Keep the headings, save and run the same design. Reuse this file for later edits.
+
+```sh
+python run.py with-context --prompt my-steps.txt --limit 5
+```
+
+## Reproduce the results
+
+Run `python run.py` to score saved replies without loading the model. For fresh predictions with the original prompts, complete [setup](#3-prepare-the-model-and-videos) and choose a command below. Replace `--limit 1` with `--all` for the full design.
 
 ```sh
 python run.py target-only --videos data/utterance_videos --limit 1
