@@ -1,24 +1,11 @@
 """Run two independent decisions on the same conversation through P4."""
 
-import json
-import re
 from pathlib import Path
 
 from omni import ANSWER, ROOT, Engine, compact, read, turn
+from prompts import context_text, verdict
 
 MATERIALS = Path(__file__).resolve().parent.parent
-PROTOCOL = read(MATERIALS / "protocol.json")
-LABELS = ("sarcastic", "non_sarcastic")
-
-
-def context_text(item):
-    """Render only the three allowed source turns with stable evidence IDs."""
-    lines = ["Preceding dialogue, oldest to newest:"]
-    for number, row in enumerate(item["turns"], 1):
-        lines.append(
-            f"C{number} | {row['turn']} | {row['speaker']} | {row['utterance']}"
-        )
-    return "\n".join(lines)
 
 
 def questions(item, protocol):
@@ -30,35 +17,6 @@ def questions(item, protocol):
         MATERIALS / "directness-guide.md"
     ).read_text(encoding="utf-8")
     return prompts
-
-
-def parse_object(raw):
-    """Parse one JSON object, allowing a Markdown fence."""
-    value = raw.strip()
-    match = re.fullmatch(r"```(?:json)?\s*\n(.*?)\n```", value, re.S | re.I)
-    if match:
-        value = match[1]
-
-    def unique(pairs):
-        result = {}
-        for name, val in pairs:
-            if name in result:
-                raise ValueError("Duplicate JSON field: " + name)
-            result[name] = val
-        return result
-
-    parsed = json.loads(value, object_pairs_hook=unique)
-    if not isinstance(parsed, dict):
-        raise ValueError("Expected one JSON object")
-    return parsed
-
-
-def verdict(raw):
-    try:
-        label = parse_object(raw).get("label")
-        return label if label in LABELS else ""
-    except ValueError:
-        return ""
 
 
 class Experiment(Engine):
@@ -75,11 +33,11 @@ class Experiment(Engine):
             raise ValueError("MLX branch cache lengths differ")
 
     def run(self, path, item):
-        prompts = questions(item, PROTOCOL)
-        limits = PROTOCOL["max_new_tokens"]
+        prompts = questions(item, self.protocol)
+        limits = self.protocol["max_new_tokens"]
         survey = compact(read(MATERIALS / "sarcasm-ontology.json"))
         self.reset()
-        self.text(turn("system", PROTOCOL["system"]))
+        self.text(turn("system", self.protocol["system"]))
         self.embed(path, prompts["P1"])
 
         def ask(step, extra=""):
@@ -97,7 +55,7 @@ class Experiment(Engine):
         record = {"shared": shared}
         checkpoint = self.mark()
         ontology = "\n\nSarcasm ontology:\n" + survey
-        for branch in PROTOCOL["conditions"]:
+        for branch in self.protocol["conditions"]:
             self.restore(checkpoint)
             p5 = ask("P5", ontology if branch == "context-ontology" else "")
             record[branch] = {"P5": p5}

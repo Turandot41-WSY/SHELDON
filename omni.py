@@ -61,7 +61,7 @@ def decode(path):
     return (
         frames,
         audio,
-        dict(frame_times_s=times, audio_start_s=first, samples_16khz=len(audio)),
+        {"frame_times_s": times, "audio_start_s": first, "samples_16khz": len(audio)},
     )
 
 
@@ -73,10 +73,11 @@ ANSWER = "<|im_start|>assistant\n"
 
 
 class Engine:
-    def __init__(self, model):
+    def __init__(self, model, protocol):
         import mlx.core as mx
         from mlx_vlm import load
 
+        self.protocol = protocol
         self.mx = mx
         mx.set_cache_limit(2 * 1024**3)
         self.model, self.proc = load(str(model))

@@ -10,14 +10,11 @@ from pathlib import Path
 from omni import ANSWER, ROOT, Engine, compact, read, turn
 
 DESIGN = Path(__file__).resolve().parent.parent
-protocol = read(DESIGN / "protocol.json")
-SYSTEM = protocol["system"]
-LIMITS = protocol["max_new_tokens"]
 
 
 class Experiment(Engine):
-    def __init__(self, weights):
-        super().__init__(weights)
+    def __init__(self, weights, protocol):
+        super().__init__(weights, protocol)
         self.aprace = read(ROOT / "APRACE.json")
         self.survey = read(DESIGN / "sarcasm-ontology.json")
 
@@ -25,7 +22,7 @@ class Experiment(Engine):
         self.embed(path, self.question(1))
 
     def question(self, n):
-        s = protocol["prompts"][f"P{n}"]
+        s = self.protocol["prompts"][f"P{n}"]
         if n == 6:
             s += "\n" + compact(self.survey)
         return s
@@ -33,7 +30,7 @@ class Experiment(Engine):
     def begin(self, n, history):
         if n == 1:
             self.reset()
-            self.text(turn("system", SYSTEM))
+            self.text(turn("system", self.protocol["system"]))
             return self.feed(self.ids, self.features)
         if n == 2:
             self.reset()
@@ -41,7 +38,7 @@ class Experiment(Engine):
                 self.text(
                     turn(
                         "system",
-                        SYSTEM + "\nAPRACE.json for step 2:\n" + compact(self.aprace),
+                        self.protocol["system"] + "\nAPRACE.json for step 2:\n" + compact(self.aprace),
                     )
                 )
                 self.prefix = self.cache
@@ -59,7 +56,7 @@ class Experiment(Engine):
             if n == 6 and verdict(record["P5"]) != "sarcastic":
                 break
             key = f"P{n}"
-            raw = self.generate(self.begin(n, history), LIMITS[key])
+            raw = self.generate(self.begin(n, history), self.protocol["max_new_tokens"][key])
             history.append({"raw": raw})
             record[key] = raw
         if not verdict(record["P5"]):
@@ -98,11 +95,11 @@ def explicit_csv_verdict(raw):
         return None
     if not suffix and raw.rstrip().endswith(chr(96) * 3):
         last = next(csv.reader([lines[1]], skipinitialspace=True))[-1].strip()
-        if re.fullmatch(r"non[ _–—-]sarcastic|sarcastic", last, re.I):
+        if re.fullmatch(r"non[ _–—-]sarcastic|sarcastic", last, re.IGNORECASE):
             return re.sub(r"[ –—-]", "_", last.lower())
     pattern = r'\]\s*"?\s*,\s*"?(non[ _–—-]sarcastic|sarcastic)"?\s*'
     matches = list(
-        re.finditer(pattern + (r"(?=,)" if suffix else r"$"), lines[1], re.I)
+        re.finditer(pattern + (r"(?=,)" if suffix else r"$"), lines[1], re.IGNORECASE)
     )
     if len(matches) != 1 or not re.search(r',\s*"?\[', lines[1][: matches[0].start()]):
         return None
@@ -113,7 +110,7 @@ def verdict(raw):
     """Use only the explicit P5 label in a JSON object or a table."""
     try:
         return parse_label(raw)
-    except (ValueError, IndexError, csv.Error):
+    except (ValueError, TypeError, IndexError, csv.Error):
         return explicit_csv_verdict(raw) or ""
 
 
@@ -140,7 +137,7 @@ def parse_label(raw):
                     return m[1]
                 return '"' + compact(value).replace('"', '""') + '"'
 
-            s = re.sub(r"(?<=,)(\[[^\]\n]*\])(?=,|$)", array_field, s, flags=re.M)
+            s = re.sub(r"(?<=,)(\[[^\]\n]*\])(?=,|$)", array_field, s, flags=re.MULTILINE)
             fields = list(csv.reader(io.StringIO(s), skipinitialspace=True))
 
         def normalize(x):
@@ -163,7 +160,7 @@ def parse_label(raw):
     else:
         obj = json.loads(s)
     if not isinstance(obj, dict):
-        raise ValueError("Expected a JSON object")
+        raise TypeError("Expected a JSON object")
     label = re.sub(r"[-–— ]", "_", str(obj.get("label", "")).strip().lower())
     if label not in LABELS:
         raise ValueError("Missing P5 label")

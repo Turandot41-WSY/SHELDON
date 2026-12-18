@@ -4,6 +4,8 @@
 
 For each of 1,359 utterances, start a fresh conversation with the target video and its soundtrack. The reference label is used only for scoring.
 
+[Try your own prompt](../#try-a-prompt) with `python run.py target-only --prompt prompt.txt --limit 5`. The six steps below apply to the released protocol and its [editable template](../#change-one-of-the-six-steps).
+
 ![SHELDON midterm presentation, slide 35. The six stages end with conditional type assignment.](workflow.png)
 
 | Step | Model task |

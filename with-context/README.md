@@ -4,6 +4,8 @@
 
 Of 1,359 targets, 916 have at least three preceding nonempty dialogue rows. Pair each target clip and soundtrack with the [last three rows](SHELDON-context.jsonl), oldest first, keeping the supplied speaker labels. The model receives the prior dialogue as text. It never sees the reference transcript or label.
 
+[Try your own prompt](../#try-a-prompt) with `python run.py with-context --prompt prompt.txt --limit 5`. The six steps below apply to the released protocol and its [editable template](../#change-one-of-the-six-steps).
+
 ![SHELDON midterm presentation, slide 39. Two independent verdicts start from the same P4 history.](workflow.png)
 
 | Step | Model task |

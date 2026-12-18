@@ -6,15 +6,16 @@
 |---|---|
 | Weights | [MLX Community, 4 bit](https://huggingface.co/mlx-community/Qwen3-Omni-30B-A3B-Instruct-4bit/tree/93b3cbddd65ed4babff8f22fba491cdba7a21778) · affine groups of 64 |
 | Runtime | Apple M4 Pro, 48 GiB · Python 3.12.16 · MLX 0.32.5 · mlx-vlm 0.8.3 |
+| Custom text prompts | 512 tokens per turn, greedy decoding. Score the final JSON `label` as `sarcastic` or `non_sarcastic`. |
 | Target | Up to 8 frames at interval midpoints, at most 384 × 288 pixels · full audio at 16 kHz, mono |
 | Decoding | Greedy, temperature 0 · prefill in blocks of 256 tokens |
 | Context window | 65,536 tokens · three preceding turns in P1 |
 | Token limits, P1 to P6 | 700 / 950 / 350 / 750 / 320 / 400 |
 
-After [setup](../../#reproduce-the-results), run from the repository root.
+After [setup](../../#reproduce-the-results), run one target from the repository root. Replace `--limit 1` with `--all` for the full experiment.
 
 ```sh
-python run.py with-context --videos data/utterance_videos
+python run.py with-context --videos data/utterance_videos --limit 1
 ```
 
 Save the P4 cache position and restore it before each P5. Only the second branch receives the ontology at P5. Each positive verdict triggers its own P6.

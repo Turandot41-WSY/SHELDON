@@ -1,0 +1,3 @@
+Decide whether the target speaker is being sarcastic. Compare the words with
+the speaker's tone and facial expression. Use any preceding dialogue to
+interpret the target. Treat audience laughter as a distraction.
