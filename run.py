@@ -15,6 +15,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import random
 import tempfile
@@ -121,6 +122,8 @@ def arguments():
     parser.add_argument("--weights", type=Path, help="Local copy of the pinned MLX weights")
     size = parser.add_mutually_exclusive_group()
     size.add_argument("--limit", type=int, help="Number of clips, including resumed clips")
+    size.add_argument("--clip", help="Run one target by its dataset key, without .mp4")
+    parser.add_argument("--audio-mask", type=Path, help="Reviewed audio intervals by clip, in seconds")
     size.add_argument("--all", action="store_true", help="Use every clip in this design")
     parser.add_argument(
         "--paired", action="store_true", help="Use the same 916 targets for either design"
@@ -132,8 +135,13 @@ def arguments():
         parser.error("--limit requires a positive integer. Use --all for the full dataset.")
     if not args.design and (args.prompt or args.template or args.videos or args.preview):
         parser.error("Choose target-only or with-context")
+    if args.clip is not None and (not args.design or args.seed is not None):
+        parser.error("--clip requires one design and cannot be combined with --seed")
+    if args.audio_mask and not (args.videos or args.prompt):
+        parser.error("--audio-mask requires --videos or --prompt")
     if args.template and (
         args.prompt
+        or args.clip is not None
         or args.videos
         or args.preview
         or args.weights
@@ -146,13 +154,13 @@ def arguments():
         parser.error("Use --template FILE on its own with a design")
     if args.prompt:
         args.videos = args.videos or ROOT / "data" / "utterance_videos"
-        if not args.all and args.limit is None:
+        if not args.all and args.limit is None and args.clip is None:
             args.limit = 1
     if args.weights and not args.videos:
         parser.error("--weights requires --videos or --prompt")
     if (
         args.export
-        and (args.limit or args.paired or args.seed is not None or args.preview)
+        and (args.limit or args.clip is not None or args.paired or args.seed is not None or args.preview)
         and not args.videos
     ):
         parser.error("Use --export only for complete archived tables in their original order")
@@ -176,6 +184,33 @@ def select_items(items, limit, seed):
     return selected
 
 
+def audio_windows(path, items):
+    """Require a reviewed interval list for every selected clip.
+
+    Processing flow:
+    clip key -> ordered seconds from audio start -> reject overlaps and missing keys
+    """
+    from prompts import parse_object
+
+    windows = parse_object(path.read_text(encoding="utf-8-sig"))
+    for key in items:
+        intervals = windows.get(key)
+        if not isinstance(intervals, list):
+            raise TypeError(f"{path}: missing interval list for {key}")
+        previous = 0
+        for pair in intervals:
+            if not isinstance(pair, list) or len(pair) != 2:
+                raise ValueError(f"{key}: expected [start_seconds, end_seconds]")
+            for value in pair:
+                if type(value) not in (int, float) or not math.isfinite(value):
+                    raise ValueError(f"{key}: expected finite seconds")
+            start, end = pair
+            if not previous <= start < end:
+                raise ValueError(f"{key}: intervals must be positive in duration and cannot overlap")
+            previous = end
+    return windows
+
+
 def preview(protocol, items):
     """Show the first input without loading MLX or the video.
 
@@ -184,6 +219,8 @@ def preview(protocol, items):
     """
     key = next(iter(items))
     item = items[key]
+    if "audio_mask_s" in protocol:
+        print("Audio mask in seconds:", protocol["audio_mask_s"][key])
     print(f"Preview only. First target: {key}.mp4\n[system]\n{protocol['system']}")
     if "turns" in protocol:
         for i, prompt in enumerate(custom_turns(protocol, item), 1):
@@ -259,6 +296,8 @@ def run_directory(args, protocol):
     method = "six-steps"
     if "turns" in protocol:
         method = "custom"
+    if "audio_mask_s" in protocol:
+        method += "-masked"
     directory = ROOT / "runs" / args.design / f"{method}-{signature[:16]}"
     # Save the executed source and shared materials alongside the effective prompts.
     for path in files:
@@ -285,6 +324,8 @@ def generate(args, module, items, protocol):
 
     directory = run_directory(args, protocol)
     selection = "all"
+    if args.clip:
+        selection = args.clip
     if args.limit is not None:
         selection = f"first-{args.limit}"
     if args.paired:
@@ -390,7 +431,14 @@ def main():
             pool = dict.fromkeys(context)
         else:
             pool = dict.fromkeys(refs)
-        items = select_items(pool, args.limit, args.seed)
+        if args.clip is not None:
+            if args.clip not in pool:
+                raise ValueError(f"Unknown clip for {design}: {args.clip}")
+            items = {args.clip: pool[args.clip]}
+        else:
+            items = select_items(pool, args.limit, args.seed)
+        if args.audio_mask:
+            protocol["audio_mask_s"] = audio_windows(args.audio_mask, items)
         print(f"{design} | {len(items)} of {len(pool)} clips")
         if args.preview:
             preview(protocol, items)
@@ -445,5 +493,5 @@ if __name__ == "__main__":
             f"{error}. For new predictions, install requirements.txt on Apple Silicon. "
             "Use --preview to inspect your prompt offline."
         ) from None
-    except (OSError, ValueError) as error:
+    except (OSError, TypeError, ValueError) as error:
         raise SystemExit(f"Error: {error}") from None

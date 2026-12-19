@@ -1,0 +1,3 @@
+Classify only the target speaker's utterance in the clip. Use the preceding
+dialogue to interpret the target. Include the target words in "quote" and
+give the strongest reason for the label in "reason" in the same JSON object.

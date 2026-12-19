@@ -92,17 +92,26 @@ Each table covers only the IDs in `selection.json`. Its parent folder holds the 
 
 ### Change one of the six steps
 
-A plain prompt starts a new conversation. To keep the original pipeline, export its prompts once.
+Run the [original six prompts](target-only/original-six-steps.txt) on the first clip. This file includes the system instruction and P1–P6 verbatim. P6 runs only when P5 predicts sarcasm.
 
 ```sh
-python run.py with-context --template my-steps.txt
+python run.py target-only --prompt target-only/original-six-steps.txt --limit 1
 ```
 
-Edit **my-steps.txt** under the heading you want, such as `[P5]` for the verdict. Keep the headings, save and run the same design. Reuse this file for later edits.
+To change one step, save the file as `my-steps.txt` beside `run.py`. Edit the instructions under `[P5]` to test a different decision rule. Keep the section headings.
 
 ```sh
-python run.py with-context --prompt my-steps.txt --limit 5
+python run.py target-only --prompt my-steps.txt --limit 5
 ```
+
+For the **context** version, export its prompts once. Edit `my-context.txt` before the second command.
+
+```sh
+python run.py with-context --template my-context.txt
+python run.py with-context --prompt my-context.txt --limit 5
+```
+
+[Test background laughter and inspect RDF evidence](with-context/#graph-and-audio-experiments) · Select one clip with `--clip 1_S10E04_105_u` in place of `--limit`.
 
 ## Reproduce the results
 
@@ -140,10 +149,12 @@ SHELDON/
 ├── README.md, prompt.txt              Start here for a new prompt
 ├── target-only/                       Experiment 1
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
+│   ├── original-six-steps.txt          Editable copy of the original prompts
 │   └── README.md, workflow.png, protocol.json, sarcasm-ontology.json
 ├── with-context/                      Experiment 2
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
 │   ├── README.md, workflow.png, protocol.json, sarcasm-ontology.json
+│   ├── code/                           Optional graph and audio experiments
 │   └── SHELDON-context.jsonl, directness-guide.md
 └── run.py, prompts.py, omni.py, requirements.txt, APRACE.json, references.csv
 ```

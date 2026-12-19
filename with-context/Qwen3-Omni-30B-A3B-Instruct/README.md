@@ -26,3 +26,7 @@ Save the P4 cache position and restore it before each P5. Only the second branch
 | Context + ontology | 555/916 | 60.59% | 253/422 | 162 | 47 |
 
 The parser accepts an explicit binary label in one JSON object. Macro F1 was 63.33% on 913 valid Context labels and 63.75% on 869 valid Context + ontology labels.
+
+## Audience laughter
+
+The [optional study](../code/) uses the same weights and greedy decoding. Each text replay allows 80 tokens for relation choices and 240 for the verdict. Compare [audio edits](audio-comparison.csv) with [text replays](audience-comparison.csv). The [example graph](1_S10E04_105_u.ttl) shows the citations for one decision.

@@ -1,0 +1,24 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:sheldon:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+s:LinkShape a sh:NodeShape ;
+    sh:targetClass rdf:Statement ;
+    sh:property [ sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path rdf:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path s:category ; sh:minCount 1 ; sh:maxCount 1 ; sh:class s:ApraceClass ] ;
+    sh:property [ sh:path s:supportedBy ; sh:minCount 1 ; sh:class s:Evidence ] .
+
+s:EvidenceShape a sh:NodeShape ;
+    sh:targetClass s:Evidence ;
+    sh:property [ sh:path s:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path s:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+s:DecisionShape a sh:NodeShape ;
+    sh:targetClass s:Decision ;
+    sh:property [ sh:path s:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("sarcastic" "non_sarcastic") ] ;
+    sh:or ( [ sh:property [ sh:path s:cites ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path s:uses ; sh:minCount 1 ] ] ) ;
+    sh:property [ sh:path s:cites ; sh:class s:Evidence ] ;
+    sh:property [ sh:path s:uses ; sh:class rdf:Statement ] .

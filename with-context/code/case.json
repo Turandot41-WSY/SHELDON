@@ -1,0 +1,6 @@
+{
+  "clip": "1_S10E04_105_u",
+  "target": "T04",
+  "audience": ["A01"],
+  "control": {"id": "V01", "remove": "blue "}
+}

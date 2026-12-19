@@ -1,0 +1,15 @@
+PREFIX s: <urn:sheldon:>
+SELECT DISTINCT ?clip ?branch ?label ?route ?link ?evidence ?text
+WHERE {
+  ?decision a s:Decision ; s:clip ?clip ; s:branch ?branch ; s:label ?label .
+  {
+    ?decision s:cites ?item .
+    BIND("direct" AS ?route)
+  } UNION {
+    ?decision s:uses ?edge .
+    ?edge s:id ?link ; s:supportedBy ?item .
+    BIND("explicit link" AS ?route)
+  }
+  ?item a s:Evidence ; s:id ?evidence ; s:text ?text .
+}
+ORDER BY ?clip ?branch ?route ?link ?evidence

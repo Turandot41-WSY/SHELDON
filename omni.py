@@ -65,6 +65,33 @@ def decode(path):
     )
 
 
+def mask_audio(audio, intervals):
+    """Mute reviewed intervals on the decoded 16 kHz timeline, preserving duration.
+
+    Processing flow:
+    seconds from first sample -> half-open sample ranges -> fade inside each range
+    """
+    import numpy as np
+
+    edited = audio.copy()
+    for start, end in intervals:
+        left, right = round(start * 16000), round(end * 16000)
+        if not 0 <= left < right <= len(audio):
+            raise ValueError(f"Invalid audio interval {start} to {end} s for {len(audio)/16000} s")
+        edited[left:right] = 0
+        # A 10 ms taper reduces clicks. Never change samples outside the window.
+        width = min(160, (right - left) // 3)
+        if width >= 2:
+            fade = (1 + np.cos(np.linspace(0, np.pi, width))) / 2
+            if left:
+                edited[left:left+width] = audio[left:left+width] * fade
+            if right < len(audio):
+                edited[right-width:right] = audio[right-width:right] * fade[::-1]
+    if not np.any(edited):
+        raise ValueError("Mask removes the entire audio signal")
+    return edited
+
+
 def turn(role, text):
     return "<|im_start|>" + role + "\n" + text + "<|im_end|>\n"
 
@@ -142,6 +169,8 @@ class Engine:
 
     def embed(self, path, prompt):
         frames, audio, meta = decode(path)
+        if "audio_mask_s" in self.protocol:
+            audio = mask_audio(audio, self.protocol["audio_mask_s"][path.stem])
         slots = "".join(
             f"{t:.3f}s <|vision_start|><|image_pad|><|vision_end|>\n"
             for t in meta["frame_times_s"]

@@ -1,0 +1,105 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s: <urn:sheldon:> .
+
+<urn:sheldon:aprace:Activities> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities" .
+
+<urn:sheldon:aprace:Activities.Act> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.Act" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities> .
+
+<urn:sheldon:aprace:Activities.Act.Communication> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.Act.Communication" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.Act> .
+
+<urn:sheldon:aprace:Evaluation> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Evaluation" .
+
+<urn:sheldon:1_S10E04_105_u:decision:all_cues> a s:Decision ;
+    s:branch "all_cues" ;
+    s:cites <urn:sheldon:1_S10E04_105_u:evidence:C2>,
+        <urn:sheldon:1_S10E04_105_u:evidence:C3>,
+        <urn:sheldon:1_S10E04_105_u:evidence:T04> ;
+    s:clip "1_S10E04_105_u" ;
+    s:label "sarcastic" ;
+    s:uses <urn:sheldon:1_S10E04_105_u:edge:E1>,
+        <urn:sheldon:1_S10E04_105_u:edge:E2> .
+
+<urn:sheldon:1_S10E04_105_u:evidence:A01> a s:Evidence ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "A01" ;
+    s:modality "A" ;
+    s:source "0.170s" ;
+    s:speaker "Unspecified" ;
+    s:text "Audience laughter." .
+
+<urn:sheldon:1_S10E04_105_u:evidence:C1> a s:Evidence ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "C1" ;
+    s:modality "context" ;
+    s:source "T01" ;
+    s:speaker "Unspecified" ;
+    s:text "I have to say, I am happy with your ob-gyn." .
+
+<urn:sheldon:1_S10E04_105_u:evidence:V01> a s:Evidence ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "V01" ;
+    s:modality "V" ;
+    s:source "0.170s" ;
+    s:speaker "Unspecified" ;
+    s:text "A man in a blue jacket and patterned sweater stands in a kitchen, looking towards the camera." .
+
+<urn:sheldon:1_S10E04_105_u:edge:E1> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S10E04_105_u:evidence:C3> ;
+    rdf:predicate <urn:sheldon:relation:respondsTo> ;
+    rdf:subject <urn:sheldon:1_S10E04_105_u:evidence:T04> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "E1" ;
+    s:supportedBy <urn:sheldon:1_S10E04_105_u:evidence:C3>,
+        <urn:sheldon:1_S10E04_105_u:evidence:T04> ;
+    s:uncertainty "Model hypothesis from the target and the cited turn" .
+
+<urn:sheldon:1_S10E04_105_u:edge:E2> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S10E04_105_u:evidence:C2> ;
+    rdf:predicate <urn:sheldon:relation:evaluates> ;
+    rdf:subject <urn:sheldon:1_S10E04_105_u:evidence:T04> ;
+    s:category <urn:sheldon:aprace:Evaluation> ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "E2" ;
+    s:supportedBy <urn:sheldon:1_S10E04_105_u:evidence:C2>,
+        <urn:sheldon:1_S10E04_105_u:evidence:T04> ;
+    s:uncertainty "Model hypothesis from the target and the cited turn" .
+
+<urn:sheldon:relation:evaluates> rdfs:label "evaluates" .
+
+<urn:sheldon:relation:respondsTo> rdfs:label "respondsTo" .
+
+<urn:sheldon:1_S10E04_105_u:evidence:C2> a s:Evidence ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "C2" ;
+    s:modality "context" ;
+    s:source "T02" ;
+    s:speaker "Unspecified" ;
+    s:text "Cool. 'Cause she says you're doing a great job as" .
+
+<urn:sheldon:1_S10E04_105_u:evidence:C3> a s:Evidence ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "C3" ;
+    s:modality "context" ;
+    s:source "T03" ;
+    s:speaker "Unspecified" ;
+    s:text "\"weird friend who doesn't have to be at every appointment.\"" .
+
+<urn:sheldon:1_S10E04_105_u:evidence:T04> a s:Evidence ;
+    s:clip "1_S10E04_105_u" ;
+    s:id "T04" ;
+    s:modality "T" ;
+    s:source "0.170s" ;
+    s:speaker "Unspecified" ;
+    s:text "I'm the son of a gynecologist." .
