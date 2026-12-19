@@ -407,7 +407,7 @@ def paired(paths, contexts, folder, weights):
     Processing flow:
     selected cases -> vary audience and links within each clip -> attach labels for scoring
     """
-    from probe import load_engine, probe
+    from decisions.probe import load_engine, probe
 
     selected, excluded = select_cases(paths, contexts)
     save_json(folder / "selection.json", {"clips": list(selected), "excluded": excluded})
@@ -473,6 +473,7 @@ def main():
     source.mkdir()
     for path in [
         *HERE.glob("*.py"),
+        HERE / "decisions" / "probe.py",
         HERE / "shapes.ttl",
         HERE / "trace.rq",
         HERE / "requirements.txt",
@@ -480,7 +481,11 @@ def main():
         ROOT / "run.py",
         ROOT / "omni.py",
     ]:
-        shutil.copyfile(path, source / path.name)
+        target = source / path.name
+        if path.parent.name == "decisions":
+            target = source / "decisions" / path.name
+            target.parent.mkdir(exist_ok=True)
+        shutil.copyfile(path, target)
     hashes = {}
     for key_id, path in paths.items():
         hashes[key_id] = digest(path)
@@ -501,7 +506,7 @@ def main():
     elif args.action == "paired":
         paired(paths, contexts, folder, args.weights)
     else:
-        from probe import load_engine, probe
+        from decisions.probe import load_engine, probe
 
         p1 = obj(read(paths[key])["shared"]["P1"])
         facts, ambiguous = observations(contexts[key], p1)

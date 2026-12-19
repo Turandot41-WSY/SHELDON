@@ -6,7 +6,20 @@
 Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
-[Start here](#try-a-prompt) · [Update an existing copy](#update-an-existing-copy) · [Target only](target-only/) · [With context](with-context/) · [Results](#results) · [School submission v1.0](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+[Trace a decision](#trace-a-decision) · [Start here](#try-a-prompt) · [Update an existing copy](#update-an-existing-copy) · [Target only](target-only/) · [With context](with-context/) · [Results](#results) · [School submission v1.0](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+
+## Trace a decision
+
+From the [current checkout](#1-get-the-current-code), use Python 3.12 to rebuild the graph and both decisions offline. This example needs neither videos nor model weights.
+
+```sh
+python -m pip install -r with-context/code/requirements.txt
+python run.py with-context --graph --replay --clip 1_7357_u
+```
+
+**905 of 916 clips** have a complete path for both decisions. Open `results.csv` in the printed folder. Follow `edge` to `cue` and `cue_source`. Replace `--clip 1_7357_u` with `--all` for all 916 clips.
+
+[Run your own graph prompt](with-context/code/decisions/) · [All decisions](with-context/Qwen3-Omni-30B-A3B-Instruct/graph/results.csv) · [Coverage and accuracy](with-context/Qwen3-Omni-30B-A3B-Instruct/#graph-decisions)
 
 ## Try a prompt
 
@@ -154,7 +167,7 @@ SHELDON/
 ├── with-context/                      Experiment 2
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
 │   ├── README.md, workflow.png, protocol.json, sarcasm-ontology.json
-│   ├── code/                           Optional graph and audio experiments
+│   ├── code/                           Graph decisions, evidence and audio tests
 │   └── SHELDON-context.jsonl, directness-guide.md
 └── run.py, prompts.py, omni.py, requirements.txt, APRACE.json, references.csv
 ```

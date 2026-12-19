@@ -1,0 +1,196 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s: <urn:sheldon:> .
+
+<urn:sheldon:aprace:Activities> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities" .
+
+<urn:sheldon:aprace:Activities.Act> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.Act" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities> .
+
+<urn:sheldon:aprace:Activities.Act.Communication> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.Act.Communication" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.Act> .
+
+<urn:sheldon:aprace:Activities.InteractionMode> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Nonverbal> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Nonverbal" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.EntireBody> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Nonverbal.EntireBody" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.Mimicry> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Nonverbal.Mimicry" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Paraverbal> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Paraverbal" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode> .
+
+<urn:sheldon:1_7357_u:decision:context> a s:Decision ;
+    s:branch "context" ;
+    s:clip "1_7357_u" ;
+    s:input """E3 possibleReplyTo: SHELDON: Oh, you have no idea how annoying this is.
+Target: I'm starting to get a sense of it.
+Is the target utterance sarcastic? Answer Yes or No.""" ;
+    s:label "sarcastic" ;
+    s:selection "Qwen3 selected E3 before classification" ;
+    s:uses <urn:sheldon:1_7357_u:edge:E3> .
+
+<urn:sheldon:1_7357_u:decision:context-ontology> a s:Decision ;
+    s:branch "context-ontology" ;
+    s:clip "1_7357_u" ;
+    s:input """E3 possibleReplyTo: SHELDON: Oh, you have no idea how annoying this is.
+Target: I'm starting to get a sense of it.
+Is the target utterance sarcastic? Answer Yes or No.""" ;
+    s:label "sarcastic" ;
+    s:selection "Qwen3 selected E3 before classification" ;
+    s:uses <urn:sheldon:1_7357_u:edge:E3> .
+
+<urn:sheldon:1_7357_u:edge:E1> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_7357_u:evidence:C1> ;
+    rdf:predicate <urn:sheldon:relation:possibleReplyTo> ;
+    rdf:subject <urn:sheldon:1_7357_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_7357_u" ;
+    s:id "E1" ;
+    s:supportedBy <urn:sheldon:1_7357_u:evidence:C1>,
+        <urn:sheldon:1_7357_u:evidence:T> ;
+    s:uncertainty "Candidate evidence for the target. Relevance is not established." .
+
+<urn:sheldon:1_7357_u:edge:E2> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_7357_u:evidence:C2> ;
+    rdf:predicate <urn:sheldon:relation:possibleReplyTo> ;
+    rdf:subject <urn:sheldon:1_7357_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_7357_u" ;
+    s:id "E2" ;
+    s:supportedBy <urn:sheldon:1_7357_u:evidence:C2>,
+        <urn:sheldon:1_7357_u:evidence:T> ;
+    s:uncertainty "Candidate evidence for the target. Relevance is not established." .
+
+<urn:sheldon:1_7357_u:edge:E4> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_7357_u:evidence:voice> ;
+    rdf:predicate <urn:sheldon:relation:deliveredWith> ;
+    rdf:subject <urn:sheldon:1_7357_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.InteractionMode.Paraverbal> ;
+    s:clip "1_7357_u" ;
+    s:id "E4" ;
+    s:supportedBy <urn:sheldon:1_7357_u:evidence:T>,
+        <urn:sheldon:1_7357_u:evidence:voice> ;
+    s:uncertainty "Candidate evidence for the target. Relevance is not established." .
+
+<urn:sheldon:1_7357_u:edge:E5> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_7357_u:evidence:face> ;
+    rdf:predicate <urn:sheldon:relation:accompaniedByExpression> ;
+    rdf:subject <urn:sheldon:1_7357_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.Mimicry> ;
+    s:clip "1_7357_u" ;
+    s:id "E5" ;
+    s:supportedBy <urn:sheldon:1_7357_u:evidence:T>,
+        <urn:sheldon:1_7357_u:evidence:face> ;
+    s:uncertainty "Candidate evidence for the target. Relevance is not established." .
+
+<urn:sheldon:1_7357_u:edge:E6> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_7357_u:evidence:body> ;
+    rdf:predicate <urn:sheldon:relation:accompaniedByMovement> ;
+    rdf:subject <urn:sheldon:1_7357_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.EntireBody> ;
+    s:clip "1_7357_u" ;
+    s:id "E6" ;
+    s:supportedBy <urn:sheldon:1_7357_u:evidence:T>,
+        <urn:sheldon:1_7357_u:evidence:body> ;
+    s:uncertainty "Candidate evidence for the target. Relevance is not established." .
+
+<urn:sheldon:relation:accompaniedByExpression> rdfs:label "accompaniedByExpression" .
+
+<urn:sheldon:relation:accompaniedByMovement> rdfs:label "accompaniedByMovement" .
+
+<urn:sheldon:relation:deliveredWith> rdfs:label "deliveredWith" .
+
+<urn:sheldon:1_7357_u:edge:E3> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_7357_u:evidence:C3> ;
+    rdf:predicate <urn:sheldon:relation:possibleReplyTo> ;
+    rdf:subject <urn:sheldon:1_7357_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_7357_u" ;
+    s:id "E3" ;
+    s:supportedBy <urn:sheldon:1_7357_u:evidence:C3>,
+        <urn:sheldon:1_7357_u:evidence:T> ;
+    s:uncertainty "Candidate evidence for the target. Relevance is not established." .
+
+<urn:sheldon:1_7357_u:evidence:C1> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "C1" ;
+    s:modality "context" ;
+    s:origin "with-context/SHELDON-context.jsonl#1_7357_u T02 row 1307" ;
+    s:source "T02 row 1307" ;
+    s:speaker "LEONARD" ;
+    s:text "Maybe your tongue is shrinking." .
+
+<urn:sheldon:1_7357_u:evidence:C2> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "C2" ;
+    s:modality "context" ;
+    s:origin "with-context/SHELDON-context.jsonl#1_7357_u T03 row 1308" ;
+    s:source "T03 row 1308" ;
+    s:speaker "SHELDON" ;
+    s:text "Nope." .
+
+<urn:sheldon:1_7357_u:evidence:C3> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "C3" ;
+    s:modality "context" ;
+    s:origin "with-context/SHELDON-context.jsonl#1_7357_u T04 row 1309" ;
+    s:source "T04 row 1309" ;
+    s:speaker "SHELDON" ;
+    s:text "Oh, you have no idea how annoying this is." .
+
+<urn:sheldon:1_7357_u:evidence:body> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "body" ;
+    s:modality "body" ;
+    s:origin "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_7357_u.json#P1.body" ;
+    s:source "P1.body" ;
+    s:text "Sitting still, looking at the laptop." .
+
+<urn:sheldon:1_7357_u:evidence:face> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "face" ;
+    s:modality "face" ;
+    s:origin "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_7357_u.json#P1.face" ;
+    s:source "P1.face" ;
+    s:text "Neutral to slightly pensive." .
+
+<urn:sheldon:1_7357_u:evidence:voice> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "voice" ;
+    s:modality "voice" ;
+    s:origin "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_7357_u.json#P1.voice" ;
+    s:source "P1.voice" ;
+    s:text "Calm, conversational." .
+
+<urn:sheldon:relation:possibleReplyTo> rdfs:label "possibleReplyTo" .
+
+<urn:sheldon:1_7357_u:evidence:T> a s:Evidence ;
+    s:clip "1_7357_u" ;
+    s:id "T" ;
+    s:modality "T" ;
+    s:origin "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_7357_u.json#P1.speech" ;
+    s:source "P1.speech" ;
+    s:text "I'm starting to get a sense of it." ;
+    s:video "utterance_videos/1_7357_u.mp4" .

@@ -2,6 +2,10 @@
 
 [Qwen3 Omni settings](./Qwen3-Omni-30B-A3B-Instruct/) · [Six prompts](protocol.json) · [Predictions](./Qwen3-Omni-30B-A3B-Instruct/results.csv) · [Example 1_7449_u](./Qwen3-Omni-30B-A3B-Instruct/records/1/1_7449_u.json)
 
+**For traceable decisions**, [run the graph experiment](code/decisions/). Qwen3 selects a link before classification. The [results](Qwen3-Omni-30B-A3B-Instruct/graph/results.csv) show both endpoints, the source fields and the verdict without that link.
+
+## Original six steps
+
 Of 1,359 targets, 916 have at least three preceding nonempty dialogue rows. Pair each target clip and soundtrack with the [last three rows](SHELDON-context.jsonl), oldest first, keeping the supplied speaker labels. The model receives the prior dialogue as text. It never sees the reference transcript or label.
 
 [Try your own prompt](../#try-a-prompt) with `python run.py with-context --prompt prompt.txt --limit 5`. The six steps below apply to the released protocol and its [editable template](../#change-one-of-the-six-steps).

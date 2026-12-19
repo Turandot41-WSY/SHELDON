@@ -2,6 +2,7 @@
 
 Call tree:
 main()
+|-- arguments -> run_graph (optional evidence routing)
 |-- arguments -> write_template (optional text export)
 |-- load_protocol + select_items -> preview (no model) or continue
 |-- experiment -> import the design's Qwen3 module
@@ -18,6 +19,7 @@ import json
 import math
 import os
 import random
+import sys
 import tempfile
 from pathlib import Path
 
@@ -116,6 +118,9 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("design", choices=DESIGNS, nargs="?")
     parser.add_argument("--prompt", type=Path, help="Text file for a new experiment")
+    parser.add_argument("--graph", action="store_true", help="Select RDF evidence for fresh context decisions")
+    parser.add_argument("--transcripts", type=Path, help="Optional KEY,SENTENCE CSV for the graph experiment")
+    parser.add_argument("--replay", action="store_true", help="Rebuild the released graph decisions offline")
     parser.add_argument("--template", type=Path, help="Save the six editable steps and exit")
     parser.add_argument("--preview", action="store_true", help="Show the first input offline")
     parser.add_argument("--videos", type=Path, help="Folder of target MP4s")
@@ -133,6 +138,20 @@ def arguments():
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit requires a positive integer. Use --all for the full dataset.")
+    if args.transcripts and not args.graph:
+        parser.error("--transcripts requires with-context --graph")
+    if args.replay and not args.graph:
+        parser.error("--replay requires with-context --graph")
+    if args.graph:
+        if args.design != "with-context" or args.template or args.export or args.videos or args.audio_mask:
+            parser.error("Use with-context --graph with saved P1 observations and the supplied turns")
+        if args.replay and (args.prompt or args.weights):
+            parser.error("--replay uses the released prompt and saved scores")
+        if args.clip is not None and args.seed is not None:
+            parser.error("Select a single clip or a shuffled sample")
+        if not args.all and args.limit is None and args.clip is None:
+            args.limit = 1
+        return args
     if not args.design and (args.prompt or args.template or args.videos or args.preview):
         parser.error("Choose target-only or with-context")
     if args.clip is not None and (not args.design or args.seed is not None):
@@ -411,6 +430,15 @@ def main():
     arguments -> template or sample -> preview, inference or archived replies -> scores
     """
     args = arguments()
+    if args.graph:
+        code = ROOT / "with-context" / "code"
+        sys.path[:0] = [str(code / "decisions"), str(code)]
+        try:
+            from entry import run_graph
+        except ModuleNotFoundError as exc:
+            raise SystemExit(f"{exc}. Install with python -m pip install -r with-context/code/requirements.txt") from None
+        run_graph(args)
+        return
     if args.template:
         write_template(args.design, args.template)
         print(f"Edit {args.template}, then use --prompt {args.template}")

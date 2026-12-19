@@ -1,5 +1,7 @@
 # Testing the effect of audience laughter
 
+For the full set of 916 targets, see [Graph decisions](decisions/). The 17 clips below were selected for a separate experiment on laughter.
+
 [Run the experiments](../#graph-and-audio-experiments) · [Archived example](../Qwen3-Omni-30B-A3B-Instruct/records/1/1_S10E04_105_u.json) · [RDF example](../Qwen3-Omni-30B-A3B-Instruct/1_S10E04_105_u.ttl)
 
 The original Context verdict for `1_S10E04_105_u` cited only `A01` and placed laughter after the line. Laughter was already audible before the speaker began. The reference label is `non_sarcastic`.
@@ -45,7 +47,7 @@ A missing citation leaves actual use unknown. In the example, both proposed rela
 
 ## Why these tools
 
-[Graph implementation](graph_store.py) · [Validation rules](shapes.ttl) · [Decision prompts](probe.py)
+[Graph implementation](graph_store.py) · [Validation rules](shapes.ttl) · [Decision prompts](decisions/probe.py)
 
 - Bryon Jacob’s [knowledge layer](https://bryon.io/why-rdf-is-the-natural-knowledge-layer-for-ai-systems-a5fd0b43d4c5) and [triples](https://bryon.io/rdf-triples-smallest-atom-of-meaning-largest-scope-of-use-339b1e5f3661) explain the shared identifiers. RDFLib gives each clip its own evidence IDs. [RDF statements](https://www.w3.org/TR/rdf-schema/#ch_reificationvocab) let us attach evidence to a proposed relation.
 - [RDFS and OWL](https://bryon.io/from-facts-to-knowledge-the-layer-cake-of-rdfs-and-owl-e84819d8075d) distinguish vocabulary from inference. We use RDFS for the APRACE hierarchy and [SHACL](https://www.w3.org/TR/shacl/#ClassConstraintComponent) for missing or invalid references. No ontology rule assigns sarcasm.
