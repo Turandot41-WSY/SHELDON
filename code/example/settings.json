@@ -1,0 +1,13 @@
+{
+  "model": "mlx-community/Qwen3-Omni-30B-A3B-Instruct-4bit",
+  "revision": "local",
+  "dataset": "context",
+  "keys": [
+    "1_S11E16_170_u"
+  ],
+  "seed": null,
+  "max_new_tokens": 128,
+  "decoding": "greedy",
+  "backend": "mlx",
+  "weights": "93b3cbddd65ed4babff8f22fba491cdba7a21778"
+}

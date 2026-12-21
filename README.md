@@ -6,136 +6,172 @@
 Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
-[Trace a decision](#trace-a-decision) · [Start here](#try-a-prompt) · [Update an existing copy](#update-an-existing-copy) · [Target only](target-only/) · [With context](with-context/) · [Results](#results) · [School submission v1.0](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+[Try a prompt](#try-a-prompt) · [Read a real run](code/example/clips/1_S11E16_170_u/review.md) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
 
-## Trace a decision
+Use `python run.py chain` to compare prompts and local chat models. The runner builds an RDF graph from recorded observations, asks the model to choose a link, then starts a fresh conversation with the target and that link. APRACE guides the social analysis. The Sarcasm Ontology supplies the definition and subtypes for the decision.
 
-From the [current checkout](#1-get-the-current-code), use Python 3.12 to rebuild the graph and both decisions offline. This example needs neither videos nor model weights.
+| Dataset | Clips | What the chain receives |
+|---|---:|---|
+| `--dataset full` | 1,359 | Target words and available voice, face and body descriptions from [P1](target-only/Qwen3-Omni-30B-A3B-Instruct/records/) |
+| `--dataset context` | 916 | The same observations plus [three earlier dialogue turns](with-context/SHELDON-context.jsonl) |
 
-```sh
-python -m pip install -r with-context/code/requirements.txt
-python run.py with-context --graph --replay --clip 1_7357_u
-```
-
-**905 of 916 clips** have a complete path for both decisions. Open `results.csv` in the printed folder. Follow `edge` to `cue` and `cue_source`. Replace `--clip 1_7357_u` with `--all` for all 916 clips.
-
-[Run your own graph prompt](with-context/code/decisions/) · [All decisions](with-context/Qwen3-Omni-30B-A3B-Instruct/graph/results.csv) · [Coverage and accuracy](with-context/Qwen3-Omni-30B-A3B-Instruct/#graph-decisions)
+Both sets are included. The released inputs yield a graph path for 1,357 full targets and 915 context targets. These counts describe evidence availability before inference. Changing the chat model keeps the recorded observations fixed. For fresh video analysis use the [original experiment](#reproduce-the-results).
 
 ## Try a prompt
 
-Use Git and Python 3.12. Windows, Linux and macOS support previews and scoring. **New predictions require an Apple Silicon Mac.**
-
-### 1. Get the current code
-
-**First time** · Open a terminal and clone the current version. If you have the school ZIP, clone into a separate folder. The ZIP predates `--prompt`.
+### Get the current code
 
 ```sh
 git clone https://github.com/Turandot41-WSY/SHELDON.git
 cd SHELDON
 ```
 
-Run the remaining commands inside `SHELDON`, beside `run.py`. On a fresh clone, [write your prompt](#2-write-and-preview-your-prompt).
+Run all commands beside `run.py` using Python 3.12.
 
 #### Update an existing copy
 
-In your existing `SHELDON` folder, run `git status --short`. Save any edits to `prompt.txt` as `my-prompt.txt`. Commit or stash changes to tracked files before updating.
+Save your own prompts as `my-*.txt`. Commit or stash other edits before updating.
 
 ```sh
 git switch main
+git fetch origin
 git pull --ff-only origin main
 ```
 
-Git ignores `my*.txt`, `data/` and `runs/`. To reuse a saved prompt, [activate your environment](#3-prepare-the-model-and-videos) and [run it](#4-run-your-first-experiment).
+If Git reports diverging branches, keep the old folder. From its parent run `git clone https://github.com/Turandot41-WSY/SHELDON.git SHELDON-team`. Copy only your personal prompt files into `SHELDON-team` and continue there. Do not merge the old history back into main.
 
-### 2. Write and preview your prompt
+### Install and try one clip
 
-Open [prompt.txt](prompt.txt) and choose **Save As** → **my-prompt.txt** beside `run.py`. Paste your instructions and save as UTF-8. For multiple turns, put `[next]` on its own line.
+**Windows PowerShell**
 
-```text
-Describe how the target speaker delivers the line.
-[next]
-Use the words and tone to decide whether the target is sarcastic.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Preview without videos or model weights. On Windows, replace `python3.12` with `py -3.12`.
-
-```sh
-python3.12 run.py with-context --prompt my-prompt.txt --preview
-```
-
-Check the clip ID, dialogue lines C1–C3 and your instructions. The runner adds a JSON label request to the final turn.
-
-### 3. Prepare the model and videos
-
-Download [MUStARD++ Balanced](https://drive.google.com/file/d/1cSWh4oAzt63MNDe9kMuq_kOKRjjrq6QU/view?usp=drive_link) from the [dataset authors](https://github.com/spbanonymo/Sarcasm-Sight-and-Sound). Extract `utterance_videos/` into `data/` so that `data/utterance_videos/1_10004_u.mp4` exists. The [dialogue](with-context/SHELDON-context.jsonl) is included.
-
-**First setup on Mac** · The first prediction downloads about 20 GiB of weights.
+**macOS or Linux**
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
 ```
 
-**Returning users** · Run `source .venv/bin/activate` in each new terminal. Repeat the install command if `requirements.txt` changed.
+In a new terminal repeat only the activation line. If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-For files stored elsewhere, append `--videos "/path/to/utterance_videos"` or `--weights "/path/to/weights"` to your run command.
-
-### 4. Run your first experiment
-
-Start with one clip. This is also the default when you use `--prompt` without a sample size.
+**All platforms** · Install dependencies and replay the recorded example without model weights.
 
 ```sh
-python run.py with-context --prompt my-prompt.txt --limit 1
+python -m pip install -r code/requirements.txt
+python run.py chain --audit code/example
+python run.py chain --template my-chain.txt
 ```
 
-Open the `results.csv` path printed in the terminal. Compare `prediction` with `reference`. The `record` column gives the path to the model’s reply.
+Edit `my-chain.txt` in UTF-8. Start with the [six stage template](code/six-steps.txt) or replace the entire file with your own instructions. In this short form, the program selects evidence first and uses the last prompt for the decision.
 
-| Goal | Command |
+```text
+Explain what the speaker is responding to. Compare the words with the selected cue.
+[next]
+Does the speaker imply criticism through apparent agreement?
+```
+
+```sh
+python run.py chain --dataset context --prompt my-chain.txt --preview
+python run.py chain --dataset context --prompt my-chain.txt --model HuggingFaceTB/SmolLM2-135M-Instruct --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --limit 1
+```
+
+The first prediction downloads the small test model. To switch models, replace the ID after `--model` and remove the example `--revision` or supply the new model’s revision.
+
+- **Transformers on CPU** accepts a model ID or local directory. Use a causal chat model with system messages and single tokens for digits, Y and N.
+- **Qwen3 Omni on Apple Silicon** uses `--model mlx` after [MLX setup](#prepare-the-model-and-videos).
+
+```sh
+python run.py chain --dataset context --model mlx --clip 1_S11E16_170_u
+```
+
+| To change the run | Replace the matching option |
 |---|---|
-| First 10 clips with dialogue | `python run.py with-context --prompt my-prompt.txt --limit 10` |
-| All 916 clips with dialogue | `python run.py with-context --prompt my-prompt.txt --all` |
-| All 1,359 targets with video and sound only | `python run.py target-only --prompt my-prompt.txt --all` |
+| Target observations only | `--dataset full` |
+| One specific clip | `--clip 1_S11E16_170_u` |
+| Ten repeatable samples | `--limit 10 --seed 42` |
+| Every clip in that dataset | `--all` |
 
-To compare the same ten random clips, use `--paired --seed 42 --limit 10` with each design.
+### Follow a decision
 
-**Try another idea** · Edit `my-prompt.txt`, save and repeat the command. A new prompt gets its own folder under `runs/`. With unchanged settings, increasing the limit runs only the extra clips.
+Open `results.csv` in the printed run folder under `runs/chain/`. Each row points to `clips/ID/review.md` with the task, actual messages, raw reply and original evidence locations. The same folder holds `steps.jsonl` and `graph.ttl`. The run saves `prompts.txt` and `settings.json`. Repeat `python run.py chain --audit code/example` with your run folder in place of `code/example`.
 
-Each table covers only the IDs in `selection.json`. Its parent folder holds the prompts in `settings.json`, replies in `records/` and code in `source/`.
+| Editable stage | Model interaction |
+|---|---|
+| `[observe]` | Describe the available observations. Optional. |
+| `[select]` | Choose a link from the graph. The digit 3 selects E3. |
+| `[step]` | Analyze the chosen link. Add, remove or repeat these blocks. |
+| `[decide]` | Use the selected evidence, earlier analysis in this phase and both ontologies. Y means sarcastic and N means non_sarcastic. |
+| `[if sarcastic]` | Optionally describe the subtype. The verdict stays fixed. |
 
-### Change one of the six steps
+The selector sees all available links. Later turns receive only the chosen path and replies made after selection. The [example](code/example/clips/1_S11E16_170_u/review.md) follows E3 to the third earlier turn. See [the graph](code/example/clips/1_S11E16_170_u/graph.ttl) for the observation source and ontology links.
 
-Run the [original six prompts](target-only/original-six-steps.txt) on the first clip. This file includes the system instruction and P1–P6 verbatim. P6 runs only when P5 predicts sarcasm.
-
-```sh
-python run.py target-only --prompt target-only/original-six-steps.txt --limit 1
-```
-
-To change one step, save the file as `my-steps.txt` beside `run.py`. Edit the instructions under `[P5]` to test a different decision rule. Keep the section headings.
-
-```sh
-python run.py target-only --prompt my-steps.txt --limit 5
-```
-
-For the **context** version, export its prompts once. Edit `my-context.txt` before the second command.
-
-```sh
-python run.py with-context --template my-context.txt
-python run.py with-context --prompt my-context.txt --limit 5
-```
-
-[Test background laughter and inspect RDF evidence](with-context/#graph-and-audio-experiments) · Select one clip with `--clip 1_S10E04_105_u` in place of `--limit`.
+The program rebuilds each decision from source observations and saved replies. Incomplete cases count as errors. A trace shows what the model received. It cannot tell us how much the model relied on each word.
 
 ## Reproduce the results
 
-Run `python run.py` to score saved replies without loading the model. For fresh predictions with the original prompts, complete [setup](#3-prepare-the-model-and-videos) and choose a command below. Replace `--limit 1` with `--all` for the full design.
+Run `python run.py` for the two original experiments using saved replies. [Full dataset](https://drive.google.com/file/d/1cSWh4oAzt63MNDe9kMuq_kOKRjjrq6QU/view?usp=drive_link) · [Context on Drive](https://drive.google.com/file/d/1uvGAH5qp6XzmHa27c6b4_jlH6h3XIun0/view?usp=drivesdk) · [Dataset authors](https://github.com/spbanonymo/Sarcasm-Sight-and-Sound) · [MUStReason paper](https://aclanthology.org/2026.lrec-1.769/) · [Benchmark code](https://github.com/anisha0325/MUStReason)
+
+### Prepare the model and videos
+
+Fresh video experiments require Apple Silicon. In the activated environment run `python -m pip install -r requirements.txt -r with-context/code/requirements.txt`. Qwen3 Omni needs about 20 GiB for weights. Extract the target videos to `data/utterance_videos/` for video runs. The shared chain uses saved observations and needs no video download.
+
+### Change one of the six steps
+
+[Original six prompts](target-only/original-six-steps.txt) · [Original context protocol](with-context/protocol.json) · [Graph and audio studies](with-context/#graph-and-audio-experiments)
+
+<details>
+<summary>Read the original system prompt and P1 through P6 verbatim</summary>
+
+```text
+[system]
+Respond in English. Return one compact JSON object only. A program saves the files from your fields. Keep claims grounded in the supplied clip.
+
+[P1]
+Analyze the video, focus on facial expressions, body language and utterances. Save the observations as a JSON record for the following steps.
+
+Fields: speech (exact spoken words), voice (audible delivery), face (expressions), body (gestures). Use short strings. Use null for unavailable evidence.
+
+[P2]
+Based on the analysis you made, and the ontology below create a knowledge graph representative of it. Output the knowledge graph as json file and the image of it.
+
+Fields: edges (3 to 6 objects). Each object has source, relation, target, aprace (an exact ontology ID), evidence (one of speech, voice, face, body). Use short strings. The edges define the graph and its image.
+
+[P3]
+Based on the knowledge graph you created make inferences about the social interactions.
+
+Fields: inference (one or two sentences), evidence_ids (list of relevant observation keys).
+
+[P4]
+Based on the inferences you made, can you tell me whether it's an indirect communication or direct one. If indirect one what type of indirect clues? Give the output as a csv file with columns name of the video, direct/indirect, verbal clues, non–verbal cues, meaning and one extra column named evidence_ids that can support your inference. Continue to step 5 for every video.
+
+Fields: mode (direct, indirect or undetermined), verbal_clues, non_verbal_cues, meaning, evidence_ids (list of observation keys). The program adds the video name.
+
+[P5]
+Taking into account all the analysis and inferences you have made from the video based on the ontology proportionated, label the video as sarcastic or non–sarcastic. Update the same csv file with an additional column named sarcastic/non–sarcastic.
+
+Fields: label (sarcastic or non_sarcastic), reason (one sentence), evidence_ids (list of observation keys). Classify the spoken utterance in this clip.
+
+[P6]
+Only if you labeled the video as sarcasm; based on the provided sarcasm ontology below, classify to a greater extent the sarcasm label. Update the same csv file with an additional column named type of sarcasm. Preserve the sarcastic/non–sarcastic label from step 5.
+
+Fields: types (list of exact survey category IDs or [] if unsupported), reason (one sentence).
+```
+</details>
+
+The original video protocol asks the model to generate a graph at P2. The team template builds RDF first and uses P2 to select evidence. Only the team chain enforces that path.
 
 ```sh
-python run.py target-only --videos data/utterance_videos --limit 1
-python run.py with-context --videos data/utterance_videos --limit 1
+python run.py target-only --template my-original.txt
+python run.py target-only --prompt my-original.txt --limit 1
+python run.py with-context --template my-context.txt
+python run.py with-context --prompt my-context.txt --limit 1
 ```
 
-[916 dialogue triples on Google Drive](https://drive.google.com/file/d/1uvGAH5qp6XzmHa27c6b4_jlH6h3XIun0/view?usp=drivesdk) · [Included copy](with-context/SHELDON-context.jsonl) · [MUStReason data and code](https://github.com/anisha0325/MUStReason) · [Saha et al., LREC 2026](https://aclanthology.org/2026.lrec-1.769/)
+Edit an exported file before running its matching command. Keep `[system]` and `[P1]` through `[P6]` for these video protocols.
 
 ## Results
 
@@ -159,7 +195,8 @@ For SHELDON, accuracy and recall count invalid outputs as errors. Macro F1 uses 
 
 ```text
 SHELDON/
-├── README.md, prompt.txt              Start here for a new prompt
+├── README.md, run.py                 Shared commands and example prompts
+├── code/                              Chain runner, model adapters and a recorded example
 ├── target-only/                       Experiment 1
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
 │   ├── original-six-steps.txt          Editable copy of the original prompts
@@ -169,5 +206,5 @@ SHELDON/
 │   ├── README.md, workflow.png, protocol.json, sarcasm-ontology.json
 │   ├── code/                           Graph decisions, evidence and audio tests
 │   └── SHELDON-context.jsonl, directness-guide.md
-└── run.py, prompts.py, omni.py, requirements.txt, APRACE.json, references.csv
+└── prompts.py, omni.py, requirements.txt, APRACE.json, references.csv
 ```

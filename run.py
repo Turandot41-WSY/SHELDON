@@ -2,6 +2,7 @@
 
 Call tree:
 main()
+|-- chain -> team.main -> graph selection, prompt turns and decision
 |-- arguments -> run_graph (optional evidence routing)
 |-- arguments -> write_template (optional text export)
 |-- load_protocol + select_items -> preview (no model) or continue
@@ -116,6 +117,7 @@ def arguments():
     design and file -> action -> sample size and default video folder
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.epilog = "For team prompts and RDF, use python run.py chain --help."
     parser.add_argument("design", choices=DESIGNS, nargs="?")
     parser.add_argument("--prompt", type=Path, help="Text file for a new experiment")
     parser.add_argument("--graph", action="store_true", help="Select RDF evidence for fresh context decisions")
@@ -429,6 +431,16 @@ def main():
     Processing flow:
     arguments -> template or sample -> preview, inference or archived replies -> scores
     """
+    if sys.argv[1:2] == ["chain"]:
+        shared = ROOT / "with-context" / "code"
+        sys.path[:0] = [str(ROOT / "code"), str(shared / "decisions"), str(shared)]
+        try:
+            from team import main as team_main
+
+            team_main(sys.argv[2:])
+        except ImportError as error:
+            raise SystemExit(f"{error}. See the model setup in README.md.") from None
+        return
     args = arguments()
     if args.graph:
         code = ROOT / "with-context" / "code"
@@ -521,5 +533,5 @@ if __name__ == "__main__":
             f"{error}. For new predictions, install requirements.txt on Apple Silicon. "
             "Use --preview to inspect your prompt offline."
         ) from None
-    except (OSError, TypeError, ValueError) as error:
+    except (OSError, TypeError, ValueError, KeyError) as error:
         raise SystemExit(f"Error: {error}") from None

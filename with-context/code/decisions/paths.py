@@ -62,6 +62,8 @@ def evidence(key, item):
     Processing flow:
     target observations -> remove verdicts and distracting cues -> attach dialogue sources
     """
+    if item is None:
+        item = {"key": key, "turns": [], "target_only": True}
     raw = read(source(key))["P1"]
     try:
         p1 = parse_object(raw)
@@ -77,7 +79,10 @@ def evidence(key, item):
     if not isinstance(speech, str) or not speech.strip():
         raise ValueError("Missing target transcript")
     facts = {"T": {"text": speech, "modality": "T", "source": origin}}
-    if item["key"] != key or len(item["turns"]) != 3:
+    expected_turns = 3
+    if item.get("target_only"):
+        expected_turns = 0
+    if item["key"] != key or len(item["turns"]) != expected_turns:
         raise ValueError("Wrong clip or dialogue length")
     for i, row in enumerate(item["turns"], 1):
         if not row["utterance"].strip() or row["utterance"].startswith("#"):
