@@ -36,7 +36,7 @@ In clip `1_S11E16_170_u` the target says “You’re right. That’s so much bet
 
 ![The model chooses E3. The next request contains T, C3 and the relevant definitions.](figures/selection.png)
 
-[chain.py](../chain.py) sends text retrieved from the graph to the [model adapter](../backend.py). In the [recorded conversation](../example/clips/1_S11E16_170_u/steps.jsonl), step 2 returns `3` from the offered digits. The runner clears the first two turns.
+[chain.py](../chain.py) sends text retrieved from the graph to the [model adapter](../backend.py). In the [recorded conversation](../example/clips/1_S11E16_170_u/steps.jsonl), step 2 returns `3` from the offered digits. The runner clears the first two turns before step 3. Clearing history and saving the graph are Python operations. Neither sends a prompt.
 
 It sends the target, E3, C3 and APRACE definitions to later analysis steps. Only replies made after selection can enter their history. Step 5 adds the [Sarcasm Ontology](../../with-context/sarcasm-ontology.json) definition and subtypes. It returns `Y`. Step 6 cannot change that verdict.
 

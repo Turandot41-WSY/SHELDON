@@ -135,7 +135,7 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "1. Read the graph"
+              "text": "Read the graph"
             }
           ],
           "fontStyle": {
@@ -608,7 +608,7 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "2. Choose a link"
+              "text": "Choose a link"
             }
           ],
           "fontStyle": {
@@ -1081,7 +1081,7 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "3. Clear history"
+              "text": "Clear history"
             }
           ],
           "fontStyle": {
@@ -1554,7 +1554,7 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "4. Analyze E3"
+              "text": "Analyze E3"
             }
           ],
           "fontStyle": {
@@ -2027,7 +2027,7 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "5. Decide Y or N"
+              "text": "Decide Y or N"
             }
           ],
           "fontStyle": {
@@ -2500,7 +2500,7 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "6. Record the path"
+              "text": "Record the path"
             }
           ],
           "fontStyle": {
@@ -3024,12 +3024,12 @@
     }
   },
   "meta": {
-    "exportTime": "2026-12-21 22:58:44",
+    "exportTime": "2026-12-21 23:04:56",
     "member": "",
     "diagramInfo": {
       "creator": "",
       "created": "2026-12-21 22:58:44",
-      "modified": "2026-12-21 22:58:44",
+      "modified": "2026-12-21 23:04:56",
       "title": "How the selected statement controls later requests",
       "category": "flow"
     },
