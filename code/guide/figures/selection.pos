@@ -1,0 +1,3040 @@
+{
+  "diagram": {
+    "elements": {
+      "editorVersion": "V1",
+      "comments": [],
+      "plugins": {},
+      "elements": {
+        "fkbgRtqRfT626164": {
+          "id": "fkbgRtqRfT626164",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "read",
+          "props": {
+            "x": 10,
+            "y": 12,
+            "w": 390,
+            "h": 206,
+            "angle": 0,
+            "zindex": 1
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "231,241,250"
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 2.2,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "BIuPBlZcaE262584": {
+          "id": "BIuPBlZcaE262584",
+          "name": "text",
+          "category": "basic",
+          "title": "read-title",
+          "props": {
+            "x": 16.0,
+            "y": 45.900000000000006,
+            "w": 378,
+            "h": 43.199999999999996,
+            "angle": 0,
+            "zindex": 2
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "1. Read the graph"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 36,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "FxAUFMzcMb617309": {
+          "id": "FxAUFMzcMb617309",
+          "name": "text",
+          "category": "basic",
+          "title": "read0",
+          "props": {
+            "x": 16.0,
+            "y": 100.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 3
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "The model sees T and"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "pVorFoInYH576625": {
+          "id": "pVorFoInYH576625",
+          "name": "text",
+          "category": "basic",
+          "title": "read1",
+          "props": {
+            "x": 16.0,
+            "y": 143.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 4
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "all six links here."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "ktcoqVfeoR545702": {
+          "id": "ktcoqVfeoR545702",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "choose",
+          "props": {
+            "x": 465,
+            "y": 12,
+            "w": 390,
+            "h": 206,
+            "angle": 0,
+            "zindex": 5
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "231,241,250"
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 2.2,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "olhGRkJKYf896738": {
+          "id": "olhGRkJKYf896738",
+          "name": "text",
+          "category": "basic",
+          "title": "choose-title",
+          "props": {
+            "x": 471.0,
+            "y": 45.900000000000006,
+            "w": 378,
+            "h": 43.199999999999996,
+            "angle": 0,
+            "zindex": 6
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "2. Choose a link"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 36,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "mSkyeOMzLF550105": {
+          "id": "mSkyeOMzLF550105",
+          "name": "text",
+          "category": "basic",
+          "title": "choose0",
+          "props": {
+            "x": 471.0,
+            "y": 100.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 7
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "The model replies 3."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "NkeSNCWGsS108137": {
+          "id": "NkeSNCWGsS108137",
+          "name": "text",
+          "category": "basic",
+          "title": "choose1",
+          "props": {
+            "x": 471.0,
+            "y": 143.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 8
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "This selects E3."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "xIXFjuUdgD909410": {
+          "id": "xIXFjuUdgD909410",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "clear",
+          "props": {
+            "x": 920,
+            "y": 12,
+            "w": 390,
+            "h": 206,
+            "angle": 0,
+            "zindex": 9
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "255,241,216"
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 2.2,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "agVqmgSmzS639355": {
+          "id": "agVqmgSmzS639355",
+          "name": "text",
+          "category": "basic",
+          "title": "clear-title",
+          "props": {
+            "x": 926.0,
+            "y": 45.900000000000006,
+            "w": 378,
+            "h": 43.199999999999996,
+            "angle": 0,
+            "zindex": 10
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "3. Clear history"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 36,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "kNXMPonDWg792398": {
+          "id": "kNXMPonDWg792398",
+          "name": "text",
+          "category": "basic",
+          "title": "clear0",
+          "props": {
+            "x": 926.0,
+            "y": 100.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 11
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "The runner removes"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "YCjbxqYVzc726863": {
+          "id": "YCjbxqYVzc726863",
+          "name": "text",
+          "category": "basic",
+          "title": "clear1",
+          "props": {
+            "x": 926.0,
+            "y": 143.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 12
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "the first two replies."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "pDmMMbkHqq409434": {
+          "id": "pDmMMbkHqq409434",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "analyse",
+          "props": {
+            "x": 920,
+            "y": 314,
+            "w": 390,
+            "h": 206,
+            "angle": 0,
+            "zindex": 13
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "255,241,216"
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 2.2,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "LShxsMbYep739516": {
+          "id": "LShxsMbYep739516",
+          "name": "text",
+          "category": "basic",
+          "title": "analyse-title",
+          "props": {
+            "x": 926.0,
+            "y": 347.9,
+            "w": 378,
+            "h": 43.199999999999996,
+            "angle": 0,
+            "zindex": 14
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "4. Analyze E3"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 36,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "kZcrISvcdr423565": {
+          "id": "kZcrISvcdr423565",
+          "name": "text",
+          "category": "basic",
+          "title": "analyse0",
+          "props": {
+            "x": 926.0,
+            "y": 402.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 15
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Use T, C3 and APRACE"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "GRBRENtYIf018525": {
+          "id": "GRBRENtYIf018525",
+          "name": "text",
+          "category": "basic",
+          "title": "analyse1",
+          "props": {
+            "x": 926.0,
+            "y": 445.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 16
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "to compare readings."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "AkCnxhCttk977115": {
+          "id": "AkCnxhCttk977115",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "decide",
+          "props": {
+            "x": 465,
+            "y": 314,
+            "w": 390,
+            "h": 206,
+            "angle": 0,
+            "zindex": 17
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "226,243,236"
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 2.2,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "AYdULIgThe721245": {
+          "id": "AYdULIgThe721245",
+          "name": "text",
+          "category": "basic",
+          "title": "decide-title",
+          "props": {
+            "x": 471.0,
+            "y": 347.9,
+            "w": 378,
+            "h": 43.199999999999996,
+            "angle": 0,
+            "zindex": 18
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "5. Decide Y or N"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 36,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "FTjesHdyoV670761": {
+          "id": "FTjesHdyoV670761",
+          "name": "text",
+          "category": "basic",
+          "title": "decide0",
+          "props": {
+            "x": 471.0,
+            "y": 402.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 19
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Add the sarcasm rule"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "ihXFoieDuN603486": {
+          "id": "ihXFoieDuN603486",
+          "name": "text",
+          "category": "basic",
+          "title": "decide1",
+          "props": {
+            "x": 471.0,
+            "y": 445.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 20
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "and subtype definitions."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "snJYUIGtZW831610": {
+          "id": "snJYUIGtZW831610",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "save",
+          "props": {
+            "x": 10,
+            "y": 314,
+            "w": 390,
+            "h": 206,
+            "angle": 0,
+            "zindex": 21
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "226,243,236"
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 2.2,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "VhgBLtgZeJ259773": {
+          "id": "VhgBLtgZeJ259773",
+          "name": "text",
+          "category": "basic",
+          "title": "save-title",
+          "props": {
+            "x": 16.0,
+            "y": 347.9,
+            "w": 378,
+            "h": 43.199999999999996,
+            "angle": 0,
+            "zindex": 22
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "6. Record the path"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 36,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "RtBIfknltR817851": {
+          "id": "RtBIfknltR817851",
+          "name": "text",
+          "category": "basic",
+          "title": "save0",
+          "props": {
+            "x": 16.0,
+            "y": 402.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 23
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "The verdict cites T"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "JGgtlwnTtR270702": {
+          "id": "JGgtlwnTtR270702",
+          "name": "text",
+          "category": "basic",
+          "title": "save1",
+          "props": {
+            "x": 16.0,
+            "y": 445.1,
+            "w": 378,
+            "h": 40.8,
+            "angle": 0,
+            "zindex": 24
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "and C3 through E3."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 34,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "NsdbWsTPuz970592": {
+          "id": "NsdbWsTPuz970592",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 25
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 400,
+            "y": 115
+          },
+          "to": {
+            "x": 465,
+            "y": 115
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 3.4,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "QlyJSsCeLl202617": {
+          "id": "QlyJSsCeLl202617",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 26
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 855,
+            "y": 115
+          },
+          "to": {
+            "x": 920,
+            "y": 115
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 3.4,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "IHFmhBIGiw278194": {
+          "id": "IHFmhBIGiw278194",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 27
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 1115,
+            "y": 218
+          },
+          "to": {
+            "x": 1115,
+            "y": 314
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 3.4,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "cNOlOHHNYg173626": {
+          "id": "cNOlOHHNYg173626",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 28
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 920,
+            "y": 417
+          },
+          "to": {
+            "x": 855,
+            "y": 417
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 3.4,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "vlvWQfyUEA923081": {
+          "id": "vlvWQfyUEA923081",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 29
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 465,
+            "y": 417
+          },
+          "to": {
+            "x": 400,
+            "y": 417
+          },
+          "lineStyle": {
+            "lineColor": "54,89,100",
+            "lineWidth": 3.4,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        }
+      },
+      "page": {
+        "padding": 20,
+        "backgroundColor": "255,255,255",
+        "orientation": "landscape",
+        "gridSize": 10,
+        "width": 1320,
+        "height": 532,
+        "showGrid": false,
+        "lineJumps": false
+      },
+      "version": 0,
+      "aiContainers": {}
+    }
+  },
+  "meta": {
+    "exportTime": "2026-12-21 22:58:44",
+    "member": "",
+    "diagramInfo": {
+      "creator": "",
+      "created": "2026-12-21 22:58:44",
+      "modified": "2026-12-21 22:58:44",
+      "title": "How the selected statement controls later requests",
+      "category": "flow"
+    },
+    "id": "b831a009b9144588fdc1a4ea",
+    "type": "ProcessOn Schema File",
+    "version": "5.0"
+  }
+}

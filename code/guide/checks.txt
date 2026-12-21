@@ -1,0 +1,14 @@
+1/1 decisions reproduced from saved replies. 0 incomplete.
+Rejected edit to steps.jsonl | Invalid model reply at step 2
+Rejected edit to steps.jsonl | changed or extra model exchange
+Rejected edit to graph.ttl | saved RDF does not match
+Rejected edit to results.csv | inconsistent prediction
+Rejected edit to review.md | review differs
+E1 | 4 later requests match | sarcastic
+E3 | 4 later requests match | sarcastic
+E4 | 4 later requests match | sarcastic
+  full excluded 1_213_u | No complete evidence path
+  full excluded 2_162_u | Unreadable target P1
+full | 1357/1359 inputs have a complete path
+  context excluded 2_162_u | Unreadable target P1
+context | 915/916 inputs have a complete path

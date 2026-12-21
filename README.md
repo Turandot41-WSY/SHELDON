@@ -6,7 +6,7 @@
 Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
-[Try a prompt](#try-a-prompt) · [Read a real run](code/example/clips/1_S11E16_170_u/review.md) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+[Try a prompt](#try-a-prompt) · [RDF walkthrough](code/guide/#build-the-graph) · [Verification](code/guide/#verify-a-run) · [Read a real run](code/example/clips/1_S11E16_170_u/review.md) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
 
 Use `python run.py chain` to compare prompts and local chat models. The runner builds an RDF graph from recorded observations, asks the model to choose a link, then starts a fresh conversation with the target and that link. APRACE guides the social analysis. The Sarcasm Ontology supplies the definition and subtypes for the decision.
 
@@ -18,6 +18,10 @@ Use `python run.py chain` to compare prompts and local chat models. The runner b
 Both sets are included. The released inputs yield a graph path for 1,357 full targets and 915 context targets. These counts describe evidence availability before inference. Changing the chat model keeps the recorded observations fixed. For fresh video analysis use the [original experiment](#reproduce-the-results).
 
 ## Try a prompt
+
+![From editing my-chain.txt to checking a recorded run](code/guide/figures/experiment.png)
+
+[Worked prompt edit](code/guide/#run-your-own-prompt) · [How selection changes model input](code/guide/#what-reaches-the-model) · [Verification output](code/guide/checks.txt)
 
 ### Get the current code
 
@@ -193,10 +197,16 @@ For SHELDON, accuracy and recall count invalid outputs as errors. Macro F1 uses 
 
 ## Repository
 
+![Repository structure and data flow](code/guide/figures/structure.png)
+
+[Editable ProcessOn figures](code/guide/#files-and-diagrams) · [Python renderer](code/guide/draw.py)
+
 ```text
 SHELDON/
 ├── README.md, run.py                 Shared commands and example prompts
-├── code/                              Chain runner, model adapters and a recorded example
+├── code/                              Chain runner, model adapters and prompts
+│   ├── example/                       Recorded messages, graph and verdict
+│   └── guide/                         Diagrams, controlled runs and verification
 ├── target-only/                       Experiment 1
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
 │   ├── original-six-steps.txt          Editable copy of the original prompts
