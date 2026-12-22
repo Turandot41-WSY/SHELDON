@@ -25,7 +25,9 @@ Both sets are included. The released inputs yield a graph path for 1,357 full ta
 
 ## Try a prompt
 
-[Six steps from setup to replay](code/guide/figures/experiment.png) · [Editable diagram](code/guide/figures/experiment.pos) · [Compare two runs](code/guide/#run-your-own-prompt)
+![Set up SHELDON on Windows, macOS or Linux, edit my-chain.txt, choose a model and replay your run](code/guide/figures/experiment.png)
+
+[Open the full diagram](code/guide/figures/experiment.png) · [Editable diagram](code/guide/figures/experiment.pos) · [Compare two runs](code/guide/#run-your-own-prompt)
 
 **Edit your questions in `my-chain.txt`. Choose the chat model with `--model` in the terminal.** Run commands in the `SHELDON` folder beside `run.py`. Both datasets come with the repository.
 
