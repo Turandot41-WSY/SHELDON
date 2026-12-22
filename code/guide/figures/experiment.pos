@@ -5,16 +5,16 @@
       "comments": [],
       "plugins": {},
       "elements": {
-        "uGzdgCClmD602934": {
-          "id": "uGzdgCClmD602934",
+        "NFHygSooYx230167": {
+          "id": "NFHygSooYx230167",
           "name": "rectangle",
           "category": "basic",
-          "title": "copy",
+          "title": "Stage 1",
           "props": {
-            "x": 10,
+            "x": 22,
             "y": 12,
-            "w": 390,
-            "h": 206,
+            "w": 2156,
+            "h": 246,
             "angle": 0,
             "zindex": 1
           },
@@ -72,8 +72,8 @@
             "color": "231,241,250"
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 2.2,
+            "lineColor": "35,73,102",
+            "lineWidth": 3,
             "lineStyle": "solid"
           },
           "path": [
@@ -106,16 +106,16 @@
             }
           ]
         },
-        "UYyXAdOhhb406935": {
-          "id": "UYyXAdOhhb406935",
+        "eShfLoYtVP236483": {
+          "id": "eShfLoYtVP236483",
           "name": "text",
           "category": "basic",
-          "title": "copy-title",
+          "title": "Heading 1",
           "props": {
-            "x": 16.0,
-            "y": 45.900000000000006,
-            "w": 378,
-            "h": 43.199999999999996,
+            "x": 40.0,
+            "y": 30.0,
+            "w": 2120,
+            "h": 72.0,
             "angle": 0,
             "zindex": 2
           },
@@ -135,16 +135,16 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "1. Copy the template"
+              "text": "1    Clone the repository with Git"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 36,
+            "size": 60,
             "bold": true,
             "italic": false,
             "underline": false,
-            "color": "22,51,59",
+            "color": "35,73,102",
             "textAlign": "center",
             "vAlign": "top",
             "lineHeight": 1.2
@@ -230,16 +230,16 @@
             }
           ]
         },
-        "exbGzJEqqR556123": {
-          "id": "exbGzJEqqR556123",
+        "qPGsrcdQCQ174373": {
+          "id": "qPGsrcdQCQ174373",
           "name": "text",
           "category": "basic",
-          "title": "copy0",
+          "title": "Step 1 line 0",
           "props": {
-            "x": 16.0,
-            "y": 100.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 48.0,
+            "y": 113.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 3
           },
@@ -259,12 +259,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "code/six-steps.txt"
+              "text": "git clone https://github.com/Turandot41-WSY/SHELDON.git"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -354,16 +354,16 @@
             }
           ]
         },
-        "wTzIrJFAqE269669": {
-          "id": "wTzIrJFAqE269669",
+        "NWOVFiKDlv082408": {
+          "id": "NWOVFiKDlv082408",
           "name": "text",
           "category": "basic",
-          "title": "copy1",
+          "title": "Step 1 line 1",
           "props": {
-            "x": 16.0,
-            "y": 143.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 48.0,
+            "y": 177.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 4
           },
@@ -383,12 +383,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "to my-chain.txt"
+              "text": "cd SHELDON"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -478,16 +478,16 @@
             }
           ]
         },
-        "UYCjMkmoVr468636": {
-          "id": "UYCjMkmoVr468636",
+        "eBLMSaXmvG104711": {
+          "id": "eBLMSaXmvG104711",
           "name": "rectangle",
           "category": "basic",
-          "title": "edit",
+          "title": "win",
           "props": {
-            "x": 465,
-            "y": 12,
-            "w": 390,
-            "h": 206,
+            "x": 22,
+            "y": 326,
+            "w": 1056,
+            "h": 217,
             "angle": 0,
             "zindex": 5
           },
@@ -545,8 +545,8 @@
             "color": "231,241,250"
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 2.2,
+            "lineColor": "35,73,102",
+            "lineWidth": 2.7,
             "lineStyle": "solid"
           },
           "path": [
@@ -579,16 +579,16 @@
             }
           ]
         },
-        "SfUvKDevKw346152": {
-          "id": "SfUvKDevKw346152",
+        "odKkgtDnfa415369": {
+          "id": "odKkgtDnfa415369",
           "name": "text",
           "category": "basic",
-          "title": "edit-title",
+          "title": "win heading",
           "props": {
-            "x": 471.0,
-            "y": 45.900000000000006,
-            "w": 378,
-            "h": 43.199999999999996,
+            "x": 40.0,
+            "y": 341.0,
+            "w": 1020,
+            "h": 66.0,
             "angle": 0,
             "zindex": 6
           },
@@ -608,16 +608,16 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "2. Edit one task"
+              "text": "2    Windows PowerShell"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 36,
+            "size": 55,
             "bold": true,
             "italic": false,
             "underline": false,
-            "color": "22,51,59",
+            "color": "35,73,102",
             "textAlign": "center",
             "vAlign": "top",
             "lineHeight": 1.2
@@ -703,16 +703,16 @@
             }
           ]
         },
-        "YHHTFJvdmz943610": {
-          "id": "YHHTFJvdmz943610",
+        "uApwIzRzAW328563": {
+          "id": "uApwIzRzAW328563",
           "name": "text",
           "category": "basic",
-          "title": "edit0",
+          "title": "win venv",
           "props": {
-            "x": 471.0,
-            "y": 100.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 40.0,
+            "y": 413.2,
+            "w": 1020,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 7
           },
@@ -732,12 +732,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "Change a [step] in"
+              "text": "py -3.12 -m venv .venv"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -827,16 +827,16 @@
             }
           ]
         },
-        "zjTUknefbL715598": {
-          "id": "zjTUknefbL715598",
+        "GbDiCqzbjy661327": {
+          "id": "GbDiCqzbjy661327",
           "name": "text",
           "category": "basic",
-          "title": "edit1",
+          "title": "win activation",
           "props": {
-            "x": 471.0,
-            "y": 143.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 40.0,
+            "y": 471.2,
+            "w": 1020,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 8
           },
@@ -856,12 +856,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "my-chain.txt."
+              "text": ".\\.venv\\Scripts\\Activate.ps1"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -951,16 +951,16 @@
             }
           ]
         },
-        "FvXUpPeSmz580940": {
-          "id": "FvXUpPeSmz580940",
+        "vFOCNksGHa215842": {
+          "id": "vFOCNksGHa215842",
           "name": "rectangle",
           "category": "basic",
-          "title": "preview",
+          "title": "mac",
           "props": {
-            "x": 920,
-            "y": 12,
-            "w": 390,
-            "h": 206,
+            "x": 1122,
+            "y": 326,
+            "w": 1056,
+            "h": 217,
             "angle": 0,
             "zindex": 9
           },
@@ -1018,8 +1018,8 @@
             "color": "231,241,250"
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 2.2,
+            "lineColor": "35,73,102",
+            "lineWidth": 2.7,
             "lineStyle": "solid"
           },
           "path": [
@@ -1052,16 +1052,16 @@
             }
           ]
         },
-        "uTWUnIBhXd242108": {
-          "id": "uTWUnIBhXd242108",
+        "iulkHIIrKg844413": {
+          "id": "iulkHIIrKg844413",
           "name": "text",
           "category": "basic",
-          "title": "preview-title",
+          "title": "mac heading",
           "props": {
-            "x": 926.0,
-            "y": 45.900000000000006,
-            "w": 378,
-            "h": 43.199999999999996,
+            "x": 1140.0,
+            "y": 341.0,
+            "w": 1020,
+            "h": 66.0,
             "angle": 0,
             "zindex": 10
           },
@@ -1081,16 +1081,16 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "3. Preview the input"
+              "text": "2    macOS or Linux"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 36,
+            "size": 55,
             "bold": true,
             "italic": false,
             "underline": false,
-            "color": "22,51,59",
+            "color": "35,73,102",
             "textAlign": "center",
             "vAlign": "top",
             "lineHeight": 1.2
@@ -1176,16 +1176,16 @@
             }
           ]
         },
-        "QdAiXIzjVs469119": {
-          "id": "QdAiXIzjVs469119",
+        "njsEChOhaY750153": {
+          "id": "njsEChOhaY750153",
           "name": "text",
           "category": "basic",
-          "title": "preview0",
+          "title": "mac venv",
           "props": {
-            "x": 926.0,
-            "y": 100.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 1140.0,
+            "y": 413.2,
+            "w": 1020,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 11
           },
@@ -1205,12 +1205,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "Pick full or context."
+              "text": "python3.12 -m venv .venv"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -1300,16 +1300,16 @@
             }
           ]
         },
-        "lVeDgMyoyd681877": {
-          "id": "lVeDgMyoyd681877",
+        "HkhauTCFyO879137": {
+          "id": "HkhauTCFyO879137",
           "name": "text",
           "category": "basic",
-          "title": "preview1",
+          "title": "mac activation",
           "props": {
-            "x": 926.0,
-            "y": 143.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 1140.0,
+            "y": 471.2,
+            "w": 1020,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 12
           },
@@ -1329,12 +1329,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "Run with --preview."
+              "text": "source .venv/bin/activate"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -1424,16 +1424,16 @@
             }
           ]
         },
-        "drNIIaFnpa529826": {
-          "id": "drNIIaFnpa529826",
+        "BbCiViqZBg612057": {
+          "id": "BbCiViqZBg612057",
           "name": "rectangle",
           "category": "basic",
-          "title": "run",
+          "title": "Stage 3",
           "props": {
-            "x": 920,
-            "y": 314,
-            "w": 390,
-            "h": 206,
+            "x": 22,
+            "y": 612,
+            "w": 2156,
+            "h": 246,
             "angle": 0,
             "zindex": 13
           },
@@ -1488,11 +1488,11 @@
           },
           "fillStyle": {
             "type": "solid",
-            "color": "255,241,216"
+            "color": "231,241,250"
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 2.2,
+            "lineColor": "35,73,102",
+            "lineWidth": 3,
             "lineStyle": "solid"
           },
           "path": [
@@ -1525,16 +1525,16 @@
             }
           ]
         },
-        "lCivxMdbAx610827": {
-          "id": "lCivxMdbAx610827",
+        "qColOnTcTo364876": {
+          "id": "qColOnTcTo364876",
           "name": "text",
           "category": "basic",
-          "title": "run-title",
+          "title": "Heading 3",
           "props": {
-            "x": 926.0,
-            "y": 347.9,
-            "w": 378,
-            "h": 43.199999999999996,
+            "x": 40.0,
+            "y": 630.0,
+            "w": 2120,
+            "h": 72.0,
             "angle": 0,
             "zindex": 14
           },
@@ -1554,16 +1554,16 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "4. Run one clip"
+              "text": "3    Install the dependencies and create your own prompt file"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 36,
+            "size": 60,
             "bold": true,
             "italic": false,
             "underline": false,
-            "color": "22,51,59",
+            "color": "35,73,102",
             "textAlign": "center",
             "vAlign": "top",
             "lineHeight": 1.2
@@ -1649,16 +1649,16 @@
             }
           ]
         },
-        "JsszlyIFgc760022": {
-          "id": "JsszlyIFgc760022",
+        "BIkTvqTUTD381227": {
+          "id": "BIkTvqTUTD381227",
           "name": "text",
           "category": "basic",
-          "title": "run0",
+          "title": "Step 3 line 0",
           "props": {
-            "x": 926.0,
-            "y": 402.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 48.0,
+            "y": 713.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 15
           },
@@ -1678,12 +1678,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "Set --model, --prompt"
+              "text": "python -m pip install -r code/requirements.txt"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -1773,16 +1773,16 @@
             }
           ]
         },
-        "HSAJwnaOUd041217": {
-          "id": "HSAJwnaOUd041217",
+        "AumdJqcaNT543363": {
+          "id": "AumdJqcaNT543363",
           "name": "text",
           "category": "basic",
-          "title": "run1",
+          "title": "Step 3 line 1",
           "props": {
-            "x": 926.0,
-            "y": 445.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 48.0,
+            "y": 777.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 16
           },
@@ -1802,12 +1802,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "and --limit 1."
+              "text": "python run.py chain --template my-chain.txt"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -1897,16 +1897,16 @@
             }
           ]
         },
-        "lcIfHzjMLp249321": {
-          "id": "lcIfHzjMLp249321",
+        "eqMwLqqiPb375839": {
+          "id": "eqMwLqqiPb375839",
           "name": "rectangle",
           "category": "basic",
-          "title": "review",
+          "title": "Stage 4",
           "props": {
-            "x": 465,
-            "y": 314,
-            "w": 390,
-            "h": 206,
+            "x": 22,
+            "y": 925,
+            "w": 2156,
+            "h": 305,
             "angle": 0,
             "zindex": 17
           },
@@ -1961,11 +1961,11 @@
           },
           "fillStyle": {
             "type": "solid",
-            "color": "226,243,236"
+            "color": "225,244,238"
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 2.2,
+            "lineColor": "0,104,94",
+            "lineWidth": 3,
             "lineStyle": "solid"
           },
           "path": [
@@ -1998,16 +1998,16 @@
             }
           ]
         },
-        "NuVxJDhuyr587808": {
-          "id": "NuVxJDhuyr587808",
+        "wnvmxkYoHz054471": {
+          "id": "wnvmxkYoHz054471",
           "name": "text",
           "category": "basic",
-          "title": "review-title",
+          "title": "Heading 4",
           "props": {
-            "x": 471.0,
-            "y": 347.9,
-            "w": 378,
-            "h": 43.199999999999996,
+            "x": 40.0,
+            "y": 943.0,
+            "w": 2120,
+            "h": 72.0,
             "angle": 0,
             "zindex": 18
           },
@@ -2027,16 +2027,16 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "5. Read the verdict"
+              "text": "4    Edit my-chain.txt beside run.py and preview one clip"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 36,
+            "size": 60,
             "bold": true,
             "italic": false,
             "underline": false,
-            "color": "22,51,59",
+            "color": "0,104,94",
             "textAlign": "center",
             "vAlign": "top",
             "lineHeight": 1.2
@@ -2122,16 +2122,16 @@
             }
           ]
         },
-        "UHBTnOwAIm501878": {
-          "id": "UHBTnOwAIm501878",
+        "HHYiixJZnR487583": {
+          "id": "HHYiixJZnR487583",
           "name": "text",
           "category": "basic",
-          "title": "review0",
+          "title": "Step 4 line 0",
           "props": {
-            "x": 471.0,
-            "y": 402.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 48.0,
+            "y": 1026.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 19
           },
@@ -2151,12 +2151,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "Open results.csv,"
+              "text": "Keep [select] and [decide]. Edit the text under the second [step]."
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -2246,16 +2246,16 @@
             }
           ]
         },
-        "WhMoDeNZSs091611": {
-          "id": "WhMoDeNZSs091611",
+        "pjbqKZMYQr625246": {
+          "id": "pjbqKZMYQr625246",
           "name": "text",
           "category": "basic",
-          "title": "review1",
+          "title": "Step 4 line 1",
           "props": {
-            "x": 471.0,
-            "y": 445.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 48.0,
+            "y": 1090.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 20
           },
@@ -2275,12 +2275,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "then review.md."
+              "text": "Give one sincere reading and one sarcastic reading. Which detail separates them?"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 48,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -2370,18 +2370,142 @@
             }
           ]
         },
-        "EhCznHNHYK970931": {
-          "id": "EhCznHNHYK970931",
-          "name": "rectangle",
+        "IhxdePuisU817687": {
+          "id": "IhxdePuisU817687",
+          "name": "text",
           "category": "basic",
-          "title": "audit",
+          "title": "Step 4 line 2",
           "props": {
-            "x": 10,
-            "y": 314,
-            "w": 390,
-            "h": 206,
+            "x": 48.0,
+            "y": 1154.2,
+            "w": 2104,
+            "h": 57.599999999999994,
             "angle": 0,
             "zindex": 21
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --preview"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "CWDPZPLOxW234324": {
+          "id": "CWDPZPLOxW234324",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "Run",
+          "props": {
+            "x": 22,
+            "y": 1297,
+            "w": 2156,
+            "h": 348,
+            "angle": 0,
+            "zindex": 22
           },
           "parent": "",
           "children": [],
@@ -2434,11 +2558,11 @@
           },
           "fillStyle": {
             "type": "solid",
-            "color": "226,243,236"
+            "color": "255,241,202"
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 2.2,
+            "lineColor": "133,71,22",
+            "lineWidth": 3,
             "lineStyle": "solid"
           },
           "path": [
@@ -2471,140 +2595,16 @@
             }
           ]
         },
-        "SFirEowjKQ385315": {
-          "id": "SFirEowjKQ385315",
+        "rRjQhWeyiN025893": {
+          "id": "rRjQhWeyiN025893",
           "name": "text",
           "category": "basic",
-          "title": "audit-title",
+          "title": "Run heading",
           "props": {
-            "x": 16.0,
-            "y": 347.9,
-            "w": 378,
-            "h": 43.199999999999996,
-            "angle": 0,
-            "zindex": 22
-          },
-          "parent": "",
-          "children": [],
-          "group": "",
-          "locked": false,
-          "link": "",
-          "shapeStyle": {
-            "alpha": 1
-          },
-          "textBlock": [
-            {
-              "position": {
-                "x": 0,
-                "y": 0,
-                "w": "w",
-                "h": "h"
-              },
-              "text": "6. Replay the run"
-            }
-          ],
-          "fontStyle": {
-            "fontFamily": "Times New Roman",
-            "size": 36,
-            "bold": true,
-            "italic": false,
-            "underline": false,
-            "color": "22,51,59",
-            "textAlign": "center",
-            "vAlign": "top",
-            "lineHeight": 1.2
-          },
-          "dataAttributes": [],
-          "anchors": [
-            {
-              "x": "w/2",
-              "y": "0"
-            },
-            {
-              "x": "w/2",
-              "y": "h"
-            },
-            {
-              "x": "0",
-              "y": "h/2"
-            },
-            {
-              "x": "w",
-              "y": "h/2"
-            }
-          ],
-          "resizeDir": [
-            "tl",
-            "tr",
-            "br",
-            "bl",
-            "l",
-            "t",
-            "r",
-            "b"
-          ],
-          "attribute": {
-            "container": false,
-            "rotatable": true,
-            "visible": true,
-            "fixedLink": false,
-            "collapsable": false,
-            "collapsed": false,
-            "linkable": true,
-            "markerOffset": 5
-          },
-          "fillStyle": {
-            "type": "none"
-          },
-          "lineStyle": {
-            "lineWidth": 0
-          },
-          "path": [
-            {
-              "actions": [
-                {
-                  "action": "move",
-                  "x": "0",
-                  "y": "0"
-                },
-                {
-                  "action": "line",
-                  "x": "w",
-                  "y": "0"
-                },
-                {
-                  "action": "line",
-                  "x": "w",
-                  "y": "h"
-                },
-                {
-                  "action": "line",
-                  "x": "0",
-                  "y": "h"
-                },
-                {
-                  "action": "close"
-                }
-              ],
-              "lineStyle": {
-                "lineWidth": 0
-              },
-              "fillStyle": {
-                "type": "none"
-              }
-            }
-          ]
-        },
-        "ulGKsMuJos328843": {
-          "id": "ulGKsMuJos328843",
-          "name": "text",
-          "category": "basic",
-          "title": "audit0",
-          "props": {
-            "x": 16.0,
-            "y": 402.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 45.0,
+            "y": 1314.0,
+            "w": 2110,
+            "h": 72.0,
             "angle": 0,
             "zindex": 23
           },
@@ -2624,16 +2624,16 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "Use --audit on the"
+              "text": "5    Choose a model and run the same clip"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
-            "bold": false,
+            "size": 60,
+            "bold": true,
             "italic": false,
             "underline": false,
-            "color": "22,51,59",
+            "color": "133,71,22",
             "textAlign": "center",
             "vAlign": "top",
             "lineHeight": 1.2
@@ -2719,16 +2719,16 @@
             }
           ]
         },
-        "mrCfaCwFJC760698": {
-          "id": "mrCfaCwFJC760698",
+        "GXMILLyYNa103822": {
+          "id": "GXMILLyYNa103822",
           "name": "text",
           "category": "basic",
-          "title": "audit1",
+          "title": "Run command",
           "props": {
-            "x": 16.0,
-            "y": 445.1,
-            "w": 378,
-            "h": 40.8,
+            "x": 42.5,
+            "y": 1406.4,
+            "w": 2115,
+            "h": 43.199999999999996,
             "angle": 0,
             "zindex": 24
           },
@@ -2748,12 +2748,12 @@
                 "w": "w",
                 "h": "h"
               },
-              "text": "saved run folder."
+              "text": "python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --model HuggingFaceTB/SmolLM2-135M-Instruct"
             }
           ],
           "fontStyle": {
             "fontFamily": "Times New Roman",
-            "size": 34,
+            "size": 36,
             "bold": false,
             "italic": false,
             "underline": false,
@@ -2843,128 +2843,998 @@
             }
           ]
         },
-        "ezkGXqLUHr139710": {
-          "id": "ezkGXqLUHr139710",
-          "name": "linker",
-          "text": "",
-          "textBlock": [],
-          "fontStyle": {},
-          "dataAttributes": [],
+        "dfhyQGjVUk144292": {
+          "id": "dfhyQGjVUk144292",
+          "name": "text",
+          "category": "basic",
+          "title": "Model option",
           "props": {
+            "x": 50.0,
+            "y": 1475.8,
+            "w": 2100,
+            "h": 56.4,
+            "angle": 0,
             "zindex": 25
           },
-          "linkerType": "normal",
-          "points": [],
-          "from": {
-            "x": 400,
-            "y": 115
-          },
-          "to": {
-            "x": 465,
-            "y": 115
-          },
-          "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 3.4,
-            "lineStyle": "solid",
-            "beginArrowStyle": "none",
-            "endArrowStyle": "solidArrow"
-          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
           "shapeStyle": {
             "alpha": 1
           },
-          "locked": false,
-          "group": ""
-        },
-        "hOScwltvkJ510858": {
-          "id": "hOScwltvkJ510858",
-          "name": "linker",
-          "text": "",
-          "textBlock": [],
-          "fontStyle": {},
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Change the ID after --model to switch chat models. Keep --prompt my-chain.txt."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 47,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
           "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "LDslHYTfvG731535": {
+          "id": "LDslHYTfvG731535",
+          "name": "text",
+          "category": "basic",
+          "title": "Dataset option",
           "props": {
+            "x": 50.0,
+            "y": 1537.4,
+            "w": 2100,
+            "h": 55.199999999999996,
+            "angle": 0,
             "zindex": 26
           },
-          "linkerType": "normal",
-          "points": [],
-          "from": {
-            "x": 855,
-            "y": 115
-          },
-          "to": {
-            "x": 920,
-            "y": 115
-          },
-          "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 3.4,
-            "lineStyle": "solid",
-            "beginArrowStyle": "none",
-            "endArrowStyle": "solidArrow"
-          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
           "shapeStyle": {
             "alpha": 1
           },
-          "locked": false,
-          "group": ""
-        },
-        "YWDZMcARFr141898": {
-          "id": "YWDZMcARFr141898",
-          "name": "linker",
-          "text": "",
-          "textBlock": [],
-          "fontStyle": {},
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Use --dataset full to omit earlier turns. Replace --clip and its ID with --limit 10 --seed 42 or --all."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 46,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
           "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "VsTKgVVzFR874877": {
+          "id": "VsTKgVVzFR874877",
+          "name": "rectangle",
+          "category": "basic",
+          "title": "Stage 6",
           "props": {
+            "x": 22,
+            "y": 1712,
+            "w": 2156,
+            "h": 312,
+            "angle": 0,
             "zindex": 27
           },
-          "linkerType": "normal",
-          "points": [],
-          "from": {
-            "x": 1115,
-            "y": 218
-          },
-          "to": {
-            "x": 1115,
-            "y": 314
-          },
-          "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 3.4,
-            "lineStyle": "solid",
-            "beginArrowStyle": "none",
-            "endArrowStyle": "solidArrow"
-          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
           "shapeStyle": {
             "alpha": 1
           },
-          "locked": false,
-          "group": ""
-        },
-        "CiGEGAIHbA470311": {
-          "id": "CiGEGAIHbA470311",
-          "name": "linker",
-          "text": "",
           "textBlock": [],
           "fontStyle": {},
           "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "solid",
+            "color": "241,235,247"
+          },
+          "lineStyle": {
+            "lineColor": "100,71,141",
+            "lineWidth": 3,
+            "lineStyle": "solid"
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ]
+            }
+          ]
+        },
+        "ZolopefZsl383510": {
+          "id": "ZolopefZsl383510",
+          "name": "text",
+          "category": "basic",
+          "title": "Heading 6",
           "props": {
+            "x": 40.0,
+            "y": 1730.0,
+            "w": 2120,
+            "h": 72.0,
+            "angle": 0,
             "zindex": 28
           },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "6    Review the result in the run folder printed by Python"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 60,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "100,71,141",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "WfIfAuDNli505754": {
+          "id": "WfIfAuDNli505754",
+          "name": "text",
+          "category": "basic",
+          "title": "Step 6 line 0",
+          "props": {
+            "x": 48.0,
+            "y": 1813.2,
+            "w": 2104,
+            "h": 57.599999999999994,
+            "angle": 0,
+            "zindex": 29
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Open results.csv and follow the record path to review.md. Check steps.jsonl and graph.ttl."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "xUkRfAjumH164018": {
+          "id": "xUkRfAjumH164018",
+          "name": "text",
+          "category": "basic",
+          "title": "Step 6 line 1",
+          "props": {
+            "x": 48.0,
+            "y": 1877.2,
+            "w": 2104,
+            "h": 57.599999999999994,
+            "angle": 0,
+            "zindex": 30
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Replace RUN_ID with the timestamp of your folder under runs/chain/."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "HlDIKugcuM932304": {
+          "id": "HlDIKugcuM932304",
+          "name": "text",
+          "category": "basic",
+          "title": "Step 6 line 2",
+          "props": {
+            "x": 48.0,
+            "y": 1941.2,
+            "w": 2104,
+            "h": 57.599999999999994,
+            "angle": 0,
+            "zindex": 31
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "python run.py chain --audit runs/chain/RUN_ID"
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 48,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "22,51,59",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "kiYgOfhkhl038903": {
+          "id": "kiYgOfhkhl038903",
+          "name": "text",
+          "category": "basic",
+          "title": "Frame",
+          "props": {
+            "x": 40.0,
+            "y": 2081.0,
+            "w": 2120,
+            "h": 60.0,
+            "angle": 0,
+            "zindex": 32
+          },
+          "parent": "",
+          "children": [],
+          "group": "",
+          "locked": false,
+          "link": "",
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "textBlock": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "w": "w",
+                "h": "h"
+              },
+              "text": "Use the same clip for both runs. Change one prompt or one model at a time."
+            }
+          ],
+          "fontStyle": {
+            "fontFamily": "Times New Roman",
+            "size": 50,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "0,104,94",
+            "textAlign": "center",
+            "vAlign": "top",
+            "lineHeight": 1.2
+          },
+          "dataAttributes": [],
+          "anchors": [
+            {
+              "x": "w/2",
+              "y": "0"
+            },
+            {
+              "x": "w/2",
+              "y": "h"
+            },
+            {
+              "x": "0",
+              "y": "h/2"
+            },
+            {
+              "x": "w",
+              "y": "h/2"
+            }
+          ],
+          "resizeDir": [
+            "tl",
+            "tr",
+            "br",
+            "bl",
+            "l",
+            "t",
+            "r",
+            "b"
+          ],
+          "attribute": {
+            "container": false,
+            "rotatable": true,
+            "visible": true,
+            "fixedLink": false,
+            "collapsable": false,
+            "collapsed": false,
+            "linkable": true,
+            "markerOffset": 5
+          },
+          "fillStyle": {
+            "type": "none"
+          },
+          "lineStyle": {
+            "lineWidth": 0
+          },
+          "path": [
+            {
+              "actions": [
+                {
+                  "action": "move",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "0"
+                },
+                {
+                  "action": "line",
+                  "x": "w",
+                  "y": "h"
+                },
+                {
+                  "action": "line",
+                  "x": "0",
+                  "y": "h"
+                },
+                {
+                  "action": "close"
+                }
+              ],
+              "lineStyle": {
+                "lineWidth": 0
+              },
+              "fillStyle": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        "VeIEZrHbGK353278": {
+          "id": "VeIEZrHbGK353278",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 33
+          },
           "linkerType": "normal",
           "points": [],
           "from": {
-            "x": 920,
-            "y": 417
+            "x": 550,
+            "y": 258
           },
           "to": {
-            "x": 855,
-            "y": 417
+            "x": 550,
+            "y": 326
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 3.4,
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
             "lineStyle": "solid",
             "beginArrowStyle": "none",
             "endArrowStyle": "solidArrow"
@@ -2975,29 +3845,194 @@
           "locked": false,
           "group": ""
         },
-        "pSQOqgjQqu313483": {
-          "id": "pSQOqgjQqu313483",
+        "unfTkxVhmO785510": {
+          "id": "unfTkxVhmO785510",
           "name": "linker",
           "text": "",
           "textBlock": [],
           "fontStyle": {},
           "dataAttributes": [],
           "props": {
-            "zindex": 29
+            "zindex": 34
           },
           "linkerType": "normal",
           "points": [],
           "from": {
-            "x": 465,
-            "y": 417
+            "x": 550,
+            "y": 543
           },
           "to": {
-            "x": 400,
-            "y": 417
+            "x": 550,
+            "y": 612
           },
           "lineStyle": {
-            "lineColor": "54,89,100",
-            "lineWidth": 3.4,
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "aeaCLAZsZl582937": {
+          "id": "aeaCLAZsZl582937",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 35
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 1650,
+            "y": 258
+          },
+          "to": {
+            "x": 1650,
+            "y": 326
+          },
+          "lineStyle": {
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "uykrZZkjVm792795": {
+          "id": "uykrZZkjVm792795",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 36
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 1650,
+            "y": 543
+          },
+          "to": {
+            "x": 1650,
+            "y": 612
+          },
+          "lineStyle": {
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "serEAOxbXm653071": {
+          "id": "serEAOxbXm653071",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 37
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 1100,
+            "y": 858
+          },
+          "to": {
+            "x": 1100,
+            "y": 925
+          },
+          "lineStyle": {
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "rKgaMDFSCw174163": {
+          "id": "rKgaMDFSCw174163",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 38
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 1100,
+            "y": 1230
+          },
+          "to": {
+            "x": 1100,
+            "y": 1297
+          },
+          "lineStyle": {
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
+            "lineStyle": "solid",
+            "beginArrowStyle": "none",
+            "endArrowStyle": "solidArrow"
+          },
+          "shapeStyle": {
+            "alpha": 1
+          },
+          "locked": false,
+          "group": ""
+        },
+        "nHcUqFzmJg460101": {
+          "id": "nHcUqFzmJg460101",
+          "name": "linker",
+          "text": "",
+          "textBlock": [],
+          "fontStyle": {},
+          "dataAttributes": [],
+          "props": {
+            "zindex": 39
+          },
+          "linkerType": "normal",
+          "points": [],
+          "from": {
+            "x": 1100,
+            "y": 1645
+          },
+          "to": {
+            "x": 1100,
+            "y": 1712
+          },
+          "lineStyle": {
+            "lineColor": "35,73,102",
+            "lineWidth": 5,
             "lineStyle": "solid",
             "beginArrowStyle": "none",
             "endArrowStyle": "solidArrow"
@@ -3014,8 +4049,8 @@
         "backgroundColor": "255,255,255",
         "orientation": "landscape",
         "gridSize": 10,
-        "width": 1320,
-        "height": 532,
+        "width": 2200,
+        "height": 2176,
         "showGrid": false,
         "lineJumps": false
       },
@@ -3024,16 +4059,16 @@
     }
   },
   "meta": {
-    "exportTime": "2026-12-21 22:58:44",
+    "exportTime": "2026-12-22 09:07:21",
     "member": "",
     "diagramInfo": {
       "creator": "",
-      "created": "2026-12-21 22:58:44",
-      "modified": "2026-12-21 22:58:44",
-      "title": "From one prompt edit to a checked decision",
+      "created": "2026-12-22 09:07:21",
+      "modified": "2026-12-22 09:07:21",
+      "title": "SHELDON • Set up the project and run a prompt",
       "category": "flow"
     },
-    "id": "bc1b7645b12857e8b4e01823",
+    "id": "88ae265a51f88cfa39afa919",
     "type": "ProcessOn Schema File",
     "version": "5.0"
   }

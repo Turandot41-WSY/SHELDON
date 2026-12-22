@@ -25,20 +25,23 @@ Both sets are included. The released inputs yield a graph path for 1,357 full ta
 
 ## Try a prompt
 
-[Run diagram](code/guide/figures/experiment.png) · [Worked prompt edit](code/guide/#run-your-own-prompt)
+[Six steps from setup to replay](code/guide/figures/experiment.png) · [Editable diagram](code/guide/figures/experiment.pos) · [Compare two runs](code/guide/#run-your-own-prompt)
+
+**Edit your questions in `my-chain.txt`. Choose the chat model with `--model` in the terminal.** Run commands in the `SHELDON` folder beside `run.py`. Both datasets come with the repository.
 
 ### Get the current code
+
+**1. Install Git and Python 3.12, then clone the repository.**
 
 ```sh
 git clone https://github.com/Turandot41-WSY/SHELDON.git
 cd SHELDON
 ```
 
-Run all commands beside `run.py` using Python 3.12.
+<details>
+<summary>Update an existing copy</summary>
 
-#### Update an existing copy
-
-Save your own prompts as `my-*.txt`. Commit or stash other edits before updating.
+Keep your prompts in `my-*.txt` files. Git ignores them. Commit or stash other edits before updating.
 
 ```sh
 git switch main
@@ -46,18 +49,20 @@ git fetch origin
 git pull --ff-only origin main
 ```
 
-If Git reports diverging branches, keep the old folder. From its parent run `git clone https://github.com/Turandot41-WSY/SHELDON.git SHELDON-team`. Copy only your personal prompt files into `SHELDON-team` and continue there. Do not merge the old history back into main.
+If the branches have diverged, keep the old folder. From its parent run `git clone https://github.com/Turandot41-WSY/SHELDON.git SHELDON-team`. Copy your personal prompt files into `SHELDON-team` and continue there.
 
-### Install and try one clip
+</details>
 
-**Windows PowerShell**
+**2. Create and activate the environment for your system.**
+
+Windows PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**macOS or Linux**
+macOS or Linux
 
 ```sh
 python3.12 -m venv .venv
@@ -66,7 +71,7 @@ source .venv/bin/activate
 
 In a new terminal repeat only the activation line. If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-**All platforms** · Install dependencies and replay the recorded example without model weights.
+**3. Install dependencies, check the example and create your file once.**
 
 ```sh
 python -m pip install -r code/requirements.txt
@@ -74,38 +79,58 @@ python run.py chain --audit code/example
 python run.py chain --template my-chain.txt
 ```
 
-Edit `my-chain.txt` in UTF-8. Start with the [six stage template](code/six-steps.txt) or replace the entire file with your own instructions. In this short form, the program selects evidence first and uses the last prompt for the decision.
+The audit should reproduce one decision without loading a model. The last command copies [the shared template](code/six-steps.txt) to `SHELDON/my-chain.txt`. Skip it if your file already exists.
+
+**4. Edit `my-chain.txt` and preview one clip.**
+
+For example, replace the text under the **second** `[step]`. Keep `[select]` and `[decide]`. Save as UTF-8.
 
 ```text
-Explain what the speaker is responding to. Compare the words with the selected cue.
-[next]
-Does the speaker imply criticism through apparent agreement?
+[step]
+Give one sincere reading and one sarcastic reading. Which detail separates them?
 ```
 
 ```sh
-python run.py chain --dataset context --prompt my-chain.txt --preview
-python run.py chain --dataset context --prompt my-chain.txt --model HuggingFaceTB/SmolLM2-135M-Instruct --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --limit 1
+python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --preview
 ```
 
-The first prediction downloads the small test model. To switch models, replace the ID after `--model` and remove the example `--revision` or supply the new model’s revision.
+Look for your edit in the plan. Preview shows the first request. The model's choice determines later requests.
 
-- **Transformers on CPU** accepts a model ID or local directory. Use a causal chat model with system messages and single tokens for digits, Y and N.
-- **Qwen3 Omni on Apple Silicon** uses `--model mlx` after [MLX setup](#prepare-the-model-and-videos).
+**5. Replace `--preview` with `--model` and a model ID to run that clip.**
 
 ```sh
-python run.py chain --dataset context --model mlx --clip 1_S11E16_170_u
+python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --model HuggingFaceTB/SmolLM2-135M-Instruct
 ```
 
-| To change the run | Replace the matching option |
+The first run downloads this small test model. To switch, replace `HuggingFaceTB/SmolLM2-135M-Instruct` with another compatible Hugging Face ID or local model folder. The CPU runner needs a causal chat model that preserves system messages and encodes each choice digit, Y and N as a single token.
+
+| What to change | Which option to use |
 |---|---|
-| Target observations only | `--dataset full` |
-| One specific clip | `--clip 1_S11E16_170_u` |
-| Ten repeatable samples | `--limit 10 --seed 42` |
-| Every clip in that dataset | `--all` |
+| Prompt file | Replace `--prompt my-chain.txt` with `--prompt my-second.txt` after saving your second file. Omit the option for the shared template. |
+| Dataset | `--dataset context` includes three earlier turns. `--dataset full` uses target observations only. |
+| Sample size | Replace `--clip 1_S11E16_170_u` with **one** of `--limit 1`, `--limit 10 --seed 42` or `--all`. |
+
+<details>
+<summary>Switch to Qwen3 Omni on Apple Silicon</summary>
+
+Install MLX in the active environment. Keep the same prompt and clip. The model needs about 20 GiB of weights. For local weights, append `--weights` and the snapshot directory.
+
+```sh
+python -m pip install -r requirements.txt
+python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --model mlx
+```
+
+</details>
 
 ### Follow a decision
 
-Open `results.csv` in the printed run folder under `runs/chain/`. Each row points to `clips/ID/review.md` with the task, actual messages, raw reply and original evidence locations. The same folder holds `steps.jsonl` and `graph.ttl`. The run saves `prompts.txt` and `settings.json`. Repeat `python run.py chain --audit code/example` with your run folder in place of `code/example`.
+**6. Open the run folder printed in the terminal.** Under `runs/chain/`, each run has a timestamp. Open `results.csv` and follow the `record` column to `clips/ID/review.md` or `error.json`. The run saves your prompt in `prompts.txt` and model settings in `settings.json`.
+
+Compare the exact requests and replies in `steps.jsonl` with the evidence in `graph.ttl` beside the review. To [replay your run](code/guide/#verify-a-run), replace `RUN_ID` below with the timestamp of that folder.
+
+```sh
+python run.py chain --audit runs/chain/RUN_ID
+```
 
 | Editable stage | Model interaction |
 |---|---|
@@ -208,6 +233,8 @@ For SHELDON, accuracy and recall count invalid outputs as errors. Macro F1 uses 
 ```text
 SHELDON/
 ├── README.md, run.py                 Shared commands and example prompts
+├── my-chain.txt                       Your local prompt file after step 3
+├── runs/chain/                        Your local results after step 5
 ├── code/                              Shared prompt chain
 │   ├── team.py, six-steps.txt          Select data and load your prompts
 │   ├── scene.py                        Build RDF and retrieve the allowed evidence

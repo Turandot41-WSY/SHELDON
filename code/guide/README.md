@@ -19,23 +19,21 @@ The [original video runner](../../README.md#prepare-the-model-and-videos) reads 
 
 ## Run your own prompt
 
-![Edit a prompt, preview the input, run a clip, inspect and replay the result](figures/experiment.png)
+![Six steps to clone SHELDON, set up Python, create and edit my-chain.txt, select a model, run and replay a clip](figures/experiment.png)
 
-From the repository root, create a working copy once with `python run.py chain --template my-chain.txt`. Open `my-chain.txt` next to `run.py`. For a first comparison, replace the **second** `[step]` block with this text.
+[Copy the commands for Windows, macOS or Linux](../../README.md#try-a-prompt) · [Edit the diagram in ProcessOn](figures/experiment.pos)
+
+**To compare prompts**, run the same command with and without `--prompt my-chain.txt`. Omitting it loads [the shared template](../six-steps.txt). Open `prompts.txt` in both output folders to check which instructions ran.
+
+**To compare models**, keep the same clip and prompt. Replace the ID after `--model`. To pin the example SmolLM2 version, append `--revision 12fd25f77366fa6b3b4b768ec3050bf629380bac`. Remove or change the revision when you switch models.
+
+**To design your own chain**, repeat or remove `[step]` blocks between `[select]` and `[decide]`. Alternatively, replace the whole file with the short form below. Python adds a selection step and uses the last question for the verdict.
 
 ```text
-[step]
-Give one sincere reading and one sarcastic reading. Which detail separates them?
+Explain what the speaker is responding to. Compare the words with the selected cue.
+[next]
+Does the speaker imply criticism through apparent agreement?
 ```
-
-Keep `[select]` and `[decide]`. You can repeat or remove `[step]` blocks. The optional `[if sarcastic]` reply describes the subtype after a Y decision. Preview shows the plan and the first request. The model's choice determines later requests.
-
-```sh
-python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --preview
-python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --model HuggingFaceTB/SmolLM2-135M-Instruct --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac
-```
-
-Run once without `--prompt my-chain.txt` for the template baseline. Keep the same clip and model when comparing prompts. For another chat model, change `--model` and update or remove `--revision`. Replace `--clip 1_S11E16_170_u` with `--limit 10 --seed 42` or `--all` to expand the run. Use `--dataset full` to omit earlier dialogue. Both datasets reuse saved observations.
 
 ## Build the graph
 
