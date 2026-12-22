@@ -1,0 +1,2 @@
+key,status,prediction,reference,edge,relation,aprace,target,target_source,cue,cue_source,record,error
+1_S11E16_170_u,traced,sarcastic,sarcastic,E3,possibleReplyTo,Activities.Act.Communication,You're right. That's so much better.,target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_S11E16_170_u.json#P1.speech,Think of it as a source of information about one of the lesser known campaigns of World War II.,with-context/SHELDON-context.jsonl#T05 row 3146,clips/1_S11E16_170_u/review.md,

@@ -1,0 +1,17 @@
+[observe]
+Describe the target's words and delivery. Keep the observations separate from your interpretation.
+
+[select]
+Which relation best explains what the target responds to or how the target sounds? Prefer a specific cue over a guess about a relationship.
+
+[step]
+Use APRACE to identify what the target evaluates and who may be addressed. Call the speaker of T the target speaker. A name on an earlier turn identifies only that turn. State what is unknown.
+
+[step]
+Give one sincere reading and one sarcastic reading. Which detail separates them?
+
+[decide]
+Does the evidence support sarcasm in the target utterance? Use the definition and the preceding analysis. A joke or a negative tone alone is insufficient.
+
+[if sarcastic]
+Name the best supported subtype from the ontology and explain why it fits. If none fits, say so. Keep the decision unchanged.

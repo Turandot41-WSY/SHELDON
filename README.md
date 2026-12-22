@@ -6,7 +6,7 @@
 Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
-[Try a prompt](#try-a-prompt) · [How it works](#from-video-to-verdict) · [Verification](code/guide/#verify-a-run) · [Read a real run](code/example/clips/1_S11E16_170_u/review.md) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+[Try a prompt](#try-a-prompt) · [How it works](#from-video-to-verdict) · [Verification](code/guide/#verify-a-run) · [Prompt and reply](#one-prompt-and-its-reply) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
 
 ## From video to verdict
 
@@ -83,14 +83,56 @@ python run.py chain --template my-chain.txt
 
 The audit should reproduce one decision without loading a model. The last command copies [the shared template](code/six-steps.txt) to `SHELDON/my-chain.txt`. Skip it if your file already exists.
 
+### One prompt and its reply
+
+On clip `1_S11E16_170_u`, the target says “You’re right. That’s so much better.” Qwen3 Omni selected E3, linking this line to Sheldon’s suggestion that the game could teach them history.
+
 **4. Edit `my-chain.txt` and preview one clip.**
 
-For example, replace the text under the **second** `[step]`. Keep `[select]` and `[decide]`. Save as UTF-8.
+In `my-chain.txt`, replace only the **second** `[step]` (P4) with the block below. Keep `[select]` and `[decide]`. Save as UTF-8.
 
 ```text
 [step]
 Give one sincere reading and one sarcastic reading. Which detail separates them?
 ```
+
+**Qwen3 Omni’s reply, excerpt**
+
+> T feigns agreement, using "You're right" and "so much better" to mock Sheldon's suggestion as overly simplistic or unhelpful.
+
+At P4, Python sent the two lines (T and C3), the APRACE definitions and the P3 exchange. The model also mentioned tone, even though it had no voice observation (E4) in that request. Both runs returned `Y` for sarcasm at P5.
+
+| Run | Copy all six prompts | Inspect questions and answers |
+|---|---|---|
+| Shared template | [prompts.txt](code/example/prompts.txt) | [Original run](code/example/clips/1_S11E16_170_u/review.md) |
+| Edited P4 | [prompts.txt](code/example/edited/prompts.txt) | [Edited run](code/example/edited/clips/1_S11E16_170_u/review.md) |
+
+<details>
+<summary>Compare the original question, the complete edited reply and both saved runs</summary>
+
+**Original P4**
+
+```text
+[step]
+Is the meaning direct or indirect? Give the strongest sincere and sarcastic readings of the selected evidence.
+```
+
+**Full reply to the edited P4**
+
+**Sincere reading:** T genuinely agrees with Sheldon, appreciating his perspective as an informative source. The phrase "You're right" affirms Sheldon's input, and "so much better" reflects a positive shift in understanding.
+
+**Sarcastic reading:** T feigns agreement, using "You're right" and "so much better" to mock Sheldon's suggestion as overly simplistic or unhelpful.
+
+**Detail that separates them:** The **tone** of the utterance. Sincere reading implies genuine approval; sarcastic reading implies the opposite.
+
+In either review, expand **Exact messages** to see what Python added to the question. To replay both runs without downloading a model, use these commands.
+
+```sh
+python run.py chain --audit code/example
+python run.py chain --audit code/example/edited
+```
+
+</details>
 
 ```sh
 python run.py chain --dataset context --prompt my-chain.txt --clip 1_S11E16_170_u --preview
@@ -242,7 +284,7 @@ SHELDON/
 │   ├── scene.py                        Build RDF and retrieve the allowed evidence
 │   ├── chain.py, backend.py            Send text and collect model replies
 │   ├── journal.py                      Save and replay each decision
-│   ├── example/                       Recorded messages, graph and verdict
+│   ├── example/                       Shared run and edited P4 run
 │   └── guide/                         Diagrams, controlled runs and verification
 ├── target-only/                       Experiment 1 and saved video observations
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/

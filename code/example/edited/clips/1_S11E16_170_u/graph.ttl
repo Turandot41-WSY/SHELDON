@@ -1,0 +1,509 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s: <urn:sheldon:> .
+
+<urn:sheldon:aprace:Activities> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities" ;
+    s:definition "Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor." .
+
+<urn:sheldon:aprace:Activities.Act> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.Act" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities> .
+
+<urn:sheldon:aprace:Activities.Act.Communication> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.Act.Communication" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.Act> .
+
+<urn:sheldon:aprace:Activities.InteractionMode> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Nonverbal> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Nonverbal" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.EntireBody> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Nonverbal.EntireBody" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.Mimicry> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Nonverbal.Mimicry" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal> .
+
+<urn:sheldon:aprace:Activities.InteractionMode.Paraverbal> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Activities.InteractionMode.Paraverbal" ;
+    rdfs:subClassOf <urn:sheldon:aprace:Activities.InteractionMode> .
+
+<urn:sheldon:aprace:Actor> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Actor" ;
+    s:definition "The party from whose perspective the social interaction is assessed." .
+
+<urn:sheldon:aprace:Context> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Context" ;
+    s:definition "External characteristics of the situation in which a social action is embedded from the perspective of the actor." .
+
+<urn:sheldon:aprace:Evaluation> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Evaluation" ;
+    s:definition "The final rating of the actor of a social interaction." .
+
+<urn:sheldon:aprace:Partner> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Partner" ;
+    s:definition "The party with whom the social interaction takes place from the actor´s point of view." .
+
+<urn:sheldon:aprace:Relation> a rdfs:Class,
+        s:ApraceClass ;
+    rdfs:label "Relation" ;
+    s:definition "The bond between the actor and the partner from the perspective of the actor." .
+
+s:1_S11E16_170_u s:applies <urn:sheldon:aprace:Activities>,
+        <urn:sheldon:aprace:Actor>,
+        <urn:sheldon:aprace:Context>,
+        <urn:sheldon:aprace:Evaluation>,
+        <urn:sheldon:aprace:Partner>,
+        <urn:sheldon:aprace:Relation> ;
+    s:candidate <urn:sheldon:1_S11E16_170_u:edge:E1>,
+        <urn:sheldon:1_S11E16_170_u:edge:E2>,
+        <urn:sheldon:1_S11E16_170_u:edge:E3>,
+        <urn:sheldon:1_S11E16_170_u:edge:E4>,
+        <urn:sheldon:1_S11E16_170_u:edge:E5>,
+        <urn:sheldon:1_S11E16_170_u:edge:E6> ;
+    s:considersType <urn:sheldon:sarcasm:survey2026.conveying_emotions.coping_mechanism>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.critique>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.defensiveness>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.social_commentary>,
+        <urn:sheldon:sarcasm:survey2026.intention.dark>,
+        <urn:sheldon:sarcasm:survey2026.intention.polite>,
+        <urn:sheldon:sarcasm:survey2026.intention.self_deprecating>,
+        <urn:sheldon:sarcasm:survey2026.intention.situational>,
+        <urn:sheldon:sarcasm:survey2026.relationship.contextual>,
+        <urn:sheldon:sarcasm:survey2026.relationship.relational>,
+        <urn:sheldon:sarcasm:survey2026.tone.brooding>,
+        <urn:sheldon:sarcasm:survey2026.tone.impassive>,
+        <urn:sheldon:sarcasm:survey2026.tone.manic>,
+        <urn:sheldon:sarcasm:survey2026.tone.obnoxious> ;
+    s:criterion <urn:sheldon:sarcasm:task.sarcasm_definition.v0.2> ;
+    s:exchange <urn:sheldon:1_S11E16_170_u:step:1>,
+        <urn:sheldon:1_S11E16_170_u:step:2>,
+        <urn:sheldon:1_S11E16_170_u:step:3>,
+        <urn:sheldon:1_S11E16_170_u:step:4>,
+        <urn:sheldon:1_S11E16_170_u:step:5>,
+        <urn:sheldon:1_S11E16_170_u:step:6> ;
+    s:selected <urn:sheldon:1_S11E16_170_u:edge:E3> .
+
+<urn:sheldon:1_S11E16_170_u:decision:chain> a s:Decision ;
+    s:branch "chain" ;
+    s:cites <urn:sheldon:1_S11E16_170_u:evidence:C3>,
+        <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:clip "1_S11E16_170_u" ;
+    s:generatedBy <urn:sheldon:1_S11E16_170_u:step:5> ;
+    s:label "sarcastic" ;
+    s:selection <urn:sheldon:1_S11E16_170_u:step:2> ;
+    s:uses <urn:sheldon:1_S11E16_170_u:edge:E3> .
+
+<urn:sheldon:1_S11E16_170_u:step:1> a s:Exchange ;
+    s:prompt """Target T (speaker identity unknown): You're right. That's so much better.
+E1 | T possibleReplyTo C1 | Activities.Act.Communication | Earlier speaker BERNADETTE: Sheldon, I said I didn't want to play your game.
+E2 | T possibleReplyTo C2 | Activities.Act.Communication | Earlier speaker SHELDON: Well, then don't think of it as a game.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+E4 | T deliveredWith voice | Activities.InteractionMode.Paraverbal | Satisfied, relieved.
+E5 | T accompaniedByExpression face | Activities.InteractionMode.Nonverbal.Mimicry | Smiling, nodding.
+E6 | T accompaniedByMovement body | Activities.InteractionMode.Nonverbal.EntireBody | Holding a bowl, seated.
+
+Task: Describe the target's words and delivery. Keep the observations separate from your interpretation.""" ;
+    s:reads <urn:sheldon:1_S11E16_170_u:edge:E1>,
+        <urn:sheldon:1_S11E16_170_u:edge:E2>,
+        <urn:sheldon:1_S11E16_170_u:edge:E3>,
+        <urn:sheldon:1_S11E16_170_u:edge:E4>,
+        <urn:sheldon:1_S11E16_170_u:edge:E5>,
+        <urn:sheldon:1_S11E16_170_u:edge:E6> ;
+    s:reply "The target says, \"You're right. That's so much better.\" The delivery is satisfied and relieved. The target smiles and nods while seated and holding a bowl." ;
+    s:stage "observe" .
+
+<urn:sheldon:1_S11E16_170_u:step:3> a s:Exchange ;
+    s:consults <urn:sheldon:aprace:Activities>,
+        <urn:sheldon:aprace:Actor>,
+        <urn:sheldon:aprace:Context>,
+        <urn:sheldon:aprace:Evaluation>,
+        <urn:sheldon:aprace:Partner>,
+        <urn:sheldon:aprace:Relation> ;
+    s:prompt """Target T (speaker identity unknown): You're right. That's so much better.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+APRACE
+Actor: The party from whose perspective the social interaction is assessed.
+Partner: The party with whom the social interaction takes place from the actor´s point of view.
+Relation: The bond between the actor and the partner from the perspective of the actor.
+Activities: Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor.
+Context: External characteristics of the situation in which a social action is embedded from the perspective of the actor.
+Evaluation: The final rating of the actor of a social interaction.
+
+Task: Use APRACE to identify what the target evaluates and who may be addressed. Call the speaker of T the target speaker. A name on an earlier turn identifies only that turn. State what is unknown.""" ;
+    s:reads <urn:sheldon:1_S11E16_170_u:edge:E3> ;
+    s:reply """Evaluation: Positive\u0020\u0020
+Activities: Communication\u0020\u0020
+Relation: Partner\u0020\u0020
+Partner: SHELDON\u0020\u0020
+Actor: T\u0020\u0020
+Context: Discussion about a lesser-known campaign of World War II\u0020\u0020
+Unknown: Speaker identity of T""" ;
+    s:stage "step" .
+
+<urn:sheldon:1_S11E16_170_u:step:4> a s:Exchange ;
+    s:consults <urn:sheldon:aprace:Activities>,
+        <urn:sheldon:aprace:Actor>,
+        <urn:sheldon:aprace:Context>,
+        <urn:sheldon:aprace:Evaluation>,
+        <urn:sheldon:aprace:Partner>,
+        <urn:sheldon:aprace:Relation> ;
+    s:prompt """Target T (speaker identity unknown): You're right. That's so much better.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+APRACE
+Actor: The party from whose perspective the social interaction is assessed.
+Partner: The party with whom the social interaction takes place from the actor´s point of view.
+Relation: The bond between the actor and the partner from the perspective of the actor.
+Activities: Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor.
+Context: External characteristics of the situation in which a social action is embedded from the perspective of the actor.
+Evaluation: The final rating of the actor of a social interaction.
+
+Earlier exchanges in this phase:
+[{"task": "Use APRACE to identify what the target evaluates and who may be addressed. Call the speaker of T the target speaker. A name on an earlier turn identifies only that turn. State what is unknown.", "reply": "Evaluation: Positive  \\nActivities: Communication  \\nRelation: Partner  \\nPartner: SHELDON  \\nActor: T  \\nContext: Discussion about a lesser-known campaign of World War II  \\nUnknown: Speaker identity of T"}]
+
+Task: Give one sincere reading and one sarcastic reading. Which detail separates them?""" ;
+    s:reads <urn:sheldon:1_S11E16_170_u:edge:E3> ;
+    s:reply """**Sincere reading:** T genuinely agrees with Sheldon, appreciating his perspective as an informative source. The phrase "You're right" affirms Sheldon's input, and "so much better" reflects a positive shift in understanding.
+
+**Sarcastic reading:** T feigns agreement, using "You're right" and "so much better" to mock Sheldon's suggestion as overly simplistic or unhelpful.
+
+**Detail that separates them:** The **tone** of the utterance. Sincere reading implies genuine approval; sarcastic reading implies the opposite.""" ;
+    s:stage "step" .
+
+<urn:sheldon:1_S11E16_170_u:step:6> a s:Exchange ;
+    s:consults <urn:sheldon:aprace:Activities>,
+        <urn:sheldon:aprace:Actor>,
+        <urn:sheldon:aprace:Context>,
+        <urn:sheldon:aprace:Evaluation>,
+        <urn:sheldon:aprace:Partner>,
+        <urn:sheldon:aprace:Relation>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.coping_mechanism>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.critique>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.defensiveness>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.social_commentary>,
+        <urn:sheldon:sarcasm:survey2026.intention.dark>,
+        <urn:sheldon:sarcasm:survey2026.intention.polite>,
+        <urn:sheldon:sarcasm:survey2026.intention.self_deprecating>,
+        <urn:sheldon:sarcasm:survey2026.intention.situational>,
+        <urn:sheldon:sarcasm:survey2026.relationship.contextual>,
+        <urn:sheldon:sarcasm:survey2026.relationship.relational>,
+        <urn:sheldon:sarcasm:survey2026.tone.brooding>,
+        <urn:sheldon:sarcasm:survey2026.tone.impassive>,
+        <urn:sheldon:sarcasm:survey2026.tone.manic>,
+        <urn:sheldon:sarcasm:survey2026.tone.obnoxious>,
+        <urn:sheldon:sarcasm:task.sarcasm_definition.v0.2> ;
+    s:prompt """Target T (speaker identity unknown): You're right. That's so much better.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+APRACE
+Actor: The party from whose perspective the social interaction is assessed.
+Partner: The party with whom the social interaction takes place from the actor´s point of view.
+Relation: The bond between the actor and the partner from the perspective of the actor.
+Activities: Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor.
+Context: External characteristics of the situation in which a social action is embedded from the perspective of the actor.
+Evaluation: The final rating of the actor of a social interaction.
+Sarcasm: Sarcasm conveys an evaluative stance through an intentional contrast between literal expression and intended meaning, supported by contextual, tonal or relational evidence. The stance can criticize, tease, express frustration or signal affiliation. Identify the target of evaluation and the contrast; literal criticism, humor, negative emotion or an unusual tone alone is insufficient.
+survey2026.tone.manic: Exaggerated energetic positivity conveys irritation or impatience about an unwelcome situation.
+survey2026.tone.impassive: Minimal emotional inflection accompanies dry apparent approval of something unwelcome.
+survey2026.tone.brooding: Apparently positive wording conveys a gloomy or discontented outlook.
+survey2026.tone.obnoxious: Exaggerated attentiveness communicates disinterest or an intention to irritate or dismiss the other person.
+survey2026.intention.self_deprecating: Apparent self-praise conveys criticism of the speaker’s own failing.
+survey2026.intention.polite: An outwardly courteous expression conveys criticism or disrespect.
+survey2026.intention.situational: Apparent enthusiasm expresses annoyance or stress about environmental demands.
+survey2026.intention.dark: Exaggerated optimism expresses cynicism or despair about persistent wider problems.
+survey2026.relationship.relational: Sarcasm conveys impatience within a familiar or friendly interaction while playfully accommodating another person.
+survey2026.relationship.contextual: An incident within an interaction supports a teasing evaluation understood through that immediate situation.
+survey2026.conveying_emotions.defensiveness: A perceived criticism prompts a sarcastic defense of one’s contribution or conduct.
+survey2026.conveying_emotions.critique: Sarcasm humorously evaluates a specific shortcoming or inadequate effort.
+survey2026.conveying_emotions.coping_mechanism: Sarcasm is interpreted as managing stress or deflecting the emotional impact of criticism.
+survey2026.conveying_emotions.social_commentary: Sarcasm criticizes broader social or political conditions through humorous commentary.
+
+Earlier exchanges in this phase:
+[{"task": "Use APRACE to identify what the target evaluates and who may be addressed. Call the speaker of T the target speaker. A name on an earlier turn identifies only that turn. State what is unknown.", "reply": "Evaluation: Positive  \\nActivities: Communication  \\nRelation: Partner  \\nPartner: SHELDON  \\nActor: T  \\nContext: Discussion about a lesser-known campaign of World War II  \\nUnknown: Speaker identity of T"}, {"task": "Give one sincere reading and one sarcastic reading. Which detail separates them?", "reply": "**Sincere reading:** T genuinely agrees with Sheldon, appreciating his perspective as an informative source. The phrase \\"You're right\\" affirms Sheldon's input, and \\"so much better\\" reflects a positive shift in understanding.\\n\\n**Sarcastic reading:** T feigns agreement, using \\"You're right\\" and \\"so much better\\" to mock Sheldon's suggestion as overly simplistic or unhelpful.\\n\\n**Detail that separates them:** The **tone** of the utterance. Sincere reading implies genuine approval; sarcastic reading implies the opposite."}, {"task": "Does the evidence support sarcasm in the target utterance? Use the definition and the preceding analysis. A joke or a negative tone alone is insufficient.", "reply": "Y"}]
+
+Task: Name the best supported subtype from the ontology and explain why it fits. If none fits, say so. Keep the decision unchanged.""" ;
+    s:reads <urn:sheldon:1_S11E16_170_u:edge:E3> ;
+    s:reply "**survey2026.conveying_emotions.critique**: The target utterance uses positive wording (\"You're right. That's so much better.\") to mock the partner's suggestion as simplistic or inadequate. The contrast between literal approval and the likely intended criticism fits the definition of sarcasm as a humorous evaluation of a shortcoming. The tone (implied by the context of the exchange) supports this evaluative intent." ;
+    s:stage "if sarcastic" .
+
+<urn:sheldon:relation:accompaniedByExpression> rdfs:label "accompaniedByExpression" .
+
+<urn:sheldon:relation:accompaniedByMovement> rdfs:label "accompaniedByMovement" .
+
+<urn:sheldon:relation:deliveredWith> rdfs:label "deliveredWith" .
+
+<urn:sheldon:1_S11E16_170_u:evidence:C1> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "C1" ;
+    s:modality "context" ;
+    s:source "with-context/SHELDON-context.jsonl#T03 row 3144" ;
+    s:speaker "BERNADETTE" ;
+    s:text "Sheldon, I said I didn't want to play your game." .
+
+<urn:sheldon:1_S11E16_170_u:evidence:C2> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "C2" ;
+    s:modality "context" ;
+    s:source "with-context/SHELDON-context.jsonl#T04 row 3145" ;
+    s:speaker "SHELDON" ;
+    s:text "Well, then don't think of it as a game." .
+
+<urn:sheldon:1_S11E16_170_u:evidence:body> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "body" ;
+    s:modality "body" ;
+    s:source "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_S11E16_170_u.json#P1.body" ;
+    s:text "Holding a bowl, seated." .
+
+<urn:sheldon:1_S11E16_170_u:evidence:face> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "face" ;
+    s:modality "face" ;
+    s:source "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_S11E16_170_u.json#P1.face" ;
+    s:text "Smiling, nodding." .
+
+<urn:sheldon:1_S11E16_170_u:evidence:voice> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "voice" ;
+    s:modality "voice" ;
+    s:source "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_S11E16_170_u.json#P1.voice" ;
+    s:text "Satisfied, relieved." .
+
+<urn:sheldon:1_S11E16_170_u:step:2> a s:Exchange ;
+    s:chose <urn:sheldon:1_S11E16_170_u:edge:E3> ;
+    s:consults <urn:sheldon:aprace:Activities>,
+        <urn:sheldon:aprace:Actor>,
+        <urn:sheldon:aprace:Context>,
+        <urn:sheldon:aprace:Evaluation>,
+        <urn:sheldon:aprace:Partner>,
+        <urn:sheldon:aprace:Relation> ;
+    s:prompt """Target T (speaker identity unknown): You're right. That's so much better.
+E1 | T possibleReplyTo C1 | Activities.Act.Communication | Earlier speaker BERNADETTE: Sheldon, I said I didn't want to play your game.
+E2 | T possibleReplyTo C2 | Activities.Act.Communication | Earlier speaker SHELDON: Well, then don't think of it as a game.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+E4 | T deliveredWith voice | Activities.InteractionMode.Paraverbal | Satisfied, relieved.
+E5 | T accompaniedByExpression face | Activities.InteractionMode.Nonverbal.Mimicry | Smiling, nodding.
+E6 | T accompaniedByMovement body | Activities.InteractionMode.Nonverbal.EntireBody | Holding a bowl, seated.
+APRACE
+Actor: The party from whose perspective the social interaction is assessed.
+Partner: The party with whom the social interaction takes place from the actor´s point of view.
+Relation: The bond between the actor and the partner from the perspective of the actor.
+Activities: Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor.
+Context: External characteristics of the situation in which a social action is embedded from the perspective of the actor.
+Evaluation: The final rating of the actor of a social interaction.
+
+Earlier exchanges in this phase:
+[{"task": "Describe the target's words and delivery. Keep the observations separate from your interpretation.", "reply": "The target says, \\"You're right. That's so much better.\\" The delivery is satisfied and relieved. The target smiles and nods while seated and holding a bowl."}]
+
+Task: Which relation best explains what the target responds to or how the target sounds? Prefer a specific cue over a guess about a relationship.
+
+Return only the digit of the chosen link. Allowed digits: 1, 2, 3, 4, 5, 6""" ;
+    s:reads <urn:sheldon:1_S11E16_170_u:edge:E1>,
+        <urn:sheldon:1_S11E16_170_u:edge:E2>,
+        <urn:sheldon:1_S11E16_170_u:edge:E3>,
+        <urn:sheldon:1_S11E16_170_u:edge:E4>,
+        <urn:sheldon:1_S11E16_170_u:edge:E5>,
+        <urn:sheldon:1_S11E16_170_u:edge:E6> ;
+    s:reply "3" ;
+    s:stage "select" .
+
+<urn:sheldon:1_S11E16_170_u:step:5> a s:Exchange ;
+    s:consults <urn:sheldon:aprace:Activities>,
+        <urn:sheldon:aprace:Actor>,
+        <urn:sheldon:aprace:Context>,
+        <urn:sheldon:aprace:Evaluation>,
+        <urn:sheldon:aprace:Partner>,
+        <urn:sheldon:aprace:Relation>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.coping_mechanism>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.critique>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.defensiveness>,
+        <urn:sheldon:sarcasm:survey2026.conveying_emotions.social_commentary>,
+        <urn:sheldon:sarcasm:survey2026.intention.dark>,
+        <urn:sheldon:sarcasm:survey2026.intention.polite>,
+        <urn:sheldon:sarcasm:survey2026.intention.self_deprecating>,
+        <urn:sheldon:sarcasm:survey2026.intention.situational>,
+        <urn:sheldon:sarcasm:survey2026.relationship.contextual>,
+        <urn:sheldon:sarcasm:survey2026.relationship.relational>,
+        <urn:sheldon:sarcasm:survey2026.tone.brooding>,
+        <urn:sheldon:sarcasm:survey2026.tone.impassive>,
+        <urn:sheldon:sarcasm:survey2026.tone.manic>,
+        <urn:sheldon:sarcasm:survey2026.tone.obnoxious>,
+        <urn:sheldon:sarcasm:task.sarcasm_definition.v0.2> ;
+    s:prompt """Target T (speaker identity unknown): You're right. That's so much better.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+APRACE
+Actor: The party from whose perspective the social interaction is assessed.
+Partner: The party with whom the social interaction takes place from the actor´s point of view.
+Relation: The bond between the actor and the partner from the perspective of the actor.
+Activities: Interdependent behaviors between the actor and the partner in the social interaction from the perspective of the actor.
+Context: External characteristics of the situation in which a social action is embedded from the perspective of the actor.
+Evaluation: The final rating of the actor of a social interaction.
+Sarcasm: Sarcasm conveys an evaluative stance through an intentional contrast between literal expression and intended meaning, supported by contextual, tonal or relational evidence. The stance can criticize, tease, express frustration or signal affiliation. Identify the target of evaluation and the contrast; literal criticism, humor, negative emotion or an unusual tone alone is insufficient.
+survey2026.tone.manic: Exaggerated energetic positivity conveys irritation or impatience about an unwelcome situation.
+survey2026.tone.impassive: Minimal emotional inflection accompanies dry apparent approval of something unwelcome.
+survey2026.tone.brooding: Apparently positive wording conveys a gloomy or discontented outlook.
+survey2026.tone.obnoxious: Exaggerated attentiveness communicates disinterest or an intention to irritate or dismiss the other person.
+survey2026.intention.self_deprecating: Apparent self-praise conveys criticism of the speaker’s own failing.
+survey2026.intention.polite: An outwardly courteous expression conveys criticism or disrespect.
+survey2026.intention.situational: Apparent enthusiasm expresses annoyance or stress about environmental demands.
+survey2026.intention.dark: Exaggerated optimism expresses cynicism or despair about persistent wider problems.
+survey2026.relationship.relational: Sarcasm conveys impatience within a familiar or friendly interaction while playfully accommodating another person.
+survey2026.relationship.contextual: An incident within an interaction supports a teasing evaluation understood through that immediate situation.
+survey2026.conveying_emotions.defensiveness: A perceived criticism prompts a sarcastic defense of one’s contribution or conduct.
+survey2026.conveying_emotions.critique: Sarcasm humorously evaluates a specific shortcoming or inadequate effort.
+survey2026.conveying_emotions.coping_mechanism: Sarcasm is interpreted as managing stress or deflecting the emotional impact of criticism.
+survey2026.conveying_emotions.social_commentary: Sarcasm criticizes broader social or political conditions through humorous commentary.
+
+Earlier exchanges in this phase:
+[{"task": "Use APRACE to identify what the target evaluates and who may be addressed. Call the speaker of T the target speaker. A name on an earlier turn identifies only that turn. State what is unknown.", "reply": "Evaluation: Positive  \\nActivities: Communication  \\nRelation: Partner  \\nPartner: SHELDON  \\nActor: T  \\nContext: Discussion about a lesser-known campaign of World War II  \\nUnknown: Speaker identity of T"}, {"task": "Give one sincere reading and one sarcastic reading. Which detail separates them?", "reply": "**Sincere reading:** T genuinely agrees with Sheldon, appreciating his perspective as an informative source. The phrase \\"You're right\\" affirms Sheldon's input, and \\"so much better\\" reflects a positive shift in understanding.\\n\\n**Sarcastic reading:** T feigns agreement, using \\"You're right\\" and \\"so much better\\" to mock Sheldon's suggestion as overly simplistic or unhelpful.\\n\\n**Detail that separates them:** The **tone** of the utterance. Sincere reading implies genuine approval; sarcastic reading implies the opposite."}]
+
+Task: Does the evidence support sarcasm in the target utterance? Use the definition and the preceding analysis. A joke or a negative tone alone is insufficient.
+
+Is the target sarcastic? Reply Y for sarcastic or N for non_sarcastic.""" ;
+    s:reads <urn:sheldon:1_S11E16_170_u:edge:E3> ;
+    s:reply "Y" ;
+    s:stage "decide" .
+
+<urn:sheldon:1_S11E16_170_u:edge:E1> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S11E16_170_u:evidence:C1> ;
+    rdf:predicate <urn:sheldon:relation:possibleReplyTo> ;
+    rdf:subject <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "E1" ;
+    s:supportedBy <urn:sheldon:1_S11E16_170_u:evidence:C1>,
+        <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:uncertainty "An available cue. Its relevance is unknown." .
+
+<urn:sheldon:1_S11E16_170_u:edge:E2> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S11E16_170_u:evidence:C2> ;
+    rdf:predicate <urn:sheldon:relation:possibleReplyTo> ;
+    rdf:subject <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "E2" ;
+    s:supportedBy <urn:sheldon:1_S11E16_170_u:evidence:C2>,
+        <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:uncertainty "An available cue. Its relevance is unknown." .
+
+<urn:sheldon:1_S11E16_170_u:edge:E4> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S11E16_170_u:evidence:voice> ;
+    rdf:predicate <urn:sheldon:relation:deliveredWith> ;
+    rdf:subject <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.InteractionMode.Paraverbal> ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "E4" ;
+    s:supportedBy <urn:sheldon:1_S11E16_170_u:evidence:T>,
+        <urn:sheldon:1_S11E16_170_u:evidence:voice> ;
+    s:uncertainty "An available cue. Its relevance is unknown." .
+
+<urn:sheldon:1_S11E16_170_u:edge:E5> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S11E16_170_u:evidence:face> ;
+    rdf:predicate <urn:sheldon:relation:accompaniedByExpression> ;
+    rdf:subject <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.Mimicry> ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "E5" ;
+    s:supportedBy <urn:sheldon:1_S11E16_170_u:evidence:T>,
+        <urn:sheldon:1_S11E16_170_u:evidence:face> ;
+    s:uncertainty "An available cue. Its relevance is unknown." .
+
+<urn:sheldon:1_S11E16_170_u:edge:E6> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S11E16_170_u:evidence:body> ;
+    rdf:predicate <urn:sheldon:relation:accompaniedByMovement> ;
+    rdf:subject <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.InteractionMode.Nonverbal.EntireBody> ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "E6" ;
+    s:supportedBy <urn:sheldon:1_S11E16_170_u:evidence:T>,
+        <urn:sheldon:1_S11E16_170_u:evidence:body> ;
+    s:uncertainty "An available cue. Its relevance is unknown." .
+
+<urn:sheldon:1_S11E16_170_u:evidence:C3> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "C3" ;
+    s:modality "context" ;
+    s:source "with-context/SHELDON-context.jsonl#T05 row 3146" ;
+    s:speaker "SHELDON" ;
+    s:text "Think of it as a source of information about one of the lesser known campaigns of World War II." .
+
+<urn:sheldon:relation:possibleReplyTo> rdfs:label "possibleReplyTo" .
+
+<urn:sheldon:sarcasm:survey2026.conveying_emotions.coping_mechanism> rdfs:label "survey2026.conveying_emotions.coping_mechanism" ;
+    s:definition "Sarcasm is interpreted as managing stress or deflecting the emotional impact of criticism." .
+
+<urn:sheldon:sarcasm:survey2026.conveying_emotions.critique> rdfs:label "survey2026.conveying_emotions.critique" ;
+    s:definition "Sarcasm humorously evaluates a specific shortcoming or inadequate effort." .
+
+<urn:sheldon:sarcasm:survey2026.conveying_emotions.defensiveness> rdfs:label "survey2026.conveying_emotions.defensiveness" ;
+    s:definition "A perceived criticism prompts a sarcastic defense of one’s contribution or conduct." .
+
+<urn:sheldon:sarcasm:survey2026.conveying_emotions.social_commentary> rdfs:label "survey2026.conveying_emotions.social_commentary" ;
+    s:definition "Sarcasm criticizes broader social or political conditions through humorous commentary." .
+
+<urn:sheldon:sarcasm:survey2026.intention.dark> rdfs:label "survey2026.intention.dark" ;
+    s:definition "Exaggerated optimism expresses cynicism or despair about persistent wider problems." .
+
+<urn:sheldon:sarcasm:survey2026.intention.polite> rdfs:label "survey2026.intention.polite" ;
+    s:definition "An outwardly courteous expression conveys criticism or disrespect." .
+
+<urn:sheldon:sarcasm:survey2026.intention.self_deprecating> rdfs:label "survey2026.intention.self_deprecating" ;
+    s:definition "Apparent self-praise conveys criticism of the speaker’s own failing." .
+
+<urn:sheldon:sarcasm:survey2026.intention.situational> rdfs:label "survey2026.intention.situational" ;
+    s:definition "Apparent enthusiasm expresses annoyance or stress about environmental demands." .
+
+<urn:sheldon:sarcasm:survey2026.relationship.contextual> rdfs:label "survey2026.relationship.contextual" ;
+    s:definition "An incident within an interaction supports a teasing evaluation understood through that immediate situation." .
+
+<urn:sheldon:sarcasm:survey2026.relationship.relational> rdfs:label "survey2026.relationship.relational" ;
+    s:definition "Sarcasm conveys impatience within a familiar or friendly interaction while playfully accommodating another person." .
+
+<urn:sheldon:sarcasm:survey2026.tone.brooding> rdfs:label "survey2026.tone.brooding" ;
+    s:definition "Apparently positive wording conveys a gloomy or discontented outlook." .
+
+<urn:sheldon:sarcasm:survey2026.tone.impassive> rdfs:label "survey2026.tone.impassive" ;
+    s:definition "Minimal emotional inflection accompanies dry apparent approval of something unwelcome." .
+
+<urn:sheldon:sarcasm:survey2026.tone.manic> rdfs:label "survey2026.tone.manic" ;
+    s:definition "Exaggerated energetic positivity conveys irritation or impatience about an unwelcome situation." .
+
+<urn:sheldon:sarcasm:survey2026.tone.obnoxious> rdfs:label "survey2026.tone.obnoxious" ;
+    s:definition "Exaggerated attentiveness communicates disinterest or an intention to irritate or dismiss the other person." .
+
+<urn:sheldon:sarcasm:task.sarcasm_definition.v0.2> s:definition "Sarcasm conveys an evaluative stance through an intentional contrast between literal expression and intended meaning, supported by contextual, tonal or relational evidence. The stance can criticize, tease, express frustration or signal affiliation. Identify the target of evaluation and the contrast; literal criticism, humor, negative emotion or an unusual tone alone is insufficient." .
+
+<urn:sheldon:1_S11E16_170_u:edge:E3> a rdf:Statement ;
+    rdf:object <urn:sheldon:1_S11E16_170_u:evidence:C3> ;
+    rdf:predicate <urn:sheldon:relation:possibleReplyTo> ;
+    rdf:subject <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:category <urn:sheldon:aprace:Activities.Act.Communication> ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "E3" ;
+    s:supportedBy <urn:sheldon:1_S11E16_170_u:evidence:C3>,
+        <urn:sheldon:1_S11E16_170_u:evidence:T> ;
+    s:uncertainty "An available cue. Its relevance is unknown." .
+
+<urn:sheldon:1_S11E16_170_u:evidence:T> a s:Evidence ;
+    s:clip "1_S11E16_170_u" ;
+    s:id "T" ;
+    s:modality "T" ;
+    s:source "target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_S11E16_170_u.json#P1.speech" ;
+    s:text "You're right. That's so much better." .
