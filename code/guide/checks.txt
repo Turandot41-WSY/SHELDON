@@ -1,4 +1,12 @@
 1/1 decisions reproduced from saved replies. 0 incomplete.
+1_S11E16_170_u | before chat: 217 triples, 6 candidates
+P1 observe | evidence: E1, E2, E3, E4, E5, E6 | reply: text
+P2 select | evidence: E1, E2, E3, E4, E5, E6 | reply: 3
+P3 step | evidence: E3 | reply: text
+P4 step | evidence: E3 | reply: text
+P5 decide | evidence: E3 | reply: Y
+P6 if sarcastic | evidence: E3 | reply: text
+After chat: 334 triples (117 added) | decision uses E3 and cites T, C3
 Rejected edit to steps.jsonl | Invalid model reply at step 2
 Rejected edit to steps.jsonl | changed or extra model exchange
 Rejected edit to graph.ttl | saved RDF does not match

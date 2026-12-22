@@ -2,6 +2,21 @@
 
 [Install and run](../../README.md#try-a-prompt) · [Six prompts](../six-steps.txt) · [Recorded example](../example/clips/1_S11E16_170_u/review.md) · [Test output](checks.txt)
 
+## From video to verdict
+
+![Four stages of the recorded context example](figures/pipeline.png)
+
+The **original video experiment** produced the observations. **`python run.py chain` starts at stage 2** and reuses them. Stage 3 contains the prompt chain. Its first prompt summarizes the saved text. Only the earlier video experiment used P1 to observe the clip itself.
+
+| Stage | Code and inputs | What it produces |
+|---|---|---|
+| 1 · Observe once | [Qwen3 Omni](../../target-only/Qwen3-Omni-30B-A3B-Instruct/experiment.py) processes the video in the original experiment. | A saved [P1 record](../../target-only/Qwen3-Omni-30B-A3B-Instruct/records/1/1_S11E16_170_u.json) with speech, voice, face and body descriptions. |
+| 2 · Build | [scene.py](../scene.py) applies project rules to those observations and optional dialogue. | A graph with candidate links, sources and ontology definitions. Python uses [RDFLib](https://rdflib.readthedocs.io/en/stable/) to create, query and save RDF. |
+| 3 · Ask | [chain.py](../chain.py) combines the task in your prompt file with text retrieved from the graph. [backend.py](../backend.py) passes the messages to your model. | A link choice, analysis and a verdict in separate replies. |
+| 4 · Record | [journal.py](../journal.py) logs each exchange and reconstructs the decision. | [Messages](../example/clips/1_S11E16_170_u/steps.jsonl), [RDF](../example/clips/1_S11E16_170_u/graph.ttl), [review](../example/clips/1_S11E16_170_u/review.md) and [results](../example/results.csv). |
+
+The [original video runner](../../README.md#prepare-the-model-and-videos) reads MP4s for listed dataset IDs. The shared chain reads the released records. Dropping a new MP4 into the video folder does not register it for the chain.
+
 ## Run your own prompt
 
 ![Edit a prompt, preview the input, run a clip, inspect and replay the result](figures/experiment.png)
@@ -36,9 +51,25 @@ In clip `1_S11E16_170_u` the target says “You’re right. That’s so much bet
 
 ![The model chooses E3. The next request contains T, C3 and the relevant definitions.](figures/selection.png)
 
-[chain.py](../chain.py) sends text retrieved from the graph to the [model adapter](../backend.py). In the [recorded conversation](../example/clips/1_S11E16_170_u/steps.jsonl), step 2 returns `3` from the offered digits. The runner clears the first two turns before step 3. Clearing history and saving the graph are Python operations. Neither sends a prompt.
+The chat model receives a system message and a user message. The latter includes evidence rendered as text, the task and any allowed history. The MP4 and the Turtle file stay outside the chat. [See the exact messages](../example/clips/1_S11E16_170_u/steps.jsonl) or open **Exact messages** in the [readable review](../example/clips/1_S11E16_170_u/review.md).
 
-It sends the target, E3, C3 and APRACE definitions to later analysis steps. Only replies made after selection can enter their history. Step 5 adds the [Sarcasm Ontology](../../with-context/sarcasm-ontology.json) definition and subtypes. It returns `Y`. Step 6 cannot change that verdict.
+| [Template](../six-steps.txt) | What Python sends in this example | What the model returns |
+|---|---|---|
+| P1 · `[observe]` | Target T and all six candidate rows as text | A summary of the saved observations |
+| P2 · `[select]` | The same rows, APRACE, the previous exchange and allowed digits | `3`, which selects E3 |
+| P3 · `[step]` | Fresh conversation with T, E3, C3 and APRACE | Identifies Sheldon as the likely partner |
+| P4 · `[step]` | Same evidence and the P3 exchange | Sincere and sarcastic readings |
+| P5 · `[decide]` | Same evidence, P3 and P4, APRACE and the [Sarcasm Ontology](../../with-context/sarcasm-ontology.json) | `Y` for sarcastic |
+| P6 · `[if sarcastic]` | The selected evidence, both vocabularies and the exchanges since selection | A critique and an explanation. The verdict stays fixed. |
+
+Python clears the P1 and P2 history after selection. These are the first two lines of the P5 user message. The rest contains definitions, earlier analysis, the task and the allowed answers.
+
+```text
+Target T (speaker identity unknown): You're right. That's so much better.
+E3 | T possibleReplyTo C3 | Activities.Act.Communication | Earlier speaker SHELDON: Think of it as a source of information about one of the lesser known campaigns of World War II.
+```
+
+**Python records the path.** The model chooses one existing link. Python saves the selected ID, the evidence it supplied and the step that produced the verdict. The model never has to write a path or a graph file.
 
 In [graph.ttl](../example/clips/1_S11E16_170_u/graph.ttl), follow `s:generatedBy` to step 5 and `s:selection` to step 2. Compare `s:chose`, `s:reads` and `s:uses`. All three point to E3 for the selection, later requests and decision respectively. `s:cites` leads to T and C3. C3 came from T05, source row 3146. `s:consults` records the definitions supplied to each step.
 
@@ -56,7 +87,7 @@ Replace `code/example` with your run folder. [journal.py](../journal.py) rebuild
 | Check | Observed result |
 |---|---|
 | Input graphs before inference | 1,357 of 1,359 full targets and 915 of 916 context targets had a complete path. The log names each failure. |
-| Recorded run | The audit reproduced the decision for 1 of 1 clips. |
+| Recorded run | The example starts with 217 RDF triples. The six exchanges and decision add 117, giving 334 in the saved graph. The audit reproduced the verdict. |
 | Single edits to temporary copies | The audit rejected an invalid selection, a changed request, a missing RDF link, a changed verdict and an edited review. |
 
 ### Change the selected evidence
@@ -77,6 +108,6 @@ After [MLX setup](../../README.md#prepare-the-model-and-videos), run `python cod
 
 ![From the entry command and recorded observations through the graph and model to the run folder](figures/structure.png)
 
-Editable ProcessOn files · [Structure](figures/structure.pos) · [Experiment](figures/experiment.pos) · [RDF statement](figures/statement.pos) · [Model inputs](figures/selection.pos)
+Editable ProcessOn files · [Pipeline](figures/pipeline.pos) · [Structure](figures/structure.pos) · [Experiment](figures/experiment.pos) · [RDF statement](figures/statement.pos) · [Model inputs](figures/selection.pos)
 
-The diagrams use editable text, rectangles and straight arrows. To redraw these figures with Python, install `matplotlib==3.11.2` and run `python code/guide/draw.py`. The renderer supports the shapes in these four files. The previews use Times New Roman.
+The diagrams use editable text, rectangles and straight arrows. To redraw these figures with Python, install `matplotlib==3.11.2` and run `python code/guide/draw.py`. The renderer supports the shapes in these five files. The previews use Times New Roman.

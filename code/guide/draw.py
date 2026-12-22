@@ -115,7 +115,7 @@ def draw(path):
 
 
 def main():
-    """Render the four local figures.
+    """Render the local figures.
 
     Processing flow:
     ProcessOn source files -> PNG previews

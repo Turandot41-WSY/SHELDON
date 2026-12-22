@@ -4,6 +4,7 @@ Call tree:
 main()
 |-- scan -> build -> fields -> render
 |-- audit -> reconstruct -> run_steps
+|-- check_example -> build -> fields -> inspect_requests
 |-- reject_edits -> audit
 +-- check_routes -> run_steps -> inspect_requests
 """
@@ -22,6 +23,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "code"), str(SHARED / "decisions"), str(SH
 from chain import TEMPLATE, parse, run_steps
 from graph_store import S, uri
 from journal import audit
+from rdflib import Graph
 from scene import build, fields, render
 from team import roster
 
@@ -147,6 +149,52 @@ def inspect_requests(records, graph, code, menu):
             raise ValueError("Observation reply leaked into later history")
 
 
+def check_example(item):
+    """Show which evidence rows the released chat model received at each step.
+
+    Processing flow:
+    build the initial graph -> match logged rows and RDF reads -> report graph growth
+    """
+    folder = EXAMPLE / "clips" / KEY
+    before = build(KEY, item)
+    menu = fields(before, KEY)["edges"]
+    after = Graph().parse(
+        data=(folder / "graph.ttl").read_text(encoding="utf-8"), format="turtle"
+    )
+    if before - after or len(before) != 217 or len(after) != 334:
+        raise ValueError("The published example graph has changed")
+    print(f"{KEY} | before chat: {len(before)} triples, {len(menu)} candidates")
+    records = []
+    for line in (folder / "steps.jsonl").read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        records.append(row)
+        names = []
+        for message_line in row["user"].splitlines():
+            if " | T " in message_line:
+                names.append(message_line.split(" | ", 1)[0])
+        expected = ["E3"]
+        if row["step"] <= 2:
+            expected = sorted(menu)
+        step = uri(KEY, "step", row["step"])
+        reads = set()
+        for link in after.objects(step, S.reads):
+            reads.add(str(after.value(link, S.id, any=False)))
+        if names != expected or reads != set(expected):
+            raise ValueError(
+                f"Evidence in request {row['step']} differs from the graph"
+            )
+        reply = "text"
+        if row["allowed"]:
+            reply = row["reply"]
+        print(
+            f"P{row['step']} {row['stage']} | evidence: {', '.join(names)} | reply: {reply}"
+        )
+    inspect_requests(records, after, "E3", menu)
+    print(
+        f"After chat: {len(after)} triples ({len(after - before)} added) | decision uses E3 and cites T, C3"
+    )
+
+
 def check_routes(item, settings):
     """Rebuild the saved controlled runs. Only the selector digit was set by the test.
 
@@ -203,6 +251,7 @@ def main():
     settings = json.loads((EXAMPLE / "settings.json").read_text(encoding="utf-8"))
     pool = roster("context")
     audit(EXAMPLE, pool, settings)
+    check_example(pool[KEY])
     reject_edits(pool, settings)
     check_routes(pool[KEY], settings)
     if args.scan:

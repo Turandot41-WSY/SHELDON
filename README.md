@@ -6,9 +6,15 @@
 Alan Cacique Tamariz · Sankhamala Pal · Shiyi Wang · Varshith Chakrapani<br>
 Supervised by Kimberly Garcia · Coached by Aswathy Sreekala
 
-[Try a prompt](#try-a-prompt) · [RDF walkthrough](code/guide/#build-the-graph) · [Verification](code/guide/#verify-a-run) · [Read a real run](code/example/clips/1_S11E16_170_u/review.md) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
+[Try a prompt](#try-a-prompt) · [How it works](#from-video-to-verdict) · [Verification](code/guide/#verify-a-run) · [Read a real run](code/example/clips/1_S11E16_170_u/review.md) · [Original six prompts](#change-one-of-the-six-steps) · [Results](#results) · [School submission](https://github.com/Turandot41-WSY/SHELDON/archive/refs/tags/v1.0.zip)
 
-Use `python run.py chain` to compare prompts and local chat models. The runner builds an RDF graph from recorded observations, asks the model to choose a link, then starts a fresh conversation with the target and that link. APRACE guides the social analysis. The Sarcasm Ontology supplies the definition and subtypes for the decision.
+## From video to verdict
+
+`python run.py chain` starts with **saved observations**. Python builds the graph and sends your chat model **text** from that graph with each prompt. The model picks a link, explains its reading and returns a verdict. Python records which evidence reached each step.
+
+![In the context example, Qwen3 Omni observes the clip once. Python builds the graph, sends evidence as text and saves the model’s choices.](code/guide/figures/pipeline.png)
+
+[Who does what in the code](code/guide/#from-video-to-verdict) · [See the six requests and replies](code/guide/#what-reaches-the-model) · [Check the saved path](code/guide/checks.txt)
 
 | Dataset | Clips | What the chain receives |
 |---|---:|---|
@@ -19,9 +25,7 @@ Both sets are included. The released inputs yield a graph path for 1,357 full ta
 
 ## Try a prompt
 
-![From editing my-chain.txt to checking a recorded run](code/guide/figures/experiment.png)
-
-[Worked prompt edit](code/guide/#run-your-own-prompt) · [How selection changes model input](code/guide/#what-reaches-the-model) · [Verification output](code/guide/checks.txt)
+[Run diagram](code/guide/figures/experiment.png) · [Worked prompt edit](code/guide/#run-your-own-prompt)
 
 ### Get the current code
 
@@ -204,17 +208,21 @@ For SHELDON, accuracy and recall count invalid outputs as errors. Macro F1 uses 
 ```text
 SHELDON/
 ├── README.md, run.py                 Shared commands and example prompts
-├── code/                              Chain runner, model adapters and prompts
+├── code/                              Shared prompt chain
+│   ├── team.py, six-steps.txt          Select data and load your prompts
+│   ├── scene.py                        Build RDF and retrieve the allowed evidence
+│   ├── chain.py, backend.py            Send text and collect model replies
+│   ├── journal.py                      Save and replay each decision
 │   ├── example/                       Recorded messages, graph and verdict
 │   └── guide/                         Diagrams, controlled runs and verification
-├── target-only/                       Experiment 1
+├── target-only/                       Experiment 1 and saved video observations
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
 │   ├── original-six-steps.txt          Editable copy of the original prompts
 │   └── README.md, workflow.png, protocol.json, sarcasm-ontology.json
 ├── with-context/                      Experiment 2
 │   ├── Qwen3-Omni-30B-A3B-Instruct/    README.md, experiment.py, results.csv, records/
 │   ├── README.md, workflow.png, protocol.json, sarcasm-ontology.json
-│   ├── code/                           Graph decisions, evidence and audio tests
+│   ├── code/                           Shared graph storage, SHACL rules and evidence extraction
 │   └── SHELDON-context.jsonl, directness-guide.md
 └── prompts.py, omni.py, requirements.txt, APRACE.json, references.csv
 ```
