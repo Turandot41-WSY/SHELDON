@@ -12,7 +12,7 @@
 | Context window | 65,536 tokens · three preceding turns in P1 |
 | Token limits, P1 to P6 | 700 / 950 / 350 / 750 / 320 / 400 |
 
-After [setup](../../#reproduce-the-results), run one target from the repository root. Replace `--limit 1` with `--all` for the full experiment.
+After [setup](../../code/guide/RESULTS.md#reproduce-the-results), run one target from the repository root. Replace `--limit 1` with `--all` for the full experiment.
 
 ```sh
 python run.py with-context --videos data/utterance_videos --limit 1

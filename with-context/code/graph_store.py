@@ -71,20 +71,20 @@ def uri(*parts):
     return URIRef("urn:sheldon:" + ":".join(encoded))
 
 
-def category_node(g, name):
-    """Only vocabulary entries from APRACE.json are valid classes.
+def category_node(g, name, categories=APRACE):
+    """Resolve a category and its parents in the selected APRACE file.
 
     Processing flow:
     known category -> walk parent IDs recursively -> add subclass links
     """
     node = uri("aprace", name)
-    if name in APRACE:
+    if name in categories:
         g.add((node, RDF.type, S.ApraceClass))
         g.add((node, RDF.type, RDFS.Class))
         g.add((node, RDFS.label, Literal(name)))
         parent = name.rpartition(".")[0]
-        if parent in APRACE:
-            g.add((node, RDFS.subClassOf, category_node(g, parent)))
+        if parent in categories:
+            g.add((node, RDFS.subClassOf, category_node(g, parent, categories)))
     return node
 
 
@@ -107,7 +107,7 @@ def evidence_graph(key, facts):
     return graph
 
 
-def add_edge(g, key, edge, facts):
+def add_edge(g, key, edge, facts, categories=APRACE):
     """Describe the claim without asserting it as a fact about the world.
 
     References:
@@ -131,7 +131,7 @@ def add_edge(g, key, edge, facts):
     relation = uri("relation", edge["relation"])
     g.add((relation, RDFS.label, Literal(edge["relation"])))
     g.add((statement, RDF.predicate, relation))
-    g.add((statement, S.category, category_node(g, edge["aprace_id"])))
+    g.add((statement, S.category, category_node(g, edge["aprace_id"], categories)))
     for code in edge["evidence_ids"]:
         g.add((statement, S.supportedBy, uri(key, "evidence", code)))
     if edge.get("uncertainty"):

@@ -1,0 +1,3 @@
+Use APRACE to identify who is speaking to whom and what the speaker is evaluating. Compare a sincere reading with a sarcastic one. Mention only cues in the supplied evidence.
+[next]
+Use the Sarcasm Ontology and the preceding analysis. Does the target express criticism through apparent praise? Decide whether the target is sarcastic.

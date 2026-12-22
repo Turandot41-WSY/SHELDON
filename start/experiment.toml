@@ -1,0 +1,24 @@
+# Run from the repository root with Python 3.12: python run.py team
+# Use a Hugging Face model ID, a local model directory, or "mlx" on Apple Silicon.
+model = "HuggingFaceTB/SmolLM2-135M-Instruct"
+# For a chat API set the exact URL, e.g. http://localhost:8000/v1/chat/completions
+# and replace model with the ID served there. Keep credentials outside this file.
+endpoint = ""
+api_key_env = "SHELDON_API_KEY"
+prompt = "start/prompt.txt"
+
+# full = 1,359 targets. context = 916 targets plus three earlier turns.
+# Leave data_file empty for bundled data. Run python run.py team --datasets for links.
+dataset = "context"
+data_file = ""
+# A count, "all", or a single clip ID such as "1_S11E16_170_u".
+samples = 1
+
+# RDF selects one evidence link. Trace saves exact messages and supports replay.
+rdf = false
+trace = false
+
+# Files use the supplied JSON schemas. Paths start at the repository root.
+aprace = "APRACE.json"
+sarcasm = "with-context/sarcasm-ontology.json"
+max_new_tokens = 128

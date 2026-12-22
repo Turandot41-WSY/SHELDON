@@ -18,7 +18,12 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARED = ROOT / "with-context/code"
-sys.path[:0] = [str(ROOT), str(ROOT / "code"), str(SHARED / "decisions"), str(SHARED)]
+sys.path[:0] = [
+    str(ROOT),
+    str(ROOT / "code/runner"),
+    str(SHARED / "decisions"),
+    str(SHARED),
+]
 
 from chain import TEMPLATE, parse, run_steps
 from graph_store import S, uri
@@ -27,7 +32,7 @@ from rdflib import Graph
 from scene import build, fields, render
 from team import roster
 
-EXAMPLE = ROOT / "code/example"
+EXAMPLE = ROOT / "rdf-chain/Qwen3-Omni-30B-A3B-Instruct/example"
 KEY = "1_S11E16_170_u"
 HERE = Path(__file__).resolve().parent
 

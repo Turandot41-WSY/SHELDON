@@ -3,10 +3,8 @@
 import csv
 import json
 
-from chain import parse, review, run_steps
-from rdflib import Graph
-from scene import build
-
+from chain import parse, plain_steps, review, run_steps
+from inputs import prepare, vocabulary
 from omni import ROOT, compact
 
 COLUMNS = (
@@ -46,26 +44,38 @@ def labels():
     return refs
 
 
-def journal(path, graph, key, steps, limit, respond):
-    """Flush every interaction before parsing the next turn.
+def execute(state, key, steps, limit, respond, save, vocab, rdf, trace):
+    """Run the same tasks with all observations or with one selected link.
 
     Processing flow:
-    messages -> append raw exchanges -> serialize graph even on interruption
+    read the RDF switch -> select the observation or graph runner -> return its verdict
+    """
+    if rdf:
+        return run_steps(state, key, steps, limit, respond, save, vocab, trace)
+    return plain_steps(state, steps, limit, respond, save, vocab)
+
+
+def journal(path, state, key, steps, limit, respond, vocab, rdf):
+    """Keep actual requests and replies only for traced runs.
+
+    Processing flow:
+    request -> save each reply as JSONL -> close the log and save any RDF graph
     """
     with (path / "steps.jsonl").open("x", encoding="utf-8") as file:
 
         def save(row):
-            """Commit a complete request and reply to the local log."""
+            """Flush the current exchange before asking the next question."""
             file.write(compact(row) + "\n")
             file.flush()
 
         try:
-            return run_steps(graph, key, steps, limit, respond, save)
+            return execute(state, key, steps, limit, respond, save, vocab, rdf, True)
         finally:
-            graph.serialize(destination=path / "graph.ttl", format="turtle")
+            if rdf:
+                state.serialize(destination=path / "graph.ttl", format="turtle")
 
 
-def reconstruct(path, key, item, steps, limit):
+def reconstruct(path, key, item, steps, limit, vocab=None, rdf=True):
     """Check inputs, outputs, provenance and links against a fresh graph built from sources.
 
     Processing flow:
@@ -87,32 +97,54 @@ def reconstruct(path, key, item, steps, limit):
             raise ValueError(f"{key}: missing reply at step {index + 1}")
         return records[index]["reply"]
 
-    graph = build(key, item)
-    result = run_steps(graph, key, steps, limit, replay, replayed.append)
+    vocab = vocab or vocabulary()
+    state = prepare(key, item, rdf, vocab)
+    result = execute(
+        state, key, steps, limit, replay, replayed.append, vocab, rdf, True
+    )
     if records != replayed:
         raise ValueError(f"{key}: changed or extra model exchange")
-    saved = Graph().parse(
-        data=(path / "graph.ttl").read_text(encoding="utf-8"), format="turtle"
-    )
-    if len(graph) != len(saved) or graph - saved:
-        raise ValueError(
-            f"{key}: saved RDF does not match the evidence and model replies"
+    if rdf:
+        from rdflib import Graph
+
+        saved = Graph().parse(
+            data=(path / "graph.ttl").read_text(encoding="utf-8"), format="turtle"
         )
+        if len(state) != len(saved) or state - saved:
+            raise ValueError(
+                f"{key}: saved RDF does not match the evidence and model replies"
+            )
+    elif (path / "graph.ttl").exists():
+        raise ValueError("Unexpected graph for direct mode")
     return result, records
 
 
-def process(folder, key, item, steps, limit, respond):
+def process(
+    folder, key, item, steps, limit, respond, *, vocab=None, rdf=True, trace=True
+):
     """Report a broken clip explicitly without giving it a guessed verdict.
 
     Processing flow:
     graph -> complete journal -> independent reconstruction -> readable result or error
     """
     path = folder / "clips" / key
-    path.mkdir(parents=True)
+    if trace or rdf:
+        path.mkdir(parents=True)
+    vocab = vocab or vocabulary()
     try:
-        graph = build(key, item)
-        result = journal(path, graph, key, steps, limit, respond)
-        check, records = reconstruct(path, key, item, steps, limit)
+        state = prepare(key, item, rdf, vocab)
+        if not trace:
+            if rdf:
+                # The input graph has no selection, exchange or decision history.
+                state.serialize(destination=path / "graph.ttl", format="turtle")
+            result = execute(state, key, steps, limit, respond, None, vocab, rdf, False)
+            return {
+                "key": key,
+                "status": "complete",
+                "prediction": result["prediction"],
+            }
+        result = journal(path, state, key, steps, limit, respond, vocab, rdf)
+        check, records = reconstruct(path, key, item, steps, limit, vocab, rdf)
         if result != check:
             raise ValueError("Decision replay mismatch")
         (path / "review.md").write_text(review(key, result, records), encoding="utf-8")
@@ -123,6 +155,8 @@ def process(folder, key, item, steps, limit, respond):
             **result,
         }
     except (ValueError, TypeError, KeyError, IndexError) as exc:
+        if not trace:
+            return {"key": key, "status": "incomplete", "error": str(exc)}
         write(path / "error.json", {"key": key, "error": str(exc)})
         return {
             "key": key,
@@ -132,27 +166,30 @@ def process(folder, key, item, steps, limit, respond):
         }
 
 
-def summarize(folder, rows):
+def summarize(folder, rows, trace=True):
     """Use all selected clips in the denominator and keep failures visible.
 
     Processing flow:
     attach evaluation labels -> save rows -> report coverage and accuracy
     """
     refs = labels()
-    traced = correct = 0
+    completed = correct = 0
     with (folder / "results.csv").open("x", encoding="utf-8", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=COLUMNS, lineterminator="\n")
+        cols = COLUMNS
+        if not trace:
+            cols = ("key", "status", "prediction", "reference", "error")
+        writer = csv.DictWriter(out, fieldnames=cols, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             row["reference"] = refs[row["key"]]
-            traced += int(row["status"] == "traced")
+            completed += int(row["status"] in ("traced", "complete"))
             correct += int(row.get("prediction") == row["reference"])
             writer.writerow(row)
     print(
-        f"{traced}/{len(rows)} traced. {correct}/{len(rows)} correct ({correct / len(rows):.2%})."
+        f"{completed}/{len(rows)} complete. {correct}/{len(rows)} correct ({correct / len(rows):.2%})."
     )
     print(folder / "results.csv")
-    if not traced:
+    if not completed:
         raise ValueError(
             "No complete decisions. Inspect the error column and the raw logs."
         )
@@ -164,7 +201,14 @@ def audit(folder, pool, settings):
     Processing flow:
     selection -> compare completed rows with reconstructed decisions -> report incomplete clips
     """
-    steps = parse((folder / "prompts.txt").read_text(encoding="utf-8"))
+    if not settings.get("trace", True):
+        raise ValueError("This run has trace disabled. Enable trace for replay.")
+    rdf = settings.get("rdf", True)
+    if settings.get("vocabulary_saved"):
+        vocab = json.loads((folder / "vocabulary.json").read_text(encoding="utf-8"))
+    else:
+        vocab = vocabulary()
+    steps = parse((folder / "prompts.txt").read_text(encoding="utf-8"), rdf)
     refs = labels()
     checked = 0
     with (folder / "results.csv").open(encoding="utf-8", newline="") as f:
@@ -181,7 +225,7 @@ def audit(folder, pool, settings):
             continue
         path = folder / "clips" / key
         result, records = reconstruct(
-            path, key, pool[key], steps, settings["max_new_tokens"]
+            path, key, pool[key], steps, settings["max_new_tokens"], vocab, rdf
         )
         for field, value in result.items():
             if row[field] != value:

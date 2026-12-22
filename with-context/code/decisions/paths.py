@@ -4,8 +4,6 @@ import csv
 import re
 from pathlib import Path
 
-from graph_store import APRACE, add_edge, check_graph, evidence_graph, graph_input
-
 from omni import MODEL_DIR, ROOT, read
 from prompts import parse_object
 
@@ -64,9 +62,11 @@ def evidence(key, item):
     """
     if item is None:
         item = {"key": key, "turns": [], "target_only": True}
-    raw = read(source(key))["P1"]
     try:
-        p1 = parse_object(raw)
+        if "observations" in item:
+            p1 = item["observations"]
+        else:
+            p1 = parse_object(read(source(key))["P1"])
     except (ValueError, TypeError):
         if "sentence" not in item:
             raise ValueError("Unreadable target P1") from None
@@ -106,6 +106,8 @@ def build(key, item):
     Processing flow:
     factual observations -> typed candidate links -> SHACL -> retrieve paths from RDF
     """
+    from graph_store import APRACE, add_edge, check_graph, evidence_graph, graph_input
+
     facts = evidence(key, item)
     graph = evidence_graph(key, facts)
     candidates = {}

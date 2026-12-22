@@ -7,3 +7,6 @@ runs/
 *.mp4
 *.zip
 my*.txt
+my*.toml
+SHELDON-full-1359.jsonl
+SHELDON-context-916.jsonl

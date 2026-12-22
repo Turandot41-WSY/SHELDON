@@ -1,22 +1,20 @@
 """Build the graph before inference and retrieve the actual evidence for each turn."""
 
 from graph_store import (
-    APRACE,
     S,
     add_edge,
     category_node,
     check_graph,
     evidence_graph,
     graph_input,
+    identifiers,
     uri,
 )
+from inputs import vocabulary
+from omni import ROOT
 from paths import CONTEXT, FIELDS, evidence, source
 from rdflib import RDF, RDFS, Literal
 
-from omni import ROOT, read
-
-ROLES = read(ROOT / "APRACE.json")["classes"]
-TYPES = read(ROOT / "with-context/sarcasm-ontology.json")
 LINKS = {
     "E1": ("C1", "possibleReplyTo", "Activities.Act.Communication"),
     "E2": ("C2", "possibleReplyTo", "Activities.Act.Communication"),
@@ -25,24 +23,29 @@ LINKS = {
 }
 
 
-def build(key, item):
+def build(key, item, vocab=None):
     """Connect only observed endpoints. A candidate relation is not a verified social fact.
 
     Processing flow:
     P1 and optional dialogue -> evidence with sources -> typed links -> two vocabularies
     """
+    vocab = vocab or vocabulary()
+    categories = identifiers(vocab["roles"])
     facts = evidence(key, item)
     for code, fact in facts.items():
         path = source(key)
         if code.startswith("C"):
             path = CONTEXT
-        fact["source"] = path.relative_to(ROOT).as_posix() + "#" + fact["source"]
+        location = path.relative_to(ROOT).as_posix()
+        if item and "_file" in item:
+            location = item["_file"] + "/" + key
+        fact["source"] = location + "#" + fact["source"]
     graph = evidence_graph(key, facts)
     clip = uri(key)
     for edge, (end, predicate, category) in LINKS.items():
         if end not in facts:
             continue
-        if category not in APRACE:
+        if category not in categories:
             raise ValueError(f"Unknown category {category}")
         add_edge(
             graph,
@@ -57,17 +60,18 @@ def build(key, item):
                 "uncertainty": "An available cue. Its relevance is unknown.",
             },
             facts,
+            categories,
         )
         graph.add((clip, S.candidate, uri(key, "edge", edge)))
-    for role in ROLES:
-        term = category_node(graph, role["id"])
+    for role in vocab["roles"]:
+        term = category_node(graph, role["id"], categories)
         graph.add((clip, S.applies, term))
         graph.add((term, S.definition, Literal(role["description"])))
-    rule = TYPES["binary_definition"]
+    rule = vocab["types"]["binary_definition"]
     term = uri("sarcasm", rule["id"])
     graph.add((clip, S.criterion, term))
     graph.add((term, S.definition, Literal(rule["text"])))
-    for record in TYPES["category_records"]:
+    for record in vocab["types"]["category_records"]:
         term = uri("sarcasm", record["id"])
         graph.add((clip, S.considersType, term))
         graph.add((term, RDFS.label, Literal(record["id"])))
@@ -116,7 +120,7 @@ def fields(graph, key):
     return data
 
 
-def definitions(graph, key, predicate):
+def definitions(graph, key, predicate, vocab):
     """Read the definitions behind the APRACE, binary or subtype prompt.
 
     Processing flow:
@@ -124,13 +128,13 @@ def definitions(graph, key, predicate):
     """
     terms = []
     if predicate == S.applies:
-        for role in ROLES:
+        for role in vocab["roles"]:
             terms.append((uri("aprace", role["id"]), role["id"], role["description"]))
     elif predicate == S.criterion:
-        rule = TYPES["binary_definition"]
+        rule = vocab["types"]["binary_definition"]
         terms.append((uri("sarcasm", rule["id"]), "Sarcasm", rule["text"]))
     else:
-        for r in TYPES["category_records"]:
+        for r in vocab["types"]["category_records"]:
             terms.append(
                 (uri("sarcasm", r["id"]), r["id"], r["source_definition_paraphrase"])
             )
@@ -143,12 +147,13 @@ def definitions(graph, key, predicate):
     return "\n".join(lines)
 
 
-def render(graph, key, data, stage, step):
+def render(graph, key, data, stage, step, vocab=None):
     """Scope access to the candidate menu or the one relation selected by the model.
 
     Processing flow:
     current choice -> reachable evidence -> role definitions and task criterion
     """
+    vocab = vocab or vocabulary()
     early = stage in ("observe", "select")
     choice = graph.value(uri(key), S.selected, any=False)
     if early:
@@ -172,16 +177,19 @@ def render(graph, key, data, stage, step):
         lines.append(
             f"{code} | T {edge['relation']} {end} | {edge['aprace_id']} | {value}"
         )
-        graph.add((step, S.reads, uri(key, "edge", code)))
+        if step is not None:
+            graph.add((step, S.reads, uri(key, "edge", code)))
     if stage != "observe":
-        lines.append("APRACE\n" + definitions(graph, key, S.applies))
+        lines.append("APRACE\n" + definitions(graph, key, S.applies, vocab))
         for term in graph.objects(uri(key), S.applies):
-            graph.add((step, S.consults, term))
+            if step is not None:
+                graph.add((step, S.consults, term))
     if stage in ("decide", "if sarcastic"):
         for predicate in (S.criterion, S.considersType):
-            lines.append(definitions(graph, key, predicate))
+            lines.append(definitions(graph, key, predicate, vocab))
             for term in graph.objects(uri(key), predicate):
-                graph.add((step, S.consults, term))
+                if step is not None:
+                    graph.add((step, S.consults, term))
     return "\n".join(lines)
 
 
@@ -196,5 +204,6 @@ def select(graph, key, data, digit, step):
         raise ValueError("Selection did not name an offered relation")
     ref = uri(key, "edge", code)
     graph.add((uri(key), S.selected, ref))
-    graph.add((step, S.chose, ref))
+    if step is not None:
+        graph.add((step, S.chose, ref))
     return code

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 MODEL_DIR = "Qwen3-Omni-30B-A3B-Instruct"
 REV = "93b3cbddd65ed4babff8f22fba491cdba7a21778"
 MODEL = "mlx-community/Qwen3-Omni-30B-A3B-Instruct-4bit"

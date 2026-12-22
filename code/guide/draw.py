@@ -120,7 +120,7 @@ def main():
     Processing flow:
     ProcessOn source files -> PNG previews
     """
-    for path in sorted(Path(__file__).with_name("figures").glob("*.pos")):
+    for path in sorted(Path(__file__).with_name("figures").rglob("*.pos")):
         draw(path)
 
 

@@ -2,11 +2,11 @@
 
 [Qwen3 Omni settings](./Qwen3-Omni-30B-A3B-Instruct/) · [Editable prompts](original-six-steps.txt) · [Protocol](protocol.json) · [Predictions](./Qwen3-Omni-30B-A3B-Instruct/results.csv) · [Example 1_7449_u](./Qwen3-Omni-30B-A3B-Instruct/records/1/1_7449_u.json)
 
-[Test your own prompt chain on the full set](../#try-a-prompt) with `--dataset full`.
+[Test your own prompt chain on the full set](../start/#choose-the-inputs) with `dataset = "full"`.
 
 For each of 1,359 utterances, start a fresh conversation with the target video and its soundtrack. The reference label is used only for scoring.
 
-[Try your own prompt](../#try-a-prompt) with `python run.py target-only --prompt target-only/original-six-steps.txt --limit 1`. Compare P1–P6 with the [first archived reply](Qwen3-Omni-30B-A3B-Instruct/records/1/1_10004_u.json). All six replies matched in our rerun. P5 predicted `sarcastic` for a `non_sarcastic` target.
+[Try your own video prompt](../code/guide/RESULTS.md#change-one-of-the-six-steps) with `python run.py target-only --prompt target-only/original-six-steps.txt --limit 1`. Compare P1–P6 with the [first archived reply](Qwen3-Omni-30B-A3B-Instruct/records/1/1_10004_u.json). All six replies matched in our rerun. P5 predicted `sarcastic` for a `non_sarcastic` target.
 
 ![SHELDON midterm presentation, slide 35. The six stages end with conditional type assignment.](workflow.png)
 

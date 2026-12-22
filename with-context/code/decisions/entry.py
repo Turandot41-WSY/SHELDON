@@ -15,10 +15,10 @@ import shutil
 
 from evidence import STAGES, export
 from inference import examples, predict
+from omni import MODEL, MODEL_DIR, REV, ROOT, compact
 from paths import HERE, choices, with_transcripts
 from rank import LINK, instruction
 
-from omni import MODEL, MODEL_DIR, REV, ROOT, compact
 from run import context_rows, digest, save_json, select_items
 
 RELEASE = ROOT / "with-context" / MODEL_DIR / "graph"
@@ -73,8 +73,8 @@ def directory(args, items, graphs, failed, prompt, release):
         HERE.parent / "shapes.ttl",
         HERE.parent / "requirements.txt",
         ROOT / "run.py",
-        ROOT / "omni.py",
-        ROOT / "prompts.py",
+        ROOT / "code/runner/omni.py",
+        ROOT / "code/runner/prompts.py",
         ROOT / "requirements.txt",
         ROOT / "APRACE.json",
         ROOT / "references.csv",

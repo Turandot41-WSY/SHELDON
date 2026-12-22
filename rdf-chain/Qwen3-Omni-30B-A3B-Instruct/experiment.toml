@@ -1,0 +1,11 @@
+# Reproduce the recorded Qwen3 Omni example on Apple Silicon.
+model = "mlx"
+endpoint = ""
+prompt = "rdf-chain/Qwen3-Omni-30B-A3B-Instruct/example/prompts.txt"
+dataset = "context"
+samples = "1_S11E16_170_u"
+rdf = true
+trace = true
+aprace = "APRACE.json"
+sarcasm = "with-context/sarcasm-ontology.json"
+max_new_tokens = 128

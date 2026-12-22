@@ -11,7 +11,7 @@
 | Decoding | Greedy, temperature 0 · prefill in blocks of 256 tokens |
 | Token limits, P1 to P6 | 320 / 650 / 210 / 280 / 200 / 220 |
 
-After [setup](../../#reproduce-the-results), run one target from the repository root. Replace `--limit 1` with `--all` for the full experiment.
+After [setup](../../code/guide/RESULTS.md#reproduce-the-results), run one target from the repository root. Replace `--limit 1` with `--all` for the full experiment.
 
 ```sh
 python run.py target-only --videos data/utterance_videos --limit 1

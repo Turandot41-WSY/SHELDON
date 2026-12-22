@@ -1,4 +1,4 @@
-"""Local chat adapters. Only a link choice and a binary verdict restrict generation."""
+"""Local and HTTP chat adapters. Only a link choice and a binary verdict restrict generation."""
 
 from omni import ANSWER, MODEL, REV, Engine, turn
 
@@ -95,5 +95,95 @@ def hf_backend(name, revision, settings):
                 pad_token_id=tok.eos_token_id,
             )
             return tok.decode(output[0, length:], skip_special_tokens=True)
+
+    return answer
+
+
+def chat_backend(model, endpoint, key_env):
+    """Use a chat completions endpoint. Keep the optional token out of settings and errors.
+
+    Processing flow:
+    endpoint and key variable -> validate transport -> create the request adapter
+    """
+    import json
+    import os
+    from http.client import HTTPConnection, HTTPException, HTTPSConnection
+    from urllib.parse import urlsplit
+
+    address = urlsplit(endpoint)
+    if (
+        address.scheme not in ("http", "https")
+        or not address.hostname
+        or address.username is not None
+        or address.query
+        or address.fragment
+    ):
+        raise ValueError(
+            "Set endpoint to a chat completions URL without credentials or query parameters"
+        )
+    token = None
+    if key_env:
+        token = os.environ.get(key_env)
+    if (
+        token
+        and address.scheme == "http"
+        and address.hostname not in ("localhost", "127.0.0.1", "::1")
+    ):
+        raise ValueError("Use HTTPS for remote endpoints with an API key.")
+    headers = {"Content-Type": "application/json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+
+    def answer(system, user, allowed, limit):
+        """Pass text to the configured endpoint and require the expected reply format.
+
+        Processing flow:
+        system and user messages -> HTTP request -> extract the text reply
+        """
+        cls = HTTPSConnection
+        if address.scheme == "http":
+            cls = HTTPConnection
+        conn = cls(address.hostname, address.port, timeout=120)
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            "max_tokens": limit,
+        }
+        try:
+            conn.request(
+                "POST",
+                address.path or "/",
+                json.dumps(payload).encode("utf-8"),
+                headers,
+            )
+            response = conn.getresponse()
+            if response.status != 200:
+                raise RuntimeError(
+                    f"Chat endpoint returned HTTP {response.status}. Check endpoint, model, and {key_env or 'authentication'}."
+                )
+            content = json.load(response)["choices"][0]["message"]["content"]
+            if not isinstance(content, str):
+                raise TypeError("Expected text in choices[0].message.content")
+            if token and token in content:
+                raise ValueError("Endpoint echoed a credential. Reply discarded.")
+            if allowed:
+                return content.strip()
+            return content
+        except (
+            OSError,
+            HTTPException,
+            KeyError,
+            IndexError,
+            TypeError,
+            json.JSONDecodeError,
+        ):
+            raise RuntimeError(
+                "Chat request failed. Check the URL and the chat completions response format."
+            ) from None
+        finally:
+            conn.close()
 
     return answer

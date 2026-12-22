@@ -4,7 +4,7 @@
 
 ## Rebuild the saved decisions
 
-Use Python 3.12 in the [repository root](../../../#get-the-current-code).
+Use Python 3.12 in the [repository root](../../../start/#get-the-current-code).
 
 ```sh
 python -m pip install -r with-context/code/requirements.txt
@@ -22,7 +22,7 @@ The runner rebuilds each graph from the original observations, checks the inputs
 
 ## Test your own decision rule
 
-On an [Apple Silicon Mac](../../../#prepare-the-model-and-videos), save [decision.txt](decision.txt) as `my-graph.txt` beside `run.py`. Edit the instructions and keep the Yes or No answer format. The supplied observations replace the video download for this experiment.
+On an [Apple Silicon Mac](../../../code/guide/RESULTS.md#prepare-the-model-and-videos), save [decision.txt](decision.txt) as `my-graph.txt` beside `run.py`. Edit the instructions and keep the Yes or No answer format. The supplied observations replace the video download for this experiment.
 
 ```sh
 python run.py with-context --graph --prompt my-graph.txt --limit 5

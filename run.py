@@ -2,7 +2,7 @@
 
 Call tree:
 main()
-|-- chain -> team.main -> graph selection, prompt turns and decision
+|-- team or chain -> team.main -> observations, optional graph, prompts and decision
 |-- arguments -> run_graph (optional evidence routing)
 |-- arguments -> write_template (optional text export)
 |-- load_protocol + select_items -> preview (no model) or continue
@@ -23,6 +23,8 @@ import random
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "code/runner"))
 
 from omni import MODEL, MODEL_DIR, REV, ROOT, read
 from prompts import (
@@ -117,7 +119,7 @@ def arguments():
     design and file -> action -> sample size and default video folder
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.epilog = "For team prompts and RDF, use python run.py chain --help."
+    parser.epilog = "Run start/experiment.toml with python run.py team. For the RDF chain, use python run.py chain --help."
     parser.add_argument("design", choices=DESIGNS, nargs="?")
     parser.add_argument("--prompt", type=Path, help="Text file for a new experiment")
     parser.add_argument("--graph", action="store_true", help="Select RDF evidence for fresh context decisions")
@@ -278,8 +280,8 @@ def run_directory(args, protocol):
     design = ROOT / args.design
     files = [
         ROOT / "run.py",
-        ROOT / "omni.py",
-        ROOT / "prompts.py",
+        ROOT / "code/runner/omni.py",
+        ROOT / "code/runner/prompts.py",
         ROOT / "references.csv",
         ROOT / "requirements.txt",
         design / "protocol.json",
@@ -431,13 +433,13 @@ def main():
     Processing flow:
     arguments -> template or sample -> preview, inference or archived replies -> scores
     """
-    if sys.argv[1:2] == ["chain"]:
+    if sys.argv[1:2] in (["chain"], ["team"]):
         shared = ROOT / "with-context" / "code"
-        sys.path[:0] = [str(ROOT / "code"), str(shared / "decisions"), str(shared)]
+        sys.path[:0] = [str(shared / "decisions"), str(shared)]
         try:
             from team import main as team_main
 
-            team_main(sys.argv[2:])
+            team_main(sys.argv[2:], configured=sys.argv[1] == "team")
         except ImportError as error:
             raise SystemExit(f"{error}. See the model setup in README.md.") from None
         return
@@ -533,5 +535,5 @@ if __name__ == "__main__":
             f"{error}. For new predictions, install requirements.txt on Apple Silicon. "
             "Use --preview to inspect your prompt offline."
         ) from None
-    except (OSError, TypeError, ValueError, KeyError) as error:
+    except (OSError, TypeError, ValueError, KeyError, RuntimeError) as error:
         raise SystemExit(f"Error: {error}") from None

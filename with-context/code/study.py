@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1]))
+sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[1] / "code/runner")]
 
 from graph_store import (
     APRACE,
@@ -31,9 +31,9 @@ from graph_store import (
     identifiers,
     valid_ids,
 )
-
 from omni import MODEL, MODEL_DIR, REV, ROOT, read
 from prompts import parse_object, verdict
+
 from run import context_rows, digest, save_json
 
 DESIGN = ROOT / "with-context"
@@ -477,9 +477,9 @@ def main():
         HERE / "shapes.ttl",
         HERE / "trace.rq",
         HERE / "requirements.txt",
-        ROOT / "prompts.py",
+        ROOT / "code/runner/prompts.py",
         ROOT / "run.py",
-        ROOT / "omni.py",
+        ROOT / "code/runner/omni.py",
     ]:
         target = source / path.name
         if path.parent.name == "decisions":
